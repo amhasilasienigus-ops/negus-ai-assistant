@@ -2,7 +2,10 @@
   "initialized": true,
   "events": {
     "USD|2026-11-25T08:30:00-05:00|Core PCE Price Index m/m": {},
-    "USD|2026-11-25T08:30:00-05:00|Prelim GDP q/q": {}
+    "USD|2026-11-25T08:30:00-05:00|Prelim GDP q/q": {},
+    "USD|2026-12-04T08:30:00-05:00|Average Hourly Earnings m/m": {},
+    "USD|2026-12-04T08:30:00-05:00|Non-Farm Employment Change": {},
+    "USD|2026-12-04T08:30:00-05:00|Unemployment Rate": {}
   },
   "macroNews": {
     "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3Mva2V5L2RhdGUvMjAyNi9odG1sL2VjYi5zcDI2": {
