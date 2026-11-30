@@ -118,10 +118,15 @@
     "impact": "Low",
     "forecast": "1.5%",
     "previous": "-2.0%",
+    "actual": "0.5%",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -167,7 +172,7 @@
   {
     "title": "Net Lending to Individuals m/m",
     "country": "GBP",
-    "date": "2026-11-30T04:30:00-05:00",
+    "date": "2026-11-30T04:32:00-05:00",
     "impact": "Low",
     "forecast": "5.6B",
     "previous": "5.8B"
@@ -198,7 +203,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "single_source"
   },
   {
@@ -211,7 +216,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -224,7 +229,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "single_source"
   },
   {
@@ -322,10 +327,15 @@
     "impact": "Low",
     "forecast": "52.5",
     "previous": "52.2",
+    "actual": "52.9",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -343,10 +353,15 @@
     "impact": "Low",
     "forecast": "49.9",
     "previous": "49.4",
+    "actual": "52.9",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -380,10 +395,15 @@
     "impact": "Low",
     "forecast": "52.9",
     "previous": "52.9",
+    "actual": "52.9",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -436,7 +456,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -449,7 +469,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -462,7 +482,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -475,7 +495,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -496,7 +516,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -605,7 +625,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "single_source"
   },
   {
@@ -626,7 +646,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -692,10 +712,15 @@
     "impact": "Low",
     "forecast": "56.0",
     "previous": "57.2",
+    "actual": "51.2",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -705,10 +730,15 @@
     "impact": "Low",
     "forecast": "51.6",
     "previous": "52.0",
+    "actual": "51.2",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -737,7 +767,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "single_source"
   },
   {
@@ -747,10 +777,15 @@
     "impact": "Low",
     "forecast": "51.2",
     "previous": "51.2",
+    "actual": "51.2",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-11-30T10:31:31Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -779,7 +814,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -792,7 +827,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -821,7 +856,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -834,7 +869,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -847,7 +882,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -884,7 +919,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -897,7 +932,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -926,7 +961,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -947,7 +982,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-11-30T01:36:11Z",
+    "resultsLastUpdatedAt": "2026-11-30T10:31:31Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
