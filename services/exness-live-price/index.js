@@ -154,7 +154,7 @@ async function refreshAlerts() {
   console.log(`Loaded ${alerts.length} armed price alert(s).`);
 }
 async function handleTick(tick) {
-  if (Date.now() - lastTickLog >= 5000) {
+  if (Date.now() - lastTickLog >= 1000) {
     console.log(`EURUSD LIVE TICK: bid ${tick.bid.toFixed(5)} ask ${tick.ask.toFixed(5)} mid ${tick.mid.toFixed(5)}`);
     lastTickLog = Date.now();
   }
