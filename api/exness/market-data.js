@@ -108,10 +108,9 @@ async function latestQuote() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!base || !key) throw fail("Supabase market quote storage is not configured", "SUPABASE_CONFIG_MISSING");
   const url = base.replace(/\/$/, "") + "/rest/v1/market_ticks?select=instrument,bid,ask,mid,timestamp,updated_at&instrument=eq.EURUSD&limit=1";
-  const response = await fetch(url, {
-    headers: { apikey: key, Authorization: "Bearer " + key, Accept: "application/json" },
-    cache: "no-store"
-  });
+  const headers = { apikey: key, Accept: "application/json" };
+  if (!key.startsWith("sb_secret_")) headers.Authorization = "Bearer " + key;
+  const response = await fetch(url, { headers, cache: "no-store" });
   if (!response.ok) throw fail("Could not read latest Exness tick from storage", "MARKET_TICK_READ_FAILED");
   const rows = await response.json();
   if (!Array.isArray(rows) || !rows.length) throw fail("No Exness live tick has been stored yet", "LIVE_TICK_NOT_READY");
