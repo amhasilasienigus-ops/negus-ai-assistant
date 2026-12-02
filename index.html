@@ -2987,7 +2987,7 @@ function negusCountdownAm(timestamp,now=Date.now()){
  const delta=Number(timestamp)-now;
  if(!Number.isFinite(delta))return 'ጊዜው አልተረጋገጠም';
  if(delta<=0)return 'ዜናው የተለቀቀ ነው';
- const total=Math.floor(delta/60000),days=Math.floor(total/1440),hours=Math.floor((total%1440)/60),minutes=total%60;
+ const total=Math.ceil(delta/60000),days=Math.floor(total/1440),hours=Math.floor((total%1440)/60),minutes=total%60;
  const parts=[];if(days)parts.push(days+' ቀን');parts.push(String(hours).padStart(2,'0')+' ሰዓት');parts.push(String(minutes).padStart(2,'0')+' ደቂቃ');
  return 'የቀረው ጊዜ፦ '+parts.join(' ');
 }
