@@ -688,7 +688,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
   <h3>Live EUR/USD Market Feed</h3>
  
-  <p>Free BiQuote market feed. External data, not an Exness MT5 connection; prices may differ from your broker.</p>
+  <p>Exness API market feed (read-only). External data, not an Exness MT5 connection; prices may differ from your broker.</p>
  
   <div class="grid">
  
@@ -748,7 +748,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
   <h3>V6.3 · Automatic Market Structure & Entry Analysis</h3>
  
-  <p>Uses closed BiQuote candles only. BOS/CHoCH, liquidity sweeps, FVG, candidate OB and candle confirmation are transparent rule-based approximations, not institutional-grade pattern recognition.</p>
+  <p>Uses closed Exness candles only. BOS/CHoCH, liquidity sweeps, FVG, candidate OB and candle confirmation are transparent rule-based approximations, not institutional-grade pattern recognition.</p>
  
   <div class="result" id="structureSummary">Waiting for M15/M5 candle data...</div>
  
@@ -780,7 +780,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
   <h3>Manual Market Assessment</h3>
  
-  <p>Enter observations from your chart. Automatic analysis is separate BiQuote decision support and is not connected to Exness MT5.</p>
+  <p>Enter observations from your chart. Automatic analysis is separate Exness decision support and is not connected to Exness MT5.</p>
  
   <label>D1 / H4 Direction</label>
  
@@ -854,7 +854,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
    <h3>EUR/USD · NEGUS TradingView Lightweight Chart · V12.4</h3>
 
-   <p><b>አንድ ቻርት ብቻ፦</b> TradingView Lightweight Charts ካንድል ቻርት ላይ NEGUS SMC overlays በቀጥታ ይታያሉ። የዋጋ መረጃው BiQuote ነው፤ ከExness MT5 ዋጋ ጋር ሊለያይ ይችላል። <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts</a></p>
+   <p><b>አንድ ቻርት ብቻ፦</b> TradingView Lightweight Charts ካንድል ቻርት ላይ NEGUS SMC overlays በቀጥታ ይታያሉ። የዋጋ መረጃው Exness ነው፤ ከExness MT5 ዋጋ ጋር ሊለያይ ይችላል። <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts</a></p>
 
    <div class="chart-price-strip">
  
@@ -880,7 +880,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
      <button class="secondary" type="button" onclick="cancelNegusPriceAlert()">Cancel Alerts</button>
     </div>
     <div id="negusPriceAlertStatus" class="result" role="status" aria-live="polite">No active price alerts.</div>
-    <p class="chart-note">Important: የNEGUS ገጹን በChrome ክፍት አድርግና የገበያ ዋጋው እየተዘመነ መሆኑን አረጋግጥ። ገጹ ሲዘጋ ወይም ሲታገድ ይህ ማስጠንቀቂያ አይከታተልም፤ BiQuote ዋጋ ከExness ሊለያይ ይችላል።</p>
+    <p class="chart-note">Important: የNEGUS ገጹን በChrome ክፍት አድርግና የገበያ ዋጋው እየተዘመነ መሆኑን አረጋግጥ። ገጹ ሲዘጋ ወይም ሲታገድ ይህ ማስጠንቀቂያ አይከታተልም፤ Exness ዋጋ ከExness ሊለያይ ይችላል።</p>
    </div>
 
    <label>Chart timeframe</label>
@@ -925,7 +925,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
 nalysis · All Timeframes</h3>
  
-   <p>D1 → H4 → H1 → M15 → M5. Every row is calculated from that timeframe's available closed BiQuote candles. This is rules-based decision support, not a prediction.</p>
+   <p>D1 → H4 → H1 → M15 → M5. Every row is calculated from that timeframe's available closed Exness candles. This is rules-based decision support, not a prediction.</p>
  
    <div id="mtfStatus" class="result">Waiting for all timeframe candles...</div>
  
@@ -1814,11 +1814,11 @@ restoreNegusPriceAlertUI();
  
 /* LIVE MARKET DATA + MULTI-TIMEFRAME RULE ENGINE */
  
-const LIVE_API='https://biquote.io/api';
+const MARKET_API='https://negus-ai-assistant.vercel.app/api/exness/market-data';
  
 
  
-const TF_CONFIG=[['D1','1d',86400],['H4','4h',14400],['H1','1h',3600],['M30','30m',1800],['M15','15m',900],['M5','5m',300]];
+const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',3600],['M30','M30',1800],['M15','M15',900],['M5','M5',300]];
  
 function fmtPrice(n){return Number.isFinite(n)?n.toFixed(5):'--';}
  
@@ -1898,7 +1898,7 @@ function inspectFrame(payload,intervalSeconds){
  const nowSeconds=Math.floor(Date.now()/1000);
  const byTime=new Map();
  normalized.forEach(b=>{
-  // BiQuote timestamps are candle OPEN times. Exclude the active candle even
+  // Exness timestamps are candle OPEN times. Exclude the active candle even
   // if a provider response omits or mislabels its isOpen flag.
   const isClosed=!b.isOpen&&Number.isFinite(intervalSeconds)&&b.time+intervalSeconds<=nowSeconds;
   if(isClosed)byTime.set(b.time,b);
@@ -1915,12 +1915,15 @@ function inspectFrame(payload,intervalSeconds){
 }
  
 async function fetchJSON(url, timeoutMs=12000){
+ const pin=document.getElementById('exnessAccessPin')?.value?.trim()||'';
+ if(!pin)throw new Error('Enter your NEGUS Access PIN in the Exness account panel to load protected Exness market data.');
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
-  const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error'});
-  if(!res.ok)throw new Error('HTTP '+res.status+' from market data provider');
-  return await res.json();
+  const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error',headers:{'X-NEGUS-ACCESS-PIN':pin,'Accept':'application/json'}});
+  const payload=await res.json().catch(()=>({}));
+  if(!res.ok||payload.ok===false)throw new Error(payload.error||('HTTP '+res.status+' from Exness market data'));
+  return payload;
  }finally{clearTimeout(timeout);}
 }
 
@@ -1929,8 +1932,8 @@ async function refreshLiveMarket(){
  liveFetchBusy=true;
  setText('feedStatus','Updating');
  try{
-  const quotePromise=fetchJSON(LIVE_API+'/EURUSD')
-   .then(q=>({ok:!!q&&typeof q==='object',data:q,error:!!q&&typeof q==='object'?'':'Market quote response is invalid'}))
+  const quotePromise=fetchJSON(MARKET_API+'?type=quote')
+   .then(payload=>{const q=payload&&payload.quote;return {ok:!!q&&typeof q==='object',data:q,error:!!q&&typeof q==='object'?'':'Exness live quote response is invalid'};})
    .catch(error=>({ok:false,data:null,error:String(error&&error.name==='AbortError'?'Quote request timed out':(error&&error.message?error.message:error))}));
   const [quoteResultRaw]=await Promise.all([quotePromise]);
   const quoteData=quoteResultRaw.data;
@@ -1945,7 +1948,7 @@ async function refreshLiveMarket(){
   for(let i=0;i<TF_CONFIG.length;i+=3){
    const batch=TF_CONFIG.slice(i,i+3).map(async([name,interval,intervalSeconds])=>{
     try{
-     const data=await fetchJSON(LIVE_API+'/EURUSD/ohlc?interval='+interval+'&limit=250',35000);
+     const data=await fetchJSON(MARKET_API+'?type=candles&timeframe='+encodeURIComponent(interval)+'&count=250',35000);
      return [name,inspectFrame(data,intervalSeconds)];
     }catch(error){
      return [name,{ok:false,count:0,error:String(error&&error.name==='AbortError'?'Candle request timed out':(error&&error.message?error.message:error))}];
@@ -1998,7 +2001,7 @@ function renderLiveMarket(){
  
  const age=Number(q.quoteAgeSeconds);
  
- setText('feedUpdated','Source: BiQuote · '+(Number.isFinite(age)?'Quote age '+age+' sec':'Quote age unavailable')+' · '+new Date().toLocaleTimeString());
+ setText('feedUpdated','Source: Exness · '+(Number.isFinite(age)?'Quote age '+age+' sec':'Quote age unavailable')+' · '+new Date().toLocaleTimeString());
  
  updateChartQuote();renderMultiTimeframePanel();checkNegusPriceAlert(q);
  
@@ -2372,7 +2375,7 @@ function renderSmartChart(forceFit=false){
   if(oldRange&&!forceFit){try{smartChart.timeScale().setVisibleLogicalRange(oldRange);}catch(e){smartChart.timeScale().fitContent();}}
   else {smartChart.timeScale().fitContent();}
  
-  smartChartLastTF=tf;updateChartQuote();drawSmartOverlays();setText('chartStatus',tf+' · '+bars.length+' ካንድሎች ታይተዋል · ሙሉ የተገኘ ታሪክ · የቀጥታ ዋጋ በተለየ መለኪያ · BiQuote · '+new Date().toLocaleTimeString());
+  smartChartLastTF=tf;updateChartQuote();drawSmartOverlays();setText('chartStatus',tf+' · '+bars.length+' ካንድሎች ታይተዋል · ሙሉ የተገኘ ታሪክ · የቀጥታ ዋጋ በተለየ መለኪያ · Exness · '+new Date().toLocaleTimeString());
  
  }catch(err){console.error('Smart chart render failed',err);setText('chartStatus','Chart update error: '+String(err.message||err));}
  
@@ -2468,7 +2471,7 @@ function startLiveUpdates(){
  
  refreshLiveMarket();setInterval(refreshLiveMarket,60000);
  
- setInterval(async()=>{try{const q=await fetchJSON(LIVE_API+'/EURUSD');if(q&&typeof q==='object'){liveQuote=q;lastQuoteError='';renderLiveMarket();}}catch(e){lastQuoteError=String(e&&e.name==='AbortError'?'Quote request timed out':(e&&e.message?e.message:e));setText('feedStatus','ERROR');setText('feedUpdated','Quote refresh failed: '+lastQuoteError+'. Candle feed status is unchanged.');}},10000);
+ setInterval(async()=>{try{const payload=await fetchJSON(MARKET_API+'?type=quote',8000),q=payload&&payload.quote;if(q&&typeof q==='object'){liveQuote=q;lastQuoteError='';renderLiveMarket();}}catch(e){lastQuoteError=String(e&&e.name==='AbortError'?'Quote request timed out':(e&&e.message?e.message:e));setText('feedStatus','ERROR');setText('feedUpdated','Exness live quote refresh failed: '+lastQuoteError+'. Candle feed status is unchanged.');}},2000);
  
 }
  
@@ -3091,7 +3094,7 @@ function negusFormatEventTimes(timestamp,referenceNow=Date.now()){
 function negusBuildLiveWorkspace(){
   const now=Date.now();
   const quote=liveQuote&&typeof liveQuote==='object'?{
-    source:'BiQuote',pair:'EUR/USD',
+    source:'Exness',pair:'EUR/USD',
     bid:Number.isFinite(Number(liveQuote.bid))?Number(liveQuote.bid):null,
     ask:Number.isFinite(Number(liveQuote.ask))?Number(liveQuote.ask):null,
     mid:Number.isFinite(Number(liveQuote.mid))?Number(liveQuote.mid):null,
@@ -3131,7 +3134,7 @@ function negusBuildLiveWorkspace(){
     generatedAtEthiopia:new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',dateStyle:'medium',timeStyle:'medium'}).format(now),
     generatedAtTraditional:negusFormatEventTimes(now,now).dateEthiopia+' · '+negusFormatEventTimes(now,now).timeTraditional,
     pair:'EUR/USD',
-    marketData:{source:'BiQuote public market-data endpoint',status:quote?(quote.stale===true?'stale':String(quote.marketState||'loaded')):'unavailable',quoteError:lastQuoteError||null,candleStatus:Object.keys(lastCandleErrors).length?'incomplete':'validated_or_not_yet_loaded',candleErrors:lastCandleErrors,quote,timeframes},
+    marketData:{source:'Exness public market-data endpoint',status:quote?(quote.stale===true?'stale':String(quote.marketState||'loaded')):'unavailable',quoteError:lastQuoteError||null,candleStatus:Object.keys(lastCandleErrors).length?'incomplete':'validated_or_not_yet_loaded',candleErrors:lastCandleErrors,quote,timeframes},
     fundamentalData:window.negusFundamentalSnapshot||{status:'unavailable',fundamentalBias:'WAIT',reason:'No verified fundamental snapshot loaded.'},
     macroNews:window.negusMacroNews||{status:'unavailable',items:[],limitation:'Official RSS feed not loaded.'},
     economicCalendar:{
