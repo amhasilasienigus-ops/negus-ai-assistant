@@ -138,10 +138,10 @@ module.exports = async function handler(req, res) {
     }
     if (type !== "candles") return send(res, 400, { ok: false, error: "type must be quote or candles" });
     const tf = String(req.query.timeframe || "M15").toUpperCase();
-    const allowed = new Set(["D1", "H4", "H1", "M30", "M15", "M5"]);
+    const allowed = new Set(["D1", "H4", "H1", "M30", "M15", "M5", "M1"]);
     if (!allowed.has(tf)) return send(res, 400, { ok: false, error: "Unsupported timeframe" });
     const count = Math.max(30, Math.min(500, Number.parseInt(req.query.count || "250", 10) || 250));
-    const seconds = { D1: 86400, H4: 14400, H1: 3600, M30: 1800, M15: 900, M5: 300 }[tf];
+    const seconds = { D1: 86400, H4: 14400, H1: 3600, M30: 1800, M15: 900, M5: 300, M1: 60 }[tf];
     const from = new Date(Date.now() - count * seconds * 1000).toISOString();
     const accountId = process.env.EXN_ACCOUNT_ID;
     if (!/^\d{1,20}$/.test(accountId)) throw fail("Invalid Exness account ID", "ACCOUNT_ID_INVALID");
