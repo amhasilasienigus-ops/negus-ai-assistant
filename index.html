@@ -2999,6 +2999,15 @@ function negusUpdateNewsCountdowns(){
   if(timestamp<=now)el.classList.add('released');else el.classList.remove('released');
  });
 }
+function negusGroupNewsByRelease(events){
+ const groups=new Map();
+ events.forEach(e=>{
+  const key=String(e.currency||'').toUpperCase()+'|'+String(Number(e.time));
+  if(!groups.has(key))groups.set(key,{currency:String(e.currency||'').toUpperCase(),time:Number(e.time),events:[]});
+  groups.get(key).events.push(e);
+ });
+ return Array.from(groups.values()).sort((a,b)=>a.time-b.time);
+}
 function negusRenderFundamentalNews(upcoming,released){
  const host=document.getElementById('fundamentalNews');if(!host)return;
  const now=Date.now();
@@ -3006,33 +3015,39 @@ function negusRenderFundamentalNews(upcoming,released){
   host.innerHTML='<div class="news-summary"><b>የዜና ምንጭ አልተረጋገጠም፦</b> '+escapeNewsText(newsCalendarState.message||'Economic Calendar አልተጫነም።')+' · የዜና አደጋውን እንደተፈተሸ አትቁጠር።</div>';
   return;
  }
- const next=upcoming.find(e=>e.time>=now);
- const upcomingHtml=upcoming.filter(e=>e.time>=now).slice(0,8).map(e=>{
-  const info=explainNewsEvent(e),times=negusFormatEventTimes(e.time,now),actual=String(e.actual??'').trim(),forecast=String(e.forecast??'').trim(),previous=String(e.previous??'').trim();
-  return '<div class="news-event"><b>['+escapeNewsText(e.currency)+'] '+escapeNewsText(e.title)+'</b> · <span class="warning">ከፍተኛ ተፅዕኖ</span>'+
+ const upcomingGroups=negusGroupNewsByRelease(upcoming.filter(e=>e.time>=now));
+ const releasedGroups=negusGroupNewsByRelease(released);
+ const next=upcomingGroups[0];
+ const upcomingHtml=upcomingGroups.slice(0,8).map(group=>{
+  const times=negusFormatEventTimes(group.time,now);
+  const details=group.events.map(e=>{
+   const info=explainNewsEvent(e),actual=String(e.actual??'').trim(),forecast=String(e.forecast??'').trim(),previous=String(e.previous??'').trim();
+   return '<div class="news-explain"><b>'+escapeNewsText(e.title)+'</b><br>Actual / Forecast / Previous: '+escapeNewsText(actual||'ገና አልተለቀቀም')+' / '+escapeNewsText(forecast||'—')+' / '+escapeNewsText(previous||'—')+'<br>'+escapeNewsText(newsExplainAm(info.kind))+' '+escapeNewsText(newsPairAm(info))+'</div>';
+  }).join('');
+  const advice=group.events.map(e=>newsRecommendationAm(e,explainNewsEvent(e))).filter(Boolean).join(' ');
+  return '<div class="news-event"><b>['+escapeNewsText(group.currency)+'] '+escapeNewsText(group.events.map(e=>e.title).join(' · '))+'</b> · <span class="warning">ከፍተኛ ተፅዕኖ · አንድ የልቀት ሰዓት</span>'+
    '<div class="news-explain"><b>UTC+3 (EAT):</b> '+escapeNewsText(times.timeEAT)+'<br><b>የኢትዮጵያ ባህላዊ ሰዓት:</b> '+escapeNewsText(times.dateEthiopia+' · '+times.timeTraditional)+'<br><b>UTC:</b> '+escapeNewsText(times.timeUTC)+'</div>'+
-   '<div class="news-countdown" data-news-countdown="'+Number(e.time)+'">'+escapeNewsText(negusCountdownAm(e.time,now))+'</div>'+
-   '<div class="news-explain"><b>ዜናው የሚለካው፦</b> '+escapeNewsText(newsExplainAm(info.kind))+'</div>'+
-   '<div class="news-explain"><b>የሚጠበቀው ተፅዕኖ፦</b> '+escapeNewsText(newsPairAm(info))+'</div>'+
-   '<div class="news-explain"><b>Actual / Forecast / Previous:</b> '+escapeNewsText(actual||'ገና አልተለቀቀም')+' / '+escapeNewsText(forecast||'—')+' / '+escapeNewsText(previous||'—')+'</div>'+
-   '<div class="news-impact"><b>ሙያዊ ምክር፦</b> '+escapeNewsText(newsRecommendationAm(e,info))+'</div></div>';
+   '<div class="news-countdown" data-news-countdown="'+Number(group.time)+'">'+escapeNewsText(negusCountdownAm(group.time,now))+'</div>'+details+
+   '<div class="news-impact"><b>ሙያዊ ምክር፦</b> '+escapeNewsText(advice)+'</div></div>';
  }).join('');
- const releasedHtml=released.map(e=>{
-  const info=explainNewsEvent(e),times=negusFormatEventTimes(e.time,now),hasActual=String(e.actual??'').trim()!==''&&String(e.actual??'').trim()!=='-';
-  return '<div class="news-event"><b>['+escapeNewsText(e.currency)+'] '+escapeNewsText(e.title)+'</b> · <span class="ok">የተለቀቀ</span>'+
-   '<div class="news-explain"><b>UTC+3 (EAT):</b> '+escapeNewsText(times.timeEAT)+'<br><b>የኢትዮጵያ ባህላዊ ሰዓት:</b> '+escapeNewsText(times.dateEthiopia+' · '+times.timeTraditional)+'<br><b>UTC:</b> '+escapeNewsText(times.timeUTC)+'</div>'+
-   '<div class="news-explain"><b>Actual / Forecast / Previous:</b> '+escapeNewsText(hasActual?e.actual:'ውጤት አልተገኘም')+' / '+escapeNewsText(e.forecast||'—')+' / '+escapeNewsText(e.previous||'—')+'</div>'+
-   '<div class="news-impact"><b>የተረጋገጠ የዜና ትርጓሜ፦</b> '+escapeNewsText(hasActual?newsConclusionAm(e,info):'Actual ስለሌለ የተፈጸመው ተፅዕኖ አልተረጋገጠም።')+'</div></div>';
+ const releasedHtml=releasedGroups.map(group=>{
+  const times=negusFormatEventTimes(group.time,now);
+  const details=group.events.map(e=>{
+   const info=explainNewsEvent(e),hasActual=String(e.actual??'').trim()!==''&&String(e.actual??'').trim()!=='-';
+   return '<div class="news-explain"><b>'+escapeNewsText(e.title)+'</b><br>Actual / Forecast / Previous: '+escapeNewsText(hasActual?e.actual:'ውጤት አልተገኘም')+' / '+escapeNewsText(e.forecast||'—')+' / '+escapeNewsText(e.previous||'—')+'<br>'+escapeNewsText(hasActual?newsConclusionAm(e,info):'Actual ስለሌለ የተፈጸመው ተፅዕኖ አልተረጋገጠም።')+'</div>';
+  }).join('');
+  return '<div class="news-event"><b>['+escapeNewsText(group.currency)+'] '+escapeNewsText(group.events.map(e=>e.title).join(' · '))+'</b> · <span class="ok">የተለቀቀ · አንድ የልቀት ሰዓት</span>'+
+   '<div class="news-explain"><b>UTC+3 (EAT):</b> '+escapeNewsText(times.timeEAT)+'<br><b>የኢትዮጵያ ባህላዊ ሰዓት:</b> '+escapeNewsText(times.dateEthiopia+' · '+times.timeTraditional)+'<br><b>UTC:</b> '+escapeNewsText(times.timeUTC)+'</div>'+details+'</div>';
  }).join('');
- host.innerHTML=(next?'<div class="news-summary"><b>ቀጣይ ከፍተኛ ተፅዕኖ ያለው ዜና፦</b> '+escapeNewsText(next.currency+' · '+next.title)+'<div class="news-countdown" data-news-countdown="'+Number(next.time)+'">'+escapeNewsText(negusCountdownAm(next.time,now))+'</div></div>':'<div class="news-summary">በተጫነው የቀን መቁጠሪያ ውስጥ ቀጣይ ከፍተኛ ተፅዕኖ ያለው USD/EUR ዜና አልተገኘም። ይህ ሁሉም ዜና የለም ማለት አይደለም።</div>')+
-  (upcomingHtml?'<div class="news-summary"><b>ቀጣይ ዜናዎች</b>'+upcomingHtml+'</div>':'')+
+ host.innerHTML=(next?'<div class="news-summary"><b>ቀጣይ ከፍተኛ ተፅዕኖ ያለው የዜና ልቀት፦</b> '+escapeNewsText(next.currency+' · '+next.events.map(e=>e.title).join(' · '))+'<div class="news-countdown" data-news-countdown="'+Number(next.time)+'">'+escapeNewsText(negusCountdownAm(next.time,now))+'</div></div>':'<div class="news-summary">በተጫነው የቀን መቁጠሪያ ውስጥ ቀጣይ ከፍተኛ ተፅዕኖ ያለው USD/EUR ዜና አልተገኘም። ይህ ሁሉም ዜና የለም ማለት አይደለም።</div>')+
+  (upcomingHtml?'<div class="news-summary"><b>ቀጣይ የዜና ልቀቶች</b>'+upcomingHtml+'</div>':'')+
   (releasedHtml?'<div class="news-summary"><b>የተለቀቁ ዜናዎች · የቅርብ ጊዜ</b>'+releasedHtml+'</div>':'');
  negusUpdateNewsCountdowns();
 }
 
 function negusRenderFundamentals(data){
  const complete=data&&data.status==='verified_inputs',cs=data?.currencyStrength||{},eur=cs.EUR||{},usd=cs.USD||{};
- negusSetText('fundamentalStatus',complete?'DATA VERIFIED':'WAIT · INCOMPLETE');
+ negusSetText('fundamentalStatus',complete?'DATA RECEIVED · SOURCE AGE SHOWN':'WAIT · INCOMPLETE');
  negusSetText('eurStrength',eur.label||'UNAVAILABLE');negusSetText('eurStrengthMeta',eur.scorePct!==null&&eur.scorePct!==undefined&&Number.isFinite(Number(eur.scorePct))?negusPct(eur.scorePct)+' · '+(eur.pairsUsed||0)+' pairs':'Insufficient fresh EUR crosses');
  negusSetText('usdStrength',usd.label||'UNAVAILABLE');negusSetText('usdStrengthMeta',usd.scorePct!==null&&usd.scorePct!==undefined&&Number.isFinite(Number(usd.scorePct))?negusPct(usd.scorePct)+' · '+(usd.pairsUsed||0)+' pairs':'Insufficient fresh USD crosses');
  const bias=data?.fundamentalBias||'WAIT';
