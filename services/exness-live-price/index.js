@@ -139,9 +139,11 @@ function findTick(value, depth = 0) {
 }
 
 let stopped = false;
+let activeSocket = null;
 let reconnectDelay = 1000;
 let alerts = [];
 let lastAlertRefresh = 0;
+let lastTickLog = 0;
 const pending = new Set();
 
 async function refreshAlerts() {
@@ -150,6 +152,10 @@ async function refreshAlerts() {
   console.log(`Loaded ${alerts.length} armed price alert(s).`);
 }
 async function handleTick(tick) {
+  if (Date.now() - lastTickLog >= 5000) {
+    console.log(`EURUSD LIVE TICK: bid ${tick.bid.toFixed(5)} ask ${tick.ask.toFixed(5)} mid ${tick.mid.toFixed(5)}`);
+    lastTickLog = Date.now();
+  }
   if (Date.now() - lastAlertRefresh > 5000) {
     try { await refreshAlerts(); } catch (error) { console.error("Alert refresh failed:", error.message); }
   }
@@ -179,10 +185,12 @@ async function connectLoop() {
     let socket;
     try {
       const accessPoint = await discoverAccessPoint();
+      if (stopped) break;
       const path = `/v1/server-events/accounts/${encodeURIComponent(EXN_ACCOUNT_ID)}/ws/ticks`;
       const wsUrl = accessPoint.replace(/^https:/, "wss:") + path;
       console.log("Connecting to Exness EURUSD live tick stream.");
       socket = new WebSocket(wsUrl, "exness-ws-protocol", { headers: signedHeaders(path), handshakeTimeout: 15000, perMessageDeflate: false });
+      activeSocket = socket;
       await new Promise((resolve, reject) => {
         let opened = false;
         const timer = setTimeout(() => reject(new Error("Exness WebSocket connection timed out.")), 20000);
@@ -209,6 +217,7 @@ async function connectLoop() {
     } catch (error) {
       console.error("Live tick worker connection error:", error.message);
     } finally {
+      if (activeSocket === socket) activeSocket = null;
       if (socket && socket.readyState === WebSocket.OPEN) socket.close();
     }
     if (!stopped) {
@@ -218,8 +227,17 @@ async function connectLoop() {
     }
   }
 }
-process.on("SIGTERM", () => { stopped = true; console.log("SIGTERM received; stopping live tick worker."); });
-process.on("SIGINT", () => { stopped = true; console.log("SIGINT received; stopping live tick worker."); });
+function stopWorker(signal) {
+  if (stopped) return;
+  stopped = true;
+  console.log(`${signal} received; stopping live tick worker.`);
+  if (activeSocket) {
+    if (activeSocket.readyState === WebSocket.OPEN) activeSocket.close(1000, "Worker stopping");
+    else if (activeSocket.readyState === WebSocket.CONNECTING) activeSocket.terminate();
+  }
+}
+process.once("SIGTERM", () => stopWorker("SIGTERM"));
+process.once("SIGINT", () => stopWorker("SIGINT"));
 
 (async () => {
   await refreshAlerts();
