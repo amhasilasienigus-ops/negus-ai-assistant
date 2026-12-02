@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 // NEGUS AI — persistent Exness EUR/USD live-tick alert worker.
 // Runs as a Render Background Worker (not a Vercel serverless function).
 // READ-ONLY: signed GET WebSocket handshake; no trading operations.
