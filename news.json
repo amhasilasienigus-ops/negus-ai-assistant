@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T12:08:02.108Z",
+  "generatedAt": "2026-12-02T10:45:07.371Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
+      "currency": "EUR",
+      "source": "European Central Bank",
+      "title": "ECB publishes new digital euro progress report",
+      "summary": "",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+      "publishedAt": "2026-12-02T09:00:00.000Z"
+    },
     {
       "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvZ292Y2RlYy9vdGhlcmRlYy8yMDI2L2h0bWwv",
       "currency": "EUR",
@@ -14,15 +23,6 @@
       "summary": "",
       "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
       "publishedAt": "2026-11-27T14:00:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
-      "currency": "EUR",
-      "source": "European Central Bank",
-      "title": "ECB Consumer Expectations Survey results – October 2026",
-      "summary": "",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
-      "publishedAt": "2026-11-27T09:00:00.000Z"
     },
     {
       "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvZ2RwLXNlY29uZC1lc3RpbWF0ZS1hbmQtY29ycG9y",
@@ -96,10 +96,10 @@
       "itemsFound": 20,
       "relevantItems": 1,
       "sampleTitles": [
-        "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
         "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
-        "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-        "Federal Reserve announces College Fed Challenge winners"
+        "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+        "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026"
       ]
     },
     {
@@ -159,12 +159,12 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 5,
+      "relevantItems": 6,
       "sampleTitles": [
+        "ECB publishes new digital euro progress report",
+        "Christine Lagarde: Why financial literacy matters for Europe’s future",
         "Piero Cipollone: Interview with The Banker",
-        "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
-        "Piero Cipollone: Interview with The Asian Banker",
-        "Boris Vujčić: Interview with Kurier"
+        "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament"
       ]
     },
     {
