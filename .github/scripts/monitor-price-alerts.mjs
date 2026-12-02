@@ -1,5 +1,16 @@
 // NEGUS AI background dual-threshold EUR/USD alert monitor.
 // Runs alongside (does not replace) the existing BUY/SELL setup monitor.
+import { createHash } from "node:crypto";
+
+// OneSignal requires idempotency_key to be a UUID. Create a stable UUID-shaped
+// value from the alert/threshold/time bucket so retries are safely deduplicated.
+function makeIdempotencyUuid(value) {
+  const hex = createHash("sha256").update(value).digest("hex").slice(0, 32).split("");
+  hex[12] = "5";
+  hex[16] = ((parseInt(hex[16], 16) & 0x3) | 0x8).toString(16);
+  const s = hex.join("");
+  return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`;
+}
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const APP_ID = process.env.ONESIGNAL_APP_ID;
@@ -42,7 +53,7 @@ for (const row of rows) {
   const target = hitUpper ? upper : lower;
   const nr = await fetch("https://api.onesignal.com/notifications?c=push", {
     method: "POST", headers: { Authorization: `Key ${ONESIGNAL_KEY}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ app_id: APP_ID, include_subscription_ids: [sid], headings: { en: "NEGUS AI PRICE ALERT" }, contents: { en: `NEGUS AI PRICE ALERT — EUR/USD ${price.toFixed(5)} reached your ${direction} target ${target.toFixed(5)}.` }, url: APP_URL, idempotency_key: `negus-price-${row.id}-${direction}-${target}-${Math.floor(Date.now()/300000)}` })
+    body: JSON.stringify({ app_id: APP_ID, include_subscription_ids: [sid], headings: { en: "NEGUS AI PRICE ALERT" }, contents: { en: `NEGUS AI PRICE ALERT — EUR/USD ${price.toFixed(5)} reached your ${direction} target ${target.toFixed(5)}.` }, url: APP_URL, idempotency_key: makeIdempotencyUuid(`negus-price-${row.id}-${direction}-${target}-${Math.floor(Date.now()/300000)}`) })
   });
   const result = await nr.json().catch(() => ({}));
   if (!nr.ok || !result.id) throw new Error(`OneSignal failed for alert ${row.id}: HTTP ${nr.status} ${JSON.stringify(result)}`);
