@@ -175,7 +175,7 @@ async function connectLoop() {
       const path = `/v1/server-events/accounts/${encodeURIComponent(EXN_ACCOUNT_ID)}/ws/ticks`;
       const wsUrl = accessPoint.replace(/^https:/, "wss:") + path;
       console.log("Connecting to Exness EURUSD live tick stream.");
-      socket = new WebSocket(wsUrl, { headers: signedHeaders(path), handshakeTimeout: 15000 });
+      socket = new WebSocket(wsUrl, "exness-ws-protocol", { headers: signedHeaders(path), handshakeTimeout: 15000, perMessageDeflate: false });
       await new Promise((resolve, reject) => {
         let opened = false;
         const timer = setTimeout(() => reject(new Error("Exness WebSocket connection timed out.")), 20000);
