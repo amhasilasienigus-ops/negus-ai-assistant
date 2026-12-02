@@ -175,9 +175,9 @@ async function refreshAlerts() {
 }
 async function handleTick(tick) {
   if (Date.now() - lastMarketWrite >= 1000) {
+    lastMarketWrite = Date.now();
     try {
       await storeLatestTick(tick);
-      lastMarketWrite = Date.now();
     } catch (error) {
       console.error("Exness market tick storage failed:", error.message);
     }
