@@ -885,7 +885,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
 
    <label>Chart timeframe</label>
  
-   <select id="chartTF" onchange="changeChart()"><option value="M5">M5 · Entry</option><option value="M15" selected>M15 · Confirmation</option><option value="M30">M30 · Intraday Structure</option><option value="H1">H1 · Bias</option><option value="H4">H4 · Structure</option><option value="D1">D1 · Direction</option></select>
+   <select id="chartTF" onchange="changeChart()"><option value="M1">M1 · Fine Entry Refinement</option><option value="M5">M5 · Entry</option><option value="M15" selected>M15 · Confirmation</option><option value="M30">M30 · Intraday Structure</option><option value="H1">H1 · Bias</option><option value="H4">H4 · Structure</option><option value="D1">D1 · Direction</option></select>
  
    <h4 class="chart-subheading">የNEGUS ተደራቢ መለያዎች · በዚሁ ቻርት ላይ</h4>
    <p class="small">የሚከተሉት የSMC መስመሮችና ዞኖች ከካንድሎቹ ጋር በአንድ የቻርት ቦታ ላይ ይሳላሉ።</p>
@@ -915,7 +915,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
    <div id="chartStatus" class="chart-status">Waiting for live candle data and chart library...</div>
  
-   <p class="chart-note">SMC MASTER ON/OFF controls BOS/CHoCH, FVG, candidate OB and liquidity layers. Support / Resistance remains independent. M30 is an additional chart timeframe. With ALL TIMEFRAMES · MTF enabled, Support/Resistance, FVG and liquidity references from D1, H4, H1, M30, M15 and M5 are drawn together. Selected-timeframe BOS/CHoCH and candidate OB remain available as focused layers.</p>
+   <p class="chart-note">SMC MASTER ON/OFF controls BOS/CHoCH, FVG, candidate OB and liquidity layers. Support / Resistance remains independent. M30 is an additional chart timeframe. With ALL TIMEFRAMES · MTF enabled, FVG and liquidity references from D1, H4, H1, M30, M15, M5 and M1 are drawn together. Support / Resistance uses the broader D1-to-M5 structure to reduce M1 noise. Selected-timeframe BOS/CHoCH and candidate OB remain available as focused layers.</p>
  
   </div>
  
@@ -925,7 +925,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
 nalysis · All Timeframes</h3>
  
-   <p>D1 → H4 → H1 → M15 → M5. Every row is calculated from that timeframe's available closed Exness candles. This is rules-based decision support, not a prediction.</p>
+   <p>D1 → H4 → H1 → M15 → M5 → M1. M1 is optional entry refinement and never overrides higher-timeframe direction. Every row uses closed Exness candles; this is rules-based decision support, not a prediction.</p>
  
    <div id="mtfStatus" class="result">Waiting for all timeframe candles...</div>
  
@@ -1818,7 +1818,7 @@ const MARKET_API='https://negus-ai-assistant.vercel.app/api/exness/market-data';
  
 
  
-const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',3600],['M30','M30',1800],['M15','M15',900],['M5','M5',300]];
+const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',3600],['M30','M30',1800],['M15','M15',900],['M5','M5',300],['M1','M1',60]];
  
 function fmtPrice(n){return Number.isFinite(n)?n.toFixed(5):'--';}
  
@@ -1975,7 +1975,7 @@ async function refreshLiveMarket(){
   }
   const failed=frames.filter(([,frame])=>!frame.ok);
   const quoteNote=lastQuoteError?'Quote error: '+lastQuoteError+'. ':'';
-  const candleNote=failed.length?'Candle data incomplete: '+failed.map(([tf,frame])=>tf+' ('+(frame.error||'validation failed')+')').join('; ')+'.':'All six timeframe candle feeds validated.';
+  const candleNote=failed.length?'Candle data incomplete: '+failed.map(([tf,frame])=>tf+' ('+(frame.error||'validation failed')+')').join('; ')+'.':'All seven timeframe candle feeds validated.';
   setText('feedUpdated',quoteNote+candleNote+' Quote and candle status are tracked independently.');
  }catch(error){
   const message=String(error&&error.message?error.message:error);
@@ -2212,9 +2212,9 @@ function renderMultiTimeframePanel(){
  
  body.innerHTML=rows.join('');
  
- const ready=TF_CONFIG.filter(([tf])=>tf!=='M30'&&frames[tf]&&frames[tf].ok).length;
+ const ready=TF_CONFIG.filter(([tf])=>frames[tf]&&frames[tf].ok).length;
  
- if(status)status.innerHTML='<b>'+ready+'/6 timeframes ready</b> · Current reference price: <b>'+fmtPrice(price)+'</b> · Each row uses closed candles only.';
+ if(status)status.innerHTML='<b>'+ready+'/7 timeframes ready</b> · Current reference price: <b>'+fmtPrice(price)+'</b> · Each row uses closed candles only.';
  
 }
  
@@ -2306,7 +2306,7 @@ function drawSmartOverlays(){
   ctx.save();ctx.fillStyle=color+'18';ctx.strokeStyle=color+'aa';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.fillRect(x1,top,x2-x1,bottom-top);ctx.strokeRect(x1,top,x2-x1,bottom-top);ctx.setLineDash([]);labelQueue.push({y:Math.max(10,top+11),label,color});ctx.restore();
  };
  const frames=liveFrames||{},price=chartPrice(),tf=document.getElementById('chartTF')?.value||'M15',allTF=!!document.getElementById('overlayAllTF')?.checked;
- const tfs=allTF?['D1','H4','H1','M30','M15','M5']:[tf];
+ const tfs=allTF?['D1','H4','H1','M30','M15','M5','M1']:[tf];
  if(overlayOn('overlaySR')){
   const visibleSR=getSRDisplayZones(frames,price);
   visibleSR.forEach(z=>{
