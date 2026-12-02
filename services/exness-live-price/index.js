@@ -27,6 +27,8 @@ if (!/^\d{1,20}$/.test(EXN_ACCOUNT_ID)) throw new Error("EXN_ACCOUNT_ID must be 
 const dbBase = SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/price_alerts";
 const authHeaders = SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_secret_")
   ? {} : { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` };
+const marketDbBase = SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/market_ticks";
+
 
 function base64url(buffer) {
   return buffer.toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
@@ -96,6 +98,23 @@ async function loadAlerts() {
   const rows = await supabase("?select=id,onesignal_subscription_id,upper_price,lower_price,is_armed&is_armed=eq.true");
   return Array.isArray(rows) ? rows : [];
 }
+async function storeLatestTick(tick) {
+  const timestamp = tick.timestamp && Number.isFinite(Date.parse(tick.timestamp))
+    ? new Date(tick.timestamp).toISOString() : new Date().toISOString();
+  const response = await fetch(marketDbBase + "?on_conflict=instrument", {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_SERVICE_ROLE_KEY, ...authHeaders,
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates,return=minimal"
+    },
+    body: JSON.stringify({
+      instrument: "EURUSD", bid: tick.bid, ask: tick.ask, mid: tick.mid,
+      timestamp, updated_at: new Date().toISOString()
+    })
+  });
+  if (!response.ok) throw new Error(`Market tick storage HTTP ${response.status}: ${(await response.text()).slice(0, 240)}`);
+}
 async function sendAlert(row, direction, target, price) {
   const sid = String(row.onesignal_subscription_id || "");
   if (!sid) throw new Error(`Armed alert ${row.id} has no OneSignal subscription ID.`);
@@ -129,7 +148,7 @@ function findTick(value, depth = 0) {
   const bid = Number(value.bid ?? value.bid_price ?? value.b);
   const ask = Number(value.ask ?? value.ask_price ?? value.a);
   if ((!symbol || symbol === "EURUSD" || symbol === "EUR/USD") && Number.isFinite(bid) && bid > 0 && Number.isFinite(ask) && ask >= bid) {
-    return { bid, ask, mid: (bid + ask) / 2, symbol: symbol || "EURUSD" };
+    return { bid, ask, mid: (bid + ask) / 2, symbol: symbol || "EURUSD", timestamp: value.timestamp ?? value.time ?? null };
   }
   for (const key of ["data", "tick", "ticks", "payload", "result", "event", "market_data"]) {
     if (value[key] && typeof value[key] === "object") {
@@ -146,6 +165,7 @@ let reconnectDelay = 1000;
 let alerts = [];
 let lastAlertRefresh = 0;
 let lastTickLog = 0;
+let lastMarketWrite = 0;
 const pending = new Set();
 
 async function refreshAlerts() {
@@ -154,6 +174,14 @@ async function refreshAlerts() {
   console.log(`Loaded ${alerts.length} armed price alert(s).`);
 }
 async function handleTick(tick) {
+  if (Date.now() - lastMarketWrite >= 1000) {
+    try {
+      await storeLatestTick(tick);
+      lastMarketWrite = Date.now();
+    } catch (error) {
+      console.error("Exness market tick storage failed:", error.message);
+    }
+  }
   if (Date.now() - lastTickLog >= 1000) {
     console.log(`EURUSD LIVE TICK: bid ${tick.bid.toFixed(5)} ask ${tick.ask.toFixed(5)} mid ${tick.mid.toFixed(5)}`);
     lastTickLog = Date.now();
