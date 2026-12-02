@@ -2863,6 +2863,7 @@ async function connectExnessAccount(event) {
     }
 
     exnessRenderAccount(payload);
+    refreshLiveMarket(); // Immediately load Exness candles after the user authenticates.
   } catch (error) {
     exnessResetDisplay();
     if (error && error.name === 'AbortError' && !pinInput.value.trim()) {
