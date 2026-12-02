@@ -80,6 +80,7 @@ td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
 .tablewrap{overflow-x:auto}
  
 .chart-shell{position:relative;width:100%;height:520px;border:1px solid #d5dce5;border-radius:10px;overflow:hidden;background:#fff}.chart-host{position:absolute;inset:0}.chart-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:11px;color:var(--muted)}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.chart-status{font-size:11px;color:var(--muted);margin-top:7px}
+.news-countdown{margin:8px 0;padding:9px 11px;border:1px solid #806a36;border-radius:8px;background:#2a2416;color:#ffd76a;font-weight:800;font-size:14px;letter-spacing:.2px}.news-countdown.released{border-color:#286b54;background:#11291f;color:#65dcb0}
 .chart-subheading{font-size:14px;color:var(--gold);margin:18px 0 5px}.news-event{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.55}.news-event:last-child{border-bottom:0}.news-explain{font-size:12px;color:var(--muted);margin-top:5px}.news-impact{font-size:12px;margin-top:5px;padding:7px 9px;background:#111d2e;border-radius:7px}.news-summary{border:1px solid #3b4d64;background:#101d2e;padding:12px;border-radius:9px;margin:12px 0;line-height:1.6}.news-summary b{color:var(--gold)}
  
 .chart-price-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.chart-price-cell{background:#fff;border:1px solid #dce3eb;border-radius:9px;padding:10px;min-width:0}.chart-price-label{font-size:10px;color:var(--muted);letter-spacing:.4px}.chart-price-value{font-size:clamp(15px,3.4vw,22px);font-weight:800;margin-top:5px;overflow-wrap:anywhere}.chart-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chart-toggle{display:flex;align-items:center;gap:7px;background:#0c1727;border:1px solid var(--line);border-radius:20px;padding:8px 11px;font-size:12px;color:var(--text);margin:0}.chart-toggle input{width:17px;height:17px;margin:0;accent-color:var(--gold)}.mtf-wrap{overflow-x:auto}.mtf-table{min-width:680px}.mtf-table th{color:var(--gold);font-size:11px}.mtf-table td{font-size:11px;vertical-align:top}.mtf-bull{color:var(--green);font-weight:bold}.mtf-bear{color:var(--red);font-weight:bold}.mtf-neutral{color:var(--gold);font-weight:bold}.chart-note{font-size:11px;color:var(--muted);line-height:1.5}
@@ -2521,7 +2522,8 @@ function newsTimeEAT(date){
  const period=h>=6&&h<18?'ቀን':'ሌሊት';
  const day=new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',weekday:'long',day:'2-digit',month:'short'}).format(date);
  const utc=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
- return 'ኢትዮጵያ፦ '+day+' · '+String(traditional).padStart(2,'0')+':'+minute+' '+period+' (UTC '+utc+')';
+ const eat=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date);
+ return 'UTC+3 (EAT): '+eat+' · የኢትዮጵያ ባህላዊ ሰዓት፦ '+day+' · '+String(traditional).padStart(2,'0')+':'+minute+' '+period+' · UTC: '+utc;
 }
  
 function escapeNewsText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -2981,6 +2983,53 @@ window.negusFundamentalSnapshot=null;
 let negusFundamentalBusy=false;
 function negusSetText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
 function negusPct(value){return value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?(Number(value)>0?'+':'')+Number(value).toFixed(3)+'%':'Unavailable';}
+function negusCountdownAm(timestamp,now=Date.now()){
+ const delta=Number(timestamp)-now;
+ if(!Number.isFinite(delta))return 'ጊዜው አልተረጋገጠም';
+ if(delta<=0)return 'ዜናው የተለቀቀ ነው';
+ const total=Math.floor(delta/60000),days=Math.floor(total/1440),hours=Math.floor((total%1440)/60),minutes=total%60;
+ const parts=[];if(days)parts.push(days+' ቀን');parts.push(String(hours).padStart(2,'0')+' ሰዓት');parts.push(String(minutes).padStart(2,'0')+' ደቂቃ');
+ return 'የቀረው ጊዜ፦ '+parts.join(' ');
+}
+function negusUpdateNewsCountdowns(){
+ const now=Date.now();
+ document.querySelectorAll('[data-news-countdown]').forEach(el=>{
+  const timestamp=Number(el.getAttribute('data-news-countdown'));
+  el.textContent=negusCountdownAm(timestamp,now);
+  if(timestamp<=now)el.classList.add('released');else el.classList.remove('released');
+ });
+}
+function negusRenderFundamentalNews(upcoming,released){
+ const host=document.getElementById('fundamentalNews');if(!host)return;
+ const now=Date.now();
+ if(newsCalendarState.status==='loading'||newsCalendarState.status==='error'){
+  host.innerHTML='<div class="news-summary"><b>የዜና ምንጭ አልተረጋገጠም፦</b> '+escapeNewsText(newsCalendarState.message||'Economic Calendar አልተጫነም።')+' · የዜና አደጋውን እንደተፈተሸ አትቁጠር።</div>';
+  return;
+ }
+ const next=upcoming.find(e=>e.time>=now);
+ const upcomingHtml=upcoming.filter(e=>e.time>=now).slice(0,8).map(e=>{
+  const info=explainNewsEvent(e),times=negusFormatEventTimes(e.time,now),actual=String(e.actual??'').trim(),forecast=String(e.forecast??'').trim(),previous=String(e.previous??'').trim();
+  return '<div class="news-event"><b>['+escapeNewsText(e.currency)+'] '+escapeNewsText(e.title)+'</b> · <span class="warning">ከፍተኛ ተፅዕኖ</span>'+
+   '<div class="news-explain"><b>UTC+3 (EAT):</b> '+escapeNewsText(times.timeEAT)+'<br><b>የኢትዮጵያ ባህላዊ ሰዓት:</b> '+escapeNewsText(times.dateEthiopia+' · '+times.timeTraditional)+'<br><b>UTC:</b> '+escapeNewsText(times.timeUTC)+'</div>'+
+   '<div class="news-countdown" data-news-countdown="'+Number(e.time)+'">'+escapeNewsText(negusCountdownAm(e.time,now))+'</div>'+
+   '<div class="news-explain"><b>ዜናው የሚለካው፦</b> '+escapeNewsText(newsExplainAm(info.kind))+'</div>'+
+   '<div class="news-explain"><b>የሚጠበቀው ተፅዕኖ፦</b> '+escapeNewsText(newsPairAm(info))+'</div>'+
+   '<div class="news-explain"><b>Actual / Forecast / Previous:</b> '+escapeNewsText(actual||'ገና አልተለቀቀም')+' / '+escapeNewsText(forecast||'—')+' / '+escapeNewsText(previous||'—')+'</div>'+
+   '<div class="news-impact"><b>ሙያዊ ምክር፦</b> '+escapeNewsText(newsRecommendationAm(e,info))+'</div></div>';
+ }).join('');
+ const releasedHtml=released.map(e=>{
+  const info=explainNewsEvent(e),times=negusFormatEventTimes(e.time,now),hasActual=String(e.actual??'').trim()!==''&&String(e.actual??'').trim()!=='-';
+  return '<div class="news-event"><b>['+escapeNewsText(e.currency)+'] '+escapeNewsText(e.title)+'</b> · <span class="ok">የተለቀቀ</span>'+
+   '<div class="news-explain"><b>UTC+3 (EAT):</b> '+escapeNewsText(times.timeEAT)+'<br><b>የኢትዮጵያ ባህላዊ ሰዓት:</b> '+escapeNewsText(times.dateEthiopia+' · '+times.timeTraditional)+'<br><b>UTC:</b> '+escapeNewsText(times.timeUTC)+'</div>'+
+   '<div class="news-explain"><b>Actual / Forecast / Previous:</b> '+escapeNewsText(hasActual?e.actual:'ውጤት አልተገኘም')+' / '+escapeNewsText(e.forecast||'—')+' / '+escapeNewsText(e.previous||'—')+'</div>'+
+   '<div class="news-impact"><b>የተረጋገጠ የዜና ትርጓሜ፦</b> '+escapeNewsText(hasActual?newsConclusionAm(e,info):'Actual ስለሌለ የተፈጸመው ተፅዕኖ አልተረጋገጠም።')+'</div></div>';
+ }).join('');
+ host.innerHTML=(next?'<div class="news-summary"><b>ቀጣይ ከፍተኛ ተፅዕኖ ያለው ዜና፦</b> '+escapeNewsText(next.currency+' · '+next.title)+'<div class="news-countdown" data-news-countdown="'+Number(next.time)+'">'+escapeNewsText(negusCountdownAm(next.time,now))+'</div></div>':'<div class="news-summary">በተጫነው የቀን መቁጠሪያ ውስጥ ቀጣይ ከፍተኛ ተፅዕኖ ያለው USD/EUR ዜና አልተገኘም። ይህ ሁሉም ዜና የለም ማለት አይደለም።</div>')+
+  (upcomingHtml?'<div class="news-summary"><b>ቀጣይ ዜናዎች</b>'+upcomingHtml+'</div>':'')+
+  (releasedHtml?'<div class="news-summary"><b>የተለቀቁ ዜናዎች · የቅርብ ጊዜ</b>'+releasedHtml+'</div>':'');
+ negusUpdateNewsCountdowns();
+}
+
 function negusRenderFundamentals(data){
  const complete=data&&data.status==='verified_inputs',cs=data?.currencyStrength||{},eur=cs.EUR||{},usd=cs.USD||{};
  negusSetText('fundamentalStatus',complete?'DATA VERIFIED':'WAIT · INCOMPLETE');
@@ -3000,12 +3049,8 @@ function negusRenderFundamentals(data){
  negusSetText('yield5yChange',y5&&Number.isFinite(Number(y5.changeBasisPoints))?'Change '+(y5.changeBasisPoints>0?'+':'')+y5.changeBasisPoints+' bp':'5Y change unavailable');
  negusSetText('fundamentalUpdated',data?.generatedAt?'Updated '+data.generatedAt+' · '+(data.provider||'source unavailable'):'Snapshot timestamp unavailable');
  const upcoming=(newsEvents||[]).filter(e=>['USD','EUR'].includes(String(e.currency||'').toUpperCase())&&String(e.impact||'').toLowerCase()==='high').sort((a,b)=>a.time-b.time);
- const next=upcoming.find(e=>e.time>=Date.now()),released=upcoming.filter(e=>e.time<Date.now()).slice(-3).reverse(),newsLines=[];
- if(newsCalendarState.status==='loading'||newsCalendarState.status==='error')newsLines.push('CALENDAR UNVERIFIED: '+(newsCalendarState.message||'News risk unknown.'));
- else if(next)newsLines.push('NEXT: '+next.currency+' · '+next.title+' · '+new Date(next.time).toLocaleString('en-GB',{timeZone:'Africa/Addis_Ababa'})+' EAT');
- else newsLines.push('No upcoming high-impact USD/EUR event is listed in the loaded calendar window.');
- if(released.length)newsLines.push('RECENT RELEASES: '+released.map(e=>e.currency+' · '+e.title+' · Actual '+(e.actual||'NOT AVAILABLE')+' / Forecast '+(e.forecast||'—')+' / Previous '+(e.previous||'—')).join(' | '));
- negusSetText('fundamentalNews',newsLines.join(' | '));
+ const next=upcoming.find(e=>e.time>=Date.now()),released=upcoming.filter(e=>e.time<Date.now()).slice(-3).reverse();
+ negusRenderFundamentalNews(upcoming,released);
  let confluence='WAIT — Fundamental inputs incomplete or stale. No directional bias may be used.';
  if(complete){
   const diff=Number(cs.eurUsdDifferentialPct),dxyChange=Number(d?.pctChange),yieldMove=Number(y10?.changeBasisPoints),notes=[];
@@ -3031,6 +3076,7 @@ async function negusRefreshFundamentals(){
 }
 
 negusRefreshFundamentals();setInterval(negusRefreshFundamentals,5*60*1000);
+setInterval(negusUpdateNewsCountdowns,15000);
 
 /* =====================================================
    NEGUS AI V13 — SECURE TEXT + SCREENSHOT CONVERSATION
