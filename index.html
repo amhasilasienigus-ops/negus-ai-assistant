@@ -1344,7 +1344,10 @@ async function negusRestorePin(){
   const raw=localStorage.getItem(NEGUS_PIN_STORE);if(!raw)return;
   const saved=JSON.parse(raw),key=await negusGetPinKey(false);if(!key)return;
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(saved.iv)},key,new Uint8Array(saved.data));
-  const field=document.getElementById('negusChatPin');if(field&&!field.value)field.value=new TextDecoder().decode(plain);
+  const restored=new TextDecoder().decode(plain);
+  for(const id of ['negusChatPin','exnessAccessPin','journalAiPin']){
+   const field=document.getElementById(id);if(field&&!field.value)field.value=restored;
+  }
  }catch(error){console.warn('Saved NEGUS PIN could not be restored:',error);}
 }
 async function negusForgetSavedPin(){
@@ -2825,7 +2828,9 @@ async function connectExnessAccount(event) {
   const button = document.getElementById('exnessConnectButton');
   if (!pinInput || !button || button.disabled) return;
 
-  const pin = pinInput.value.trim();
+  const sharedPin = document.getElementById('negusChatPin')?.value?.trim() || document.getElementById('journalAiPin')?.value?.trim() || '';
+  const pin = pinInput.value.trim() || sharedPin;
+  if (pinInput && !pinInput.value && pin) pinInput.value = pin;
   if (!pin) {
     exnessStatus('Enter your NEGUS Access PIN.', true);
     return;
@@ -2914,7 +2919,17 @@ function initExnessAccount() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', initExnessAccount);
+document.addEventListener('DOMContentLoaded', () => {
+  initExnessAccount();
+  const shared = document.getElementById('negusChatPin');
+  if (shared) shared.addEventListener('input', () => {
+    const value = shared.value;
+    for (const id of ['exnessAccessPin','journalAiPin']) {
+      const field = document.getElementById(id);
+      if (field) field.value = value;
+    }
+  });
+});
 
 /* END NEGUS AI — EXNESS READ-ONLY ACCOUNT INTEGRATION */
 
