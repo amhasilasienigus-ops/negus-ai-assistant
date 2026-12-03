@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T10:45:07.371Z",
+  "generatedAt": "2026-12-03T07:52:13.853Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvZ2RwLWNvdW50eS1hbmQtcGVyc29uYWwtaW5jb21l",
+      "currency": "USD",
+      "source": "Bureau of Economic Analysis",
+      "title": "GDP by County and Personal Income by County, 2025",
+      "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from a 49.5 percent increase in Cochran County, TX, to a 16.9 percent decline in Haskell County, KS.",
+      "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+      "publishedAt": "2026-12-02T13:30:00.000Z"
+    },
     {
       "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
       "currency": "EUR",
@@ -43,15 +52,6 @@
       "publishedAt": "2026-11-25T13:30:00.000Z"
     },
     {
-      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3Mva2V5L2RhdGUvMjAyNi9odG1sL2VjYi5zcDI2",
-      "currency": "EUR",
-      "source": "European Central Bank",
-      "title": "Philip R. Lane: Climate change and monetary policy",
-      "summary": "",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261123~b5816801a0.en.pdf",
-      "publishedAt": "2026-11-23T14:30:00.000Z"
-    },
-    {
       "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTEyMy0y",
       "currency": "EUR",
       "source": "Eurostat Economy and Finance News",
@@ -68,24 +68,6 @@
       "summary": "Worldwide employment by U.S. multinational enterprises increased 0.9 percent to 44.2 million workers in 2024 (preliminary) from 43.8 million workers in 2023 (revised), according to statistics released today by the U.S. Bureau of Economic Analysis on the operations and finances of U.S. parent companies and their majority-owned foreign affiliates.",
       "url": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
       "publishedAt": "2026-11-20T13:30:00.000Z"
-    },
-    {
-      "id": "USD:aHR0cHM6Ly93d3cuZmVkZXJhbHJlc2VydmUuZ292L25ld3NldmVudHMvcHJlc3NyZWxlYXNlcy9tb25l",
-      "currency": "USD",
-      "source": "Federal Reserve",
-      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-      "summary": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
-      "publishedAt": "2026-11-18T19:00:00.000Z"
-    },
-    {
-      "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvb3V0ZG9vci1yZWNyZWF0aW9uLWVjb25vbWljLXN0",
-      "currency": "USD",
-      "source": "Bureau of Economic Analysis",
-      "title": "Outdoor Recreation Economic Statistics, U.S. and States, 2025",
-      "summary": "The value added of the outdoor recreation economy accounted for 2.3 percent ($704.2 billion) of current-dollar gross domestic product (GDP) for the nation in 2025. Across states and the District of Columbia, value added for outdoor recreation as a share of state GDP ranged from 6.1 percent in Hawaii to 1.0 percent in the District of Columbia.",
-      "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
-      "publishedAt": "2026-11-18T15:00:00.000Z"
     }
   ],
   "sources": [
@@ -94,7 +76,7 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 20,
-      "relevantItems": 1,
+      "relevantItems": 0,
       "sampleTitles": [
         "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
         "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
@@ -107,7 +89,7 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 1,
+      "relevantItems": 0,
       "sampleTitles": [
         "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
         "Minutes of the Federal Open Market Committee, October 27-28, 2026",
@@ -145,13 +127,13 @@
       "name": "Bureau of Economic Analysis",
       "currency": "USD",
       "status": "ok",
-      "itemsFound": 50,
+      "itemsFound": 51,
       "relevantItems": 4,
       "sampleTitles": [
+        "GDP by County and Personal Income by County, 2025",
         "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
         "Personal Income and Outlays, October 2026",
-        "Activities of U.S. Multinational Enterprises, 2024",
-        "Outdoor Recreation Economic Statistics, U.S. and States, 2025"
+        "Activities of U.S. Multinational Enterprises, 2024"
       ]
     },
     {
@@ -159,12 +141,12 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 6,
+      "relevantItems": 4,
       "sampleTitles": [
-        "ECB publishes new digital euro progress report",
-        "Christine Lagarde: Why financial literacy matters for Europe’s future",
-        "Piero Cipollone: Interview with The Banker",
-        "Christine Lagarde: Hearing of the Committee on Economic and Monetary Affairs of the European Parliament"
+        "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+        "Philip R. Lane: Interview with Die Zeit",
+        "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+        "ECB publishes new digital euro progress report"
       ]
     },
     {
