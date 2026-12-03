@@ -166,6 +166,11 @@ window.negusOneSignalReady=new Promise(resolve=>{
 </head>
  
 <body>
+<div class="card" id="negusAuthCard" style="margin:14px">
+<h3>♛ NEGUS AI Secure Sign-in</h3><p class="small">አንድ የNEGUS PIN ብቻ አስገባ፤ ከገባህ በኋላ ሁሉንም የተጠበቁ ባህሪያት ተጠቀም።</p>
+<label>NEGUS Access PIN</label><input id="negusAuthPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your NEGUS PIN">
+<button class="action" type="button" onclick="negusPinSignIn()">Sign In</button><button class="secondary" type="button" onclick="negusSignOut()">Sign Out</button>
+<div class="result" id="negusAuthStatus">PIN አስገብተህ አንድ ጊዜ ግባ።</div></div>
  
 <header>
  
@@ -253,15 +258,13 @@ window.negusOneSignalReady=new Promise(resolve=>{
   <p class="small">Secure account connection. This dashboard only reads account information and cannot place or modify trades.</p>
 
   <form id="exnessConnectForm" autocomplete="off">
-    <label for="exnessAccessPin">NEGUS Access PIN</label>
-    <input id="exnessAccessPin" type="password" placeholder="Enter your NEGUS Access PIN" autocomplete="off" required>
-    <div class="grid">
+<div class="grid">
       <button class="action" id="exnessConnectButton" type="submit">Connect / Refresh Exness</button>
-      <button class="secondary" id="exnessDisconnectButton" type="button">Clear PIN</button>
+      <button class="secondary" id="exnessDisconnectButton" type="button">Sign Out</button>
     </div>
   </form>
 
-  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">Not connected. Enter your Access PIN.</div>
+  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">NEGUS PIN session is required. Sign in once above to connect securely.</div>
 
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="small">ACCOUNT BALANCE</div><div class="metric gold" id="exnessBalance">—</div></div>
@@ -946,6 +949,58 @@ nalysis · All Timeframes</h3>
  
  
  
+<section id="aiChat" class="page">
+ <h2>NEGUS AI · Live Trading Conversation</h2>
+ <div class="card">
+  <div id="negusChatMessages" class="negus-chat-messages" aria-live="polite">
+   <div class="negus-chat-welcome"><b>♛ NEGUS AI</b><br>ሰላም! የምትፈልገውን የገበያ ጥያቄ ጻፍ ወይም Screenshot ላክ። ከዚያ ትንተናውን በደረጃ እንመርምራለን።</div>
+  </div>
+  <div id="negusImagePreview" class="negus-image-preview" hidden>
+   <img id="negusPreviewImage" alt="Chart screenshot preview">
+   <button class="secondary" type="button" onclick="negusClearImage()">Remove image</button>
+  </div>
+  <label for="negusChatInput">መልዕክትህ</label>
+  <textarea id="negusChatInput" rows="3" placeholder="ለምሳሌ፦ ይህን EUR/USD M15 chart ከH1 አቅጣጫ ጋር አገናኝተህ ተንትንልኝ..."></textarea>
+  <div class="negus-chat-actions">
+   <label class="secondary negus-upload-label" for="negusChatImage">📷 Screenshot ጫን</label>
+   <input id="negusChatImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <button class="action" id="negusChatSend" type="button" onclick="negusSendChatMessage()">Send to NEGUS AI</button>
+   <button class="secondary" type="button" onclick="negusResetChat()">New Conversation</button>
+  </div>
+  <div id="negusChatStatus" class="result" role="status">Ready. ጥያቄህን ወይም Screenshot ላክ።</div>
+  <p class="small">የምስል ጫን ገደብ፦ 12MB በፊት ከማቀነስ። የላክኸው ምስል ለAI ትንተና ወደ NEGUS backend ይላካል። የAI ምክር የውሳኔ ድጋፍ ብቻ ነው፤ ትሬድ በራሱ አይከፍትም።</p>
+ </div>
+ <div class="card">
+  <h3>የNEGUS AI የትንተና መዋቅር</h3>
+  <div class="grid">
+   <div class="result"><b>1. Market Bias</b><br>HTF አቅጣጫና የገበያ አወቃቀር</div>
+   <div class="result"><b>2. Liquidity</b><br>Liquidity pools፣ sweep እና inducement</div>
+   <div class="result"><b>3. Confirmation</b><br>BOS/CHoCH፣ OB/FVG፣ retest</div>
+   <div class="result"><b>4. Trade Plan</b><br>BUY / SELL / WAIT፣ Entry፣ SL፣ TP እና Risk</div>
+  </div>
+  <p class="small">ከScreenshot ብቻ የማይታዩ የዋጋ ደረጃዎች ወይም የዜና ሁኔታዎች እንደተረጋገጡ አይቀርቡም።</p>
+ </div>
+</section>
+
+<section id="fundamentals" class="page">
+ <h2>Fundamental Intelligence · EUR/USD</h2>
+ <div class="card"><div class="grid">
+  <div><div class="small">MODULE STATUS</div><div class="metric gold" id="fundamentalStatus">WAIT</div></div>
+  <div><div class="small">EUR STRENGTH</div><div class="metric" id="eurStrength">—</div><div class="small" id="eurStrengthMeta">Awaiting verified data</div></div>
+  <div><div class="small">USD STRENGTH</div><div class="metric" id="usdStrength">—</div><div class="small" id="usdStrengthMeta">Awaiting verified data</div></div>
+  <div><div class="small">FUNDAMENTAL BIAS</div><div class="metric gold" id="fundamentalBias">WAIT</div><div class="small" id="fundamentalDiff">EUR/USD differential unavailable</div></div>
+ </div>
+ <button class="action" id="fundamentalRefresh" type="button" onclick="negusRefreshFundamentals()">Refresh Fundamental Data</button>
+ <div class="small" id="fundamentalUpdated">No verified snapshot loaded.</div></div>
+ <div class="grid">
+  <div class="card"><h3>DXY · US Dollar Index</h3><div class="metric" id="dxyValue">—</div><div class="small" id="dxyChange">Change unavailable</div><div class="small" id="dxyTime">Timestamp unavailable</div></div>
+  <div class="card"><h3>US Treasury Yields</h3><div class="metric" id="yield10y">10Y —</div><div class="small" id="yield10yChange">10Y change unavailable</div><div class="small" id="yield5y">5Y —</div><div class="small" id="yield5yChange">5Y change unavailable</div></div>
+ </div>
+ <div class="card"><h3>High-Impact USD / EUR Economic News</h3><div id="fundamentalNews">Economic Calendar እየተጫነ ነው...</div><p class="small">ዜናው ከነባሩ Forex Factory Calendar ይመጣል። Actual ከሌለ የተፈጸመ ውጤት አይገመትም፤ Forecast እንደ Actual አይቆጠርም።</p></div>
+ <div class="card"><h3>Official USD / EUR Macro News · RSS</h3><div id="macroNewsFeed">Official news feeds are loading...</div><button class="secondary" type="button" onclick="negusRefreshMacroNews()">Refresh Official News</button></div>
+ <div class="card"><h3>Fundamental + SMC / Price Action Confluence</h3><div class="result" id="fundamentalConfluence">Fundamental data እና validated SMC/Price Action evidence እስኪገኙ WAIT.</div><p class="small">DXY እና nominal Treasury yields የcontext መረጃዎች ናቸው፤ ብቻቸውን BUY/SELL ምልክት አይደሉም። Fundamental module የRisk Guardን አይተካም።</p></div>
+</section>
+
 <section id="risk" class="page">
  
  <h2>Risk Calculator</h2>
@@ -1061,7 +1116,6 @@ nalysis · All Timeframes</h3>
  <div class="card" id="journalScreenshotCard">
   <h3>♛ NEGUS AI · Screenshot Trade Journal</h3>
   <p>Exness Trade History / Closed Orders screenshot ጫን። NEGUS AI የሚታዩትን ትሬዶች ያነባል፣ የትሬድ ዝርዝርና የቀን/ሳምንት ማጠቃለያ ያዘጋጃል።</p>
-  <label>NEGUS AI Access PIN</label><input id="journalAiPin" type="password" autocomplete="off" placeholder="Access PIN">
   <label>Trade screenshot</label><input id="journalScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
   <div id="journalScreenshotPreview" class="negus-image-preview" hidden><img id="journalScreenshotImage" alt="Trade history screenshot preview"><button type="button" class="secondary" onclick="clearJournalScreenshot()">Remove</button></div>
   <label>Additional instructions (optional)</label><textarea id="journalScreenshotNotes" placeholder="ለምሳሌ፦ የዛሬን ትሬዶች ብቻ አጠቃልል።"></textarea>
@@ -1120,73 +1174,6 @@ nalysis · All Timeframes</h3>
  
   <div class="card"><div class="small">WEEKLY P/L</div><div class="metric" id="weeklyPL">$0.00</div></div>
  
-  <div class="card"><div class="small">MAX DRAWDOWN</div><div class="metric" id="maxDrawdown">$0.00</div></div>
- 
- </div>
- 
- <div class="card">
- 
-  <h3>Performance Notes</h3><p>Metrics are calculated from closed trades saved in this browser. They do not predict future results.</p><p>Profit factor = gross winning P/L divided by gross losing P/L.</p><p>Drawdown is calculated from the recorded sequence of trade results, not from live account equity.</p>
- 
- </div>
- 
-</section>
- 
-
-<section id="aiChat" class="page">
- <h2>NEGUS AI · Live Trading Conversation</h2>
- <div class="card">
-  <h3>ሙያዊ የTrading ውይይት</h3>
-  <p>ጥያቄህን በጽሑፍ ጻፍ ወይም የTradingView / Exness chart Screenshot ጫን። NEGUS AI የPrice Action፣ SMC፣ Market Structure፣ Liquidity፣ OB፣ FVG፣ Risk እና News ሁኔታን በማብራራት ይመልሳል። የላክኸውን ማስረጃ ብቻ ይመርምራል፤ የማይታይ የገበያ ውሂብ አይገምትም።</p>
-  <label for="negusChatPin">NEGUS AI Access PIN</label>
-  <input id="negusChatPin" type="password" autocomplete="off" placeholder="Backend ላይ ያዘጋጀኸውን Chat PIN አስገባ">
-  <div class="small">ይህ ከExness PIN የተለየ ነው። በVercel ላይ NEGUS_CHAT_PIN በሚለው Environment Variable የምታዘጋጀውን PIN ተጠቀም።</div>
-  <div class="small">PIN ከተሳካ በኋላ በዚህ መሣሪያ ላይ ተመስጥሮ ይቀመጣል፤ በሚቀጥለው ጊዜ እንደገና አያስገባም። ይህን መሣሪያ ከሌላ ሰው ጋር ካጋራህ የተቀመጠውን PIN አጥፋ።</div>
-  <button class="action" type="button" onclick="negusForgetSavedPin()">Forget saved PIN on this device</button>
- </div>
- <div class="card">
-  <div id="negusChatMessages" class="negus-chat-messages" aria-live="polite">
-   <div class="negus-chat-welcome"><b>♛ NEGUS AI</b><br>ሰላም! የምትፈልገውን የገበያ ጥያቄ ጻፍ ወይም Screenshot ላክ። ከዚያ ትንተናውን በደረጃ እንመርምራለን።</div>
-  </div>
-  <div id="negusImagePreview" class="negus-image-preview" hidden>
-   <img id="negusPreviewImage" alt="Chart screenshot preview">
-   <button class="secondary" type="button" onclick="negusClearImage()">Remove image</button>
-  </div>
-  <label for="negusChatInput">መልዕክትህ</label>
-  <textarea id="negusChatInput" rows="3" placeholder="ለምሳሌ፦ ይህን EUR/USD M15 chart ከH1 አቅጣጫ ጋር አገናኝተህ ተንትንልኝ..."></textarea>
-  <div class="negus-chat-actions">
-   <label class="secondary negus-upload-label" for="negusChatImage">📷 Screenshot ጫን</label>
-   <input id="negusChatImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <button class="action" id="negusChatSend" type="button" onclick="negusSendChatMessage()">Send to NEGUS AI</button>
-   <button class="secondary" type="button" onclick="negusResetChat()">New Conversation</button>
-  </div>
-  <div id="negusChatStatus" class="result" role="status">Ready. ጥያቄህን ወይም Screenshot ላክ።</div>
-  <p class="small">የምስል ጫን ገደብ፦ 12MB በፊት ከማቀነስ። የላክኸው ምስል ለAI ትንተና ወደ NEGUS backend ይላካል። የAI ምክር የውሳኔ ድጋፍ ብቻ ነው፤ ትሬድ በራሱ አይከፍትም።</p>
- </div>
- <div class="card">
-  <h3>የNEGUS AI የትንተና መዋቅር</h3>
-  <div class="grid">
-   <div class="result"><b>1. Market Bias</b><br>HTF አቅጣጫና የገበያ አወቃቀር</div>
-   <div class="result"><b>2. Liquidity</b><br>Liquidity pools፣ sweep እና inducement</div>
-   <div class="result"><b>3. Confirmation</b><br>BOS/CHoCH፣ OB/FVG፣ retest</div>
-   <div class="result"><b>4. Trade Plan</b><br>BUY / SELL / WAIT፣ Entry፣ SL፣ TP እና Risk</div>
-  </div>
-  <p class="small">ከScreenshot ብቻ የማይታዩ የዋጋ ደረጃዎች ወይም የዜና ሁኔታዎች እንደተረጋገጡ አይቀርቡም።</p>
- </div>
-</section>
-
-
-<section id="fundamentals" class="page">
- <h2>Fundamental Intelligence · EUR/USD</h2>
- <div class="card"><div class="grid">
-  <div><div class="small">MODULE STATUS</div><div class="metric gold" id="fundamentalStatus">WAIT</div></div>
-  <div><div class="small">EUR STRENGTH</div><div class="metric" id="eurStrength">—</div><div class="small" id="eurStrengthMeta">Awaiting verified data</div></div>
-  <div><div class="small">USD STRENGTH</div><div class="metric" id="usdStrength">—</div><div class="small" id="usdStrengthMeta">Awaiting verified data</div></div>
-  <div><div class="small">FUNDAMENTAL BIAS</div><div class="metric gold" id="fundamentalBias">WAIT</div><div class="small" id="fundamentalDiff">EUR/USD differential unavailable</div></div>
- </div>
- <button class="action" id="fundamentalRefresh" type="button" onclick="negusRefreshFundamentals()">Refresh Fundamental Data</button>
- <div class="small" id="fundamentalUpdated">No verified snapshot loaded.</div></div>
- <div class="grid">
   <div class="card"><h3>DXY · US Dollar Index</h3><div class="metric" id="dxyValue">—</div><div class="small" id="dxyChange">Change unavailable</div><div class="small" id="dxyTime">Timestamp unavailable</div></div>
   <div class="card"><h3>US Treasury Yields</h3><div class="metric" id="yield10y">10Y —</div><div class="small" id="yield10yChange">10Y change unavailable</div><div class="small" id="yield5y">5Y —</div><div class="small" id="yield5yChange">5Y change unavailable</div></div>
  </div>
@@ -1203,6 +1190,17 @@ nalysis · All Timeframes</h3>
  
  
 <script>
+
+const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
+try{negusAuthSession=JSON.parse(localStorage.getItem(NEGUS_AUTH_SESSION_KEY)||'null');}catch(_){}
+function negusSaveAuthSession(x){negusAuthSession=x;localStorage.setItem(NEGUS_AUTH_SESSION_KEY,JSON.stringify(x));negusUpdateAuthStatus();}
+function negusUpdateAuthStatus(){const card=document.getElementById('negusAuthCard'),e=document.getElementById('negusAuthStatus'),signed=!!(negusAuthSession?.session_token&&Number(negusAuthSession.expires_at)>Math.floor(Date.now()/1000));if(card){card.querySelectorAll('label,input,button').forEach(el=>{const signOut=el.tagName==='BUTTON'&&/negusSignOut/.test(el.getAttribute('onclick')||'');el.style.display=signed?(signOut?'inline-flex':'none'):(signOut?'none':'');});card.style.padding=signed?'8px 12px':'';card.style.margin=signed?'6px 14px':'14px';}if(e)e.textContent=signed?'SIGNED IN — session saved on this device · Sign Out ሲደረግ ብቻ ይወጣል':'NOT SIGNED IN — የNEGUS PIN አስገባ።';}
+async function negusPinSignIn(){const pin=document.getElementById('negusAuthPin')?.value||'',e=document.getElementById('negusAuthStatus');if(!pin){e.textContent='NEGUS PIN አስገባ።';return;}e.textContent='Signing in securely…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',pin})}),d=await r.json();if(!r.ok||!d.session_token)throw Error(d.error||'PIN ትክክል አይደለም።');negusSaveAuthSession({session_token:d.session_token,expires_at:d.expires_at});const f=document.getElementById('negusAuthPin');if(f)f.value='';e.textContent='SIGNED IN — this device is authorized.';if(typeof connectExnessAccount==='function')connectExnessAccount();}catch(x){e.textContent='FAILED — '+x.message;}}
+async function negusGetAccessToken(){if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){negusSignOut();throw Error('NEGUS session expired. Enter your PIN again.');}return negusAuthSession.session_token;}
+async function negusAuthHeaders(extra={}){return {...extra,Authorization:'Bearer '+await negusGetAccessToken()};}
+function negusSignOut(){negusAuthSession=null;try{localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);}catch(_){}if(typeof exnessResetDisplay==='function')exnessResetDisplay();negusUpdateAuthStatus();const e=document.getElementById('exnessConnectionStatus');if(e)e.textContent='Signed out. Enter your NEGUS PIN to reconnect.';}
+
+
  
 function showPage(id,btn){
  
@@ -1313,49 +1311,6 @@ async function sendNegusPriceAlertTest(){
  }
 }
 
-// Store the user's NEGUS Access PIN encrypted on this device (Web Crypto + non-exportable IndexedDB key).
-const NEGUS_PIN_STORE='negus_pin_cipher_v1';
-function negusOpenPinDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open('negus-secure-local',1);
-  req.onupgradeneeded=()=>req.result.createObjectStore('keys');
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });
-}
-async function negusGetPinKey(create=false){
- const db=await negusOpenPinDB();
- const key=await new Promise((resolve,reject)=>{
-  const tx=db.transaction('keys',create?'readwrite':'readonly'),store=tx.objectStore('keys'),req=store.get('pin-aes');
-  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
- });
- if(key||!create){db.close();return key;}
- const fresh=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
- await new Promise((resolve,reject)=>{const tx=db.transaction('keys','readwrite');tx.objectStore('keys').put(fresh,'pin-aes');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
- db.close();return fresh;
-}
-async function negusRememberPin(pin){
- if(!pin||!window.crypto?.subtle||!window.indexedDB)return;
- const key=await negusGetPinKey(true),iv=crypto.getRandomValues(new Uint8Array(12));
- const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(pin));
- localStorage.setItem(NEGUS_PIN_STORE,JSON.stringify({iv:Array.from(iv),data:Array.from(new Uint8Array(encrypted))}));
-}
-async function negusRestorePin(){
- try{
-  const raw=localStorage.getItem(NEGUS_PIN_STORE);if(!raw)return;
-  const saved=JSON.parse(raw),key=await negusGetPinKey(false);if(!key)return;
-  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(saved.iv)},key,new Uint8Array(saved.data));
-  const restored=new TextDecoder().decode(plain);
-  for(const id of ['negusChatPin','exnessAccessPin','journalAiPin']){
-   const field=document.getElementById(id);if(field&&!field.value)field.value=restored;
-  }
- }catch(error){console.warn('Saved NEGUS PIN could not be restored:',error);}
-}
-async function negusForgetSavedPin(){
- try{localStorage.removeItem(NEGUS_PIN_STORE);const db=await negusOpenPinDB();await new Promise(resolve=>{const tx=db.transaction('keys','readwrite');tx.objectStore('keys').delete('pin-aes');tx.oncomplete=resolve;tx.onerror=resolve;});db.close();}catch(_){}
- const field=document.getElementById('negusChatPin');if(field)field.value='';
- const status=document.getElementById('negusPriceAlertStatus');if(status)status.textContent='Saved PIN cleared from this device.';
-}
-
 let negusActivePriceAlert=null;
 try{
  const saved=localStorage.getItem('negus_active_price_alert');
@@ -1390,17 +1345,16 @@ async function armNegusPriceAlert(){
  const parts=[];
  if(alert.above!==null)parts.push('ወደላይ ≥ '+alert.above.toFixed(5));
  if(alert.below!==null)parts.push('ወደታች ≤ '+alert.below.toFixed(5));
- const pin=(document.getElementById('negusChatPin')?.value||'').trim();
- if(!pin){renderNegusPriceAlertStatus('LOCAL ACTIVE — '+parts.join('  |  ')+' · Chrome ገጹ ክፍት ሲሆን ይከታተላል። ስልኩ ተቆልፎ ለሚሠራው BACKGROUND ማንቂያ Access PIN ያስፈልጋል።');return;}
+ if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){renderNegusPriceAlertStatus('LOCAL ACTIVE — NEGUS PIN session required for background alerts.');return;}
  renderNegusPriceAlertStatus('LOCAL ACTIVE — Background connection እየተሞከረ ነው…');
  try{
   const OneSignal=await window.negusOneSignalReady;
   const sub=OneSignal&&OneSignal.User&&OneSignal.User.PushSubscription;
   if(!sub||!sub.optedIn||!sub.id)throw new Error('OneSignal subscription is not ACTIVE on this device.');
-  const response=await fetch('https://negus-ai-assistant.vercel.app/api/price-alert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessPin:pin,subscriptionId:sub.id,above,below})});
+  const headers=await negusAuthHeaders({'Content-Type':'application/json'});
+  const response=await fetch('/api/price-alert',{method:'POST',headers,body:JSON.stringify({subscriptionId:sub.id,above,below})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||data.ok!==true)throw new Error((data.error||('Server returned HTTP '+response.status))+(data.diagnostic?' — '+data.diagnostic:''));
-  try{await negusRememberPin(pin);}catch(saveError){console.warn('PIN was not saved on this device:',saveError);}
   alert.subscriptionId=sub.id;
   negusActivePriceAlert=alert;
   try{localStorage.setItem('negus_active_price_alert',JSON.stringify(alert));}catch(_){}
@@ -1417,9 +1371,8 @@ async function cancelNegusPriceAlert(){
  if(above)above.value='';if(below)below.value='';
  if(oldAlert?.subscriptionId){
   try{
-   const pin=(document.getElementById('negusChatPin')?.value||'').trim();
-   if(!pin)throw new Error('Access PIN አስገባ።');
-   const response=await fetch('https://negus-ai-assistant.vercel.app/api/price-alert',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessPin:pin,subscriptionId:oldAlert.subscriptionId})});
+   const headers=await negusAuthHeaders({'Content-Type':'application/json'});
+    const response=await fetch('/api/price-alert',{method:'DELETE',headers,body:JSON.stringify({subscriptionId:oldAlert.subscriptionId})});
    const data=await response.json().catch(()=>({}));
    if(!response.ok||data.ok!==true)throw new Error(data.error||('HTTP '+response.status));
    renderNegusPriceAlertStatus('CANCELLED — background price alert stopped.');
@@ -1655,15 +1608,14 @@ function clearJournalScreenshot(){
 }
 async function analyzeJournalScreenshot(){
  const status=document.getElementById('journalScreenshotStatus'),result=document.getElementById('journalScreenshotResult'),button=document.getElementById('journalScreenshotAnalyze');
- const pin=document.getElementById('journalAiPin').value.trim(),notes=document.getElementById('journalScreenshotNotes').value.trim();
- if(!pin){status.textContent='NEGUS AI Access PIN አስገባ።';return;}
+ const notes=document.getElementById('journalScreenshotNotes').value.trim();
  if(!journalScreenshotData){status.textContent='እባክህ የTrade History Screenshot ጫን።';return;}
  button.disabled=true;button.textContent='Reading trades...';status.textContent='NEGUS AI የScreenshot ውሂቡን እያነበበ ነው...';result.textContent='';
  try{
   const dailyTarget=(dailyLimit(Number(document.getElementById('balance')?.value)||15)*2).toFixed(2);
   const journalContext=trades.slice(0,100).map(t=>({date:t.date,side:t.side,lot:t.lot,entry:t.entry,stop:t.stop,target:t.target,pnl:t.pnl,notes:t.notes}));
   const message='NEGUS TRADE JOURNAL SCREENSHOT REVIEW. Read the attached broker trade-history screenshot as a trade journal data-extraction task, not a chart signal. Extract every clearly visible CLOSED trade into a table with date/time, symbol, BUY/SELL, lot, open price, close price, commission, swap, net profit/loss, and ticket/order ID only when visible. Do not invent unreadable values; mark them unreadable/uncertain. Distinguish closed trades from open positions and pending orders. Calculate totals only from clearly readable values. Give daily and weekly net P/L summaries where dates permit, number of wins/losses, win rate only when count is clear, average win/loss only when computable, and concise discipline observations. Compare the daily net result with the current daily qualification threshold USD '+dailyTarget+' (2R = twice the current daily maximum loss; threshold is balance-dependent, not permanently USD 1.70). Explain that screenshot figures are user-supplied and not independently verified. Existing browser journal records for cross-check: '+JSON.stringify(journalContext)+'. User notes: '+(notes||'None')+'. Reply in clear Amharic. End with a list of extracted fields that need user confirmation. Do not claim to save records; do not create trades.';
-  const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,accessPin:pin,imageData:journalScreenshotData,workspace:{strategy:'NEGUS AI Trade Journal OCR and performance summary',riskControl:{balanceUSD:Number(document.getElementById('balance')?.value)||15,dailyLossLimitUSD:dailyLimit(Number(document.getElementById('balance')?.value)||15),dailyProfitQualificationUSD:Number(dailyTarget),maxTradesPerDay:maxTradesPerDay(Number(document.getElementById('balance')?.value)||15),dailyTradesTaken:getDailyTradeCount(),rewardRiskMinimum:2},journal:{records:journalContext}}})});
+  const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:await negusAuthHeaders({'Content-Type':'application/json'}),body:JSON.stringify({message,imageData:journalScreenshotData,workspace:{strategy:'NEGUS AI Trade Journal OCR and performance summary',riskControl:{balanceUSD:Number(document.getElementById('balance')?.value)||15,dailyLossLimitUSD:dailyLimit(Number(document.getElementById('balance')?.value)||15),dailyProfitQualificationUSD:Number(dailyTarget),maxTradesPerDay:maxTradesPerDay(Number(document.getElementById('balance')?.value)||15),dailyTradesTaken:getDailyTradeCount(),rewardRiskMinimum:2},journal:{records:journalContext}}})});
   let data={};try{data=await response.json();}catch(_){throw new Error('Backend ትክክለኛ መልስ አልሰጠም።');}
   if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));
   if(!data.reply)throw new Error('AI ማጠቃለያ አልተገኘም።');
@@ -1818,7 +1770,7 @@ restoreNegusPriceAlertUI();
  
 /* LIVE MARKET DATA + MULTI-TIMEFRAME RULE ENGINE */
  
-const MARKET_API='https://negus-ai-assistant.vercel.app/api/exness/market-data';
+const MARKET_API='/api/exness/market-data';
  
 
  
@@ -1919,12 +1871,11 @@ function inspectFrame(payload,intervalSeconds){
 }
  
 async function fetchJSON(url, timeoutMs=12000){
- const pin=document.getElementById('exnessAccessPin')?.value?.trim()||'';
- if(!pin)throw new Error('Enter your NEGUS Access PIN in the Exness account panel to load protected Exness market data.');
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
-  const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error',headers:{'X-NEGUS-ACCESS-PIN':pin,'Accept':'application/json'}});
+  const headers=await negusAuthHeaders({'Accept':'application/json'});
+  const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error',headers});
   const payload=await res.json().catch(()=>({}));
   if(!res.ok||payload.ok===false)throw new Error(payload.error||('HTTP '+res.status+' from Exness market data'));
   return payload;
@@ -2678,7 +2629,7 @@ function renderEconomicNews(){
    ===================================================== */
 
 const EXNESS_ACCOUNT_API =
-  'https://negus-ai-assistant.vercel.app/api/exness/account';
+  '/api/exness/account';
 
 let exnessActiveController = null;
 let exnessLastAccountData = null;
@@ -2745,7 +2696,7 @@ function exnessErrorText(response, payload) {
   } else if (upstreamCode === '2000' || upstreamMessage === 'ACCOUNT_NOT_FOUND') {
     message = 'Exness could not find this linked trading account (ACCOUNT_NOT_FOUND). Verify the account ID associated with the API key.';
   } else if (response.status === 401) {
-    message = 'NEGUS Access PIN was rejected by the backend. Check the website Access PIN; do not change the Exness API key for this response alone.';
+    message = 'NEGUS PIN session was rejected or expired. Sign in again above.';
   } else if (response.status === 403) {
     message = 'Request forbidden. Check the website origin/CORS policy and Exness API account permissions.';
   } else if (response.status === 429 || upstreamStatus === 429) {
@@ -2823,70 +2774,22 @@ function exnessRenderAccount(payload) {
 }
 
 async function connectExnessAccount(event) {
-  if (event) event.preventDefault();
-  const pinInput = document.getElementById('exnessAccessPin');
-  const button = document.getElementById('exnessConnectButton');
-  if (!pinInput || !button || button.disabled) return;
-
-  const sharedPin = document.getElementById('negusChatPin')?.value?.trim() || document.getElementById('journalAiPin')?.value?.trim() || '';
-  const pin = pinInput.value.trim() || sharedPin;
-  if (pinInput && !pinInput.value && pin) pinInput.value = pin;
-  if (!pin) {
-    exnessStatus('Enter your NEGUS Access PIN.', true);
-    return;
-  }
-
-  if (exnessActiveController) exnessActiveController.abort();
-  const controller = new AbortController();
-  exnessActiveController = controller;
-  exnessResetDisplay();
-  button.disabled = true;
-  button.textContent = 'Connecting…';
-  exnessStatus('Connecting securely to the NEGUS backend and Exness…');
-  const timeoutId = setTimeout(() => controller.abort(), 20000);
-
-  try {
-    const response = await fetch(EXNESS_ACCOUNT_API, {
-      method: 'GET',
-      cache: 'no-store',
-      redirect: 'error',
-      signal: controller.signal,
-      headers: {
-        'X-NEGUS-ACCESS-PIN': pin,
-        'Accept': 'application/json'
-      }
-    });
-
-    const responseText = await response.text();
-    let payload;
-    try {
-      payload = responseText ? JSON.parse(responseText) : {};
-    } catch (_) {
-      throw new Error('NEGUS backend returned non-JSON content. Check the Vercel function response and deployment logs.');
-    }
-
-    if (!response.ok || payload.ok !== true) {
-      throw new Error(exnessErrorText(response, payload));
-    }
-
-    exnessRenderAccount(payload);
-    refreshLiveMarket(); // Immediately load Exness candles after the user authenticates.
-  } catch (error) {
-    exnessResetDisplay();
-    if (error && error.name === 'AbortError' && !pinInput.value.trim()) {
-      exnessStatus('PIN cleared. Not connected.');
-    } else {
-      const message = error && error.name === 'AbortError'
-        ? 'Connection timed out or was cancelled. Check network/backend status and try again.'
-        : (error && error.message ? error.message : 'Connection failed.');
-      exnessStatus(message, true);
-    }
-  } finally {
-    clearTimeout(timeoutId);
-    if (exnessActiveController === controller) exnessActiveController = null;
-    button.disabled = false;
-    button.textContent = 'Connect / Refresh Exness';
-  }
+ if(event)event.preventDefault();
+ const button=document.getElementById('exnessConnectButton');
+ if(!button||button.disabled)return;
+ if(exnessActiveController)exnessActiveController.abort();
+ const controller=new AbortController();exnessActiveController=controller;exnessResetDisplay();
+ button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying NEGUS PIN session and connecting to Exness…');
+ const timeoutId=setTimeout(()=>controller.abort(),20000);
+ try{
+  const headers=await negusAuthHeaders({'Accept':'application/json'});
+  const response=await fetch(EXNESS_ACCOUNT_API,{method:'GET',cache:'no-store',redirect:'error',signal:controller.signal,headers});
+  const raw=await response.text();let payload;
+  try{payload=raw?JSON.parse(raw):{};}catch(_){throw new Error('NEGUS backend returned non-JSON content.');}
+  if(!response.ok||payload.ok!==true)throw new Error(exnessErrorText(response,payload));
+  exnessRenderAccount(payload);refreshLiveMarket();
+ }catch(error){exnessResetDisplay();exnessStatus(error?.message||'Connection failed.',true);}
+ finally{clearTimeout(timeoutId);if(exnessActiveController===controller)exnessActiveController=null;button.disabled=false;button.textContent='Connect / Refresh Exness';}
 }
 
 function syncExnessBalanceToRiskCalculator() {
@@ -2902,33 +2805,16 @@ function syncExnessBalanceToRiskCalculator() {
   exnessStatus('Exness USD balance copied into the Risk Calculator. No trade was placed or changed.');
 }
 
-function initExnessAccount() {
-  const form = document.getElementById('exnessConnectForm');
-  const clearButton = document.getElementById('exnessDisconnectButton');
-  const syncButton = document.getElementById('exnessSyncBalanceButton');
-  if (!form || !clearButton) return;
-
-  form.addEventListener('submit', connectExnessAccount);
-  if (syncButton) syncButton.addEventListener('click', syncExnessBalanceToRiskCalculator);
-  clearButton.addEventListener('click', () => {
-    if (exnessActiveController) exnessActiveController.abort();
-    const pinInput = document.getElementById('exnessAccessPin');
-    if (pinInput) pinInput.value = '';
-    exnessResetDisplay();
-    exnessStatus('PIN cleared. Not connected.');
-  });
+function initExnessAccount(){
+ const form=document.getElementById('exnessConnectForm'),clear=document.getElementById('exnessDisconnectButton'),sync=document.getElementById('exnessSyncBalanceButton');
+ if(!form||!clear)return;
+ form.addEventListener('submit',connectExnessAccount);
+ if(sync)sync.addEventListener('click',syncExnessBalanceToRiskCalculator);
+ clear.addEventListener('click',negusSignOut);
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  initExnessAccount();
-  const shared = document.getElementById('negusChatPin');
-  if (shared) shared.addEventListener('input', () => {
-    const value = shared.value;
-    for (const id of ['exnessAccessPin','journalAiPin']) {
-      const field = document.getElementById(id);
-      if (field) field.value = value;
-    }
-  });
+document.addEventListener('DOMContentLoaded',async()=>{
+ initExnessAccount();negusUpdateAuthStatus();
+ if(negusAuthSession?.session_token){try{await negusGetAccessToken();negusUpdateAuthStatus();connectExnessAccount();}catch(err){negusSignOut();}}
 });
 
 /* END NEGUS AI — EXNESS READ-ONLY ACCOUNT INTEGRATION */
@@ -2993,7 +2879,7 @@ refreshEconomicNews();setInterval(refreshEconomicNews,NEWS_REFRESH_MS);startLive
 
 
 /* NEGUS AI Fundamental Intelligence · read-only market context */
-const NEGUS_FUNDAMENTAL_API='https://negus-ai-assistant.vercel.app/api/market/fundamentals';
+const NEGUS_FUNDAMENTAL_API='/api/market/fundamentals';
 window.negusFundamentalSnapshot=null;
 let negusFundamentalBusy=false;
 function negusSetText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
@@ -3112,7 +2998,7 @@ setInterval(negusUpdateNewsCountdowns,15000);
    NEGUS AI V13 — SECURE TEXT + SCREENSHOT CONVERSATION
    AI provider key stays on Vercel; browser only calls own API.
    ===================================================== */
-const NEGUS_CHAT_API = 'https://negus-ai-assistant.vercel.app/api/ai/chat';
+const NEGUS_CHAT_API = '/api/ai/chat';
 let negusChatImageData = null;
 let negusChatBusy = false;
 let negusChatResponseId = sessionStorage.getItem('negus_ai_response_id') || '';
@@ -3273,10 +3159,8 @@ function negusRenderChatMarkdown(container,source){
 
 async function negusSendChatMessage(){
   if(negusChatBusy)return;
-  const input=document.getElementById('negusChatInput'),pin=document.getElementById('negusChatPin'),status=document.getElementById('negusChatStatus'),button=document.getElementById('negusChatSend');
+  const input=document.getElementById('negusChatInput'),status=document.getElementById('negusChatStatus'),button=document.getElementById('negusChatSend');
   const message=(input?.value||'').trim();
-  const accessPin=(pin?.value||'').trim();
-  if(!accessPin){status.textContent='እባክህ NEGUS AI Access PIN አስገባ።';pin?.focus();return;}
   if(!message&&!negusChatImageData){status.textContent='ጽሑፍ ጻፍ ወይም Screenshot ጫን።';return;}
   if(message.length>8000){status.textContent='መልዕክቱ ከ8000 ቁምፊ በላይ ነው። አጭር አድርገው።';return;}
   negusChatBusy=true;button.disabled=true;button.textContent='Analyzing...';status.textContent='NEGUS AI መልዕክትህን እየመረመረ ነው...';
@@ -3286,8 +3170,8 @@ async function negusSendChatMessage(){
   input.value='';negusClearImage();
   const pending=negusChatAddMessage('assistant','ትንተና በመካሄድ ላይ...',null,true);
   try{
-    const payload={message:shownText,accessPin,previousResponseId:negusChatResponseId||undefined,imageData:imageData||undefined,workspace:{...negusBuildLiveWorkspace(),strategy:'NEGUS Strategy · Intraday · Price Action + SMC'}};
-    const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const payload={message:shownText,previousResponseId:negusChatResponseId||undefined,imageData:imageData||undefined,workspace:{...negusBuildLiveWorkspace(),strategy:'NEGUS Strategy · Intraday · Price Action + SMC'}};
+    const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:await negusAuthHeaders({'Content-Type':'application/json'}),body:JSON.stringify(payload)});
     let data={};try{data=await response.json();}catch(_){throw new Error('Backend ትክክለኛ መልስ አልሰጠም።');}
     if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));
     if(!data.reply)throw new Error('AI መልስ አልተገኘም።');
@@ -3318,7 +3202,6 @@ function negusResetChat(){
   const status=document.getElementById('negusChatStatus');if(status)status.textContent='New conversation ready.';
 }
 
-negusRestorePin();
 
 document.getElementById('negusChatImage')?.addEventListener('change',async function(){
   const file=this.files&&this.files[0];if(!file)return;

@@ -1,18 +1,13 @@
-const crypto = require('node:crypto');
+const { requireNegusAuth } = require('./_lib/negus-auth');
 
 const ALLOWED_ORIGINS = new Set([
   'https://amhasilasienigus-ops.github.io',
-  'https://negus-ai-assistant.vercel.app'
+  'https://negus-ai-assistant.vercel.app','https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app'
 ]);
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const ACCESS_PIN = process.env.NEGUS_CHAT_PIN;
 
-function safeEqual(a, b) {
-  if (typeof a !== 'string' || typeof b !== 'string') return false;
-  const x = Buffer.from(a, 'utf8'), y = Buffer.from(b, 'utf8');
-  return x.length === y.length && crypto.timingSafeEqual(x, y);
-}
+
 function cors(req, res) {
   const origin = req.headers.origin;
   if (typeof origin === 'string' && ALLOWED_ORIGINS.has(origin)) {
@@ -20,7 +15,7 @@ function cors(req, res) {
   }
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 async function db(url, options = {}) {
@@ -39,9 +34,10 @@ module.exports = async function handler(req, res) {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (!['POST', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
-  if (!SUPABASE_URL || !SUPABASE_KEY || !ACCESS_PIN) return res.status(503).json({ error: 'Backend setup incomplete: set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and NEGUS_CHAT_PIN in Vercel.' });
+  if (!SUPABASE_URL || !SUPABASE_KEY) return res.status(503).json({ error: 'Price alert storage is not configured.' });
   const body = req.body && typeof req.body === 'object' ? req.body : {};
-  if (!safeEqual(typeof body.accessPin === 'string' ? body.accessPin : '', ACCESS_PIN)) return res.status(401).json({ error: 'NEGUS AI Access PIN ትክክል አይደለም።' });
+  const auth = await requireNegusAuth(req);
+  if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
   const sid = typeof body.subscriptionId === 'string' ? body.subscriptionId : '';
   if (!/^[A-Za-z0-9-]{20,80}$/.test(sid)) return res.status(400).json({ error: 'Invalid OneSignal subscription ID.' });
   try {

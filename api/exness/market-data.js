@@ -1,6 +1,7 @@
 // NEGUS AI — Exness-only market data backend.
 // Read-only signed Exness requests. Credentials never leave this serverless function.
 const crypto = require("crypto");
+const { requireNegusAuth } = require("../_lib/negus-auth");
 
 let cachedAccessPoint = "";
 let cachedAt = 0;
@@ -17,7 +18,8 @@ function send(res, status, body) {
 function allowedOrigin(origin) {
   return !origin || [
     "https://amhasilasienigus-ops.github.io",
-    "https://negus-ai-assistant.vercel.app"
+    "https://negus-ai-assistant.vercel.app",
+    "https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app"
   ].includes(origin);
 }
 function fail(message, code) {
@@ -97,13 +99,7 @@ async function accessPoint(accountId) {
   cachedAccountId = accountId; cachedGateway = gateway; cachedAt = Date.now();
   return cachedAccessPoint;
 }
-function checkPin(req) {
-  // One shared NEGUS PIN: prefer the legacy Exness variable when present, otherwise reuse the Chat/Price Alert PIN.
-  const expected = String(process.env.NEGUS_CHAT_PIN || process.env.NEGUS_ACCESS_PIN || "").trim();
-  const supplied = String(req.headers["x-negus-access-pin"] || "").trim();
-  if (!expected || !supplied || supplied !== expected) return false;
-  return true;
-}
+
 async function latestQuote() {
   const base = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -125,12 +121,13 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", origin || "https://amhasilasienigus-ops.github.io");
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "X-NEGUS-ACCESS-PIN, Content-Type, Accept");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET") return send(res, 405, { ok: false, error: "Method not allowed" });
   const required = ["EXN_API_KEY", "EXN_PRIVATE_KEY", "EXN_ACCOUNT_ID", "EXN_DISCOVERY_BASE_URL"];
   if (required.some(name => !process.env[name])) return send(res, 503, { ok: false, error: "Server configuration incomplete" });
-  if (!checkPin(req)) return send(res, 401, { ok: false, error: "NEGUS Access PIN required or incorrect" });
+  const auth = await requireNegusAuth(req);
+  if (!auth.ok) return send(res, auth.status, { ok: false, error: auth.error });
   try {
     const type = String(req.query.type || "candles").toLowerCase();
     if (type === "quote") {
