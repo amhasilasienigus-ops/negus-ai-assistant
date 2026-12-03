@@ -6,12 +6,12 @@ module.exports=async function handler(req,res){
  cors(req,res);
  if(req.method==='OPTIONS')return res.status(204).end();
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed.'});
- const expected=String(process.env.NEGUS_ACCESS_PIN||'');
+ const expected=String(process.env.NEGUS_ACCESS_PIN||'').trim();
  const secret=String(process.env.NEGUS_SESSION_SECRET||process.env.SUPABASE_SERVICE_ROLE_KEY||'');
  if(!expected||secret.length<32)return res.status(503).json({error:'Secure PIN sign-in is not configured. Set NEGUS_ACCESS_PIN and a 32+ character NEGUS_SESSION_SECRET.'});
  const body=req.body&&typeof req.body==='object'?req.body:{};
  if(body.action!=='login')return res.status(400).json({error:'Unknown sign-in action.'});
- const supplied=typeof body.pin==='string'?body.pin:'';
+ const supplied=typeof body.pin==='string'?body.pin.trim():'';
  const a=Buffer.from(supplied,'utf8'),b=Buffer.from(expected,'utf8');
  if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(401).json({error:'NEGUS PIN ትክክል አይደለም።'});
  const now=Math.floor(Date.now()/1000),payload=Buffer.from(JSON.stringify({v:1,iat:now,exp:now+30*24*60*60})).toString('base64url');
