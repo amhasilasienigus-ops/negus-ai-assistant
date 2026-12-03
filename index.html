@@ -260,7 +260,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
   <form id="exnessConnectForm" autocomplete="off">
 <div class="grid">
       <button class="action" id="exnessConnectButton" type="submit">Connect / Refresh Exness</button>
-      <button class="secondary" id="exnessDisconnectButton" type="button">Sign Out</button>
+      <button class="secondary" id="exnessDisconnectButton" type="button">Clear Account Display</button>
     </div>
   </form>
 
@@ -2810,7 +2810,7 @@ function initExnessAccount(){
  if(!form||!clear)return;
  form.addEventListener('submit',connectExnessAccount);
  if(sync)sync.addEventListener('click',syncExnessBalanceToRiskCalculator);
- clear.addEventListener('click',negusSignOut);
+ clear.addEventListener('click',()=>{exnessResetDisplay();exnessStatus('Account display cleared. NEGUS PIN session remains signed in.');});
 }
 document.addEventListener('DOMContentLoaded',async()=>{
  initExnessAccount();negusUpdateAuthStatus();
