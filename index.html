@@ -1233,6 +1233,7 @@ function showPage(id,btn){
  
  if(id==='performance')renderPerformance();
  if(id==='fundamentals')negusRefreshFundamentals();
+ if(id==='analysis')refreshLiveMarket();
 
  if(id==='market'){renderMultiTimeframePanel();updateChartQuote();setTimeout(()=>{const host=document.getElementById('chartHost');if(smartChart&&host)smartChart.applyOptions({width:host.clientWidth||600,height:host.clientHeight||430});resizeOverlayCanvas();renderSmartChart(true);},120);}
  
@@ -1902,6 +1903,12 @@ async function fetchJSON(url, timeoutMs=12000){
 }
 
 async function refreshLiveMarket(){
+ if(!exnessHasSession()){
+  setText('feedStatus','EXNESS AUTH REQUIRED');
+  setText('feedUpdated','Exness read-only session is not active. Authorize Exness on the Dashboard, then return here. No cached or invented price is shown.');
+  setText('autoSignal','WAIT — EXNESS AUTHORIZATION REQUIRED.');
+  return;
+ }
  if(liveFetchBusy)return;
  liveFetchBusy=true;
  setText('feedStatus','Updating');
