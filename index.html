@@ -1937,12 +1937,11 @@ function inspectFrame(payload,intervalSeconds){
 }
  
 async function fetchJSON(url, timeoutMs=12000){
- const pin=document.getElementById('exnessAccessPin')?.value?.trim()||'';
- if(!pin)throw new Error('Enter your NEGUS Access PIN in the Exness account panel to load protected Exness market data.');
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
-  const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error',headers:{'X-NEGUS-ACCESS-PIN':pin,'Accept':'application/json'}});
+  const headers=await negusAuthHeaders({'Accept':'application/json'});
+  const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error',headers});
   const payload=await res.json().catch(()=>({}));
   if(!res.ok||payload.ok===false)throw new Error(payload.error||('HTTP '+res.status+' from Exness market data'));
   return payload;
