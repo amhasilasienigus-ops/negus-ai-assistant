@@ -99,7 +99,7 @@ async function accessPoint(accountId) {
 }
 function checkPin(req) {
   // One shared NEGUS PIN: prefer the legacy Exness variable when present, otherwise reuse the Chat/Price Alert PIN.
-  const expected = process.env.NEGUS_ACCESS_PIN || process.env.NEGUS_CHAT_PIN;
+  const expected = process.env.NEGUS_CHAT_PIN || process.env.NEGUS_ACCESS_PIN;
   const supplied = req.headers["x-negus-access-pin"];
   if (!expected || !supplied || supplied !== expected) return false;
   return true;
