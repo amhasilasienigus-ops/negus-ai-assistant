@@ -2,7 +2,7 @@
 const crypto = require('node:crypto');
 const { requireNegusAuth } = require('../_lib/negus-auth');
 
-const ALLOWED_ORIGIN = 'https://amhasilasienigus-ops.github.io';
+const ALLOWED_ORIGINS = new Set(['https://amhasilasienigus-ops.github.io', 'https://negus-ai-assistant.vercel.app']);
 const MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
 
@@ -12,8 +12,9 @@ const MAX_HISTORY_MESSAGES = 12;
 const MAX_HISTORY_TOKEN_CHARS = 80_000;
 const HISTORY_TTL_MS = 12 * 60 * 60 * 1000;
 
-function setCors(res) {
-  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+function setCors(req, res) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED_ORIGINS.has(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -774,7 +775,7 @@ You are a disciplined trading analysis partner, not a signal-selling service.
 }
 
 module.exports = async function handler(req, res) {
-  setCors(res);
+  setCors(req, res);
 
   if (req.method === 'OPTIONS') {
     return res.status(204).end();
