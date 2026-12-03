@@ -1149,7 +1149,7 @@ async function negusSendEmailCode(){const email=document.getElementById('negusAu
 async function negusVerifyEmailCode(){const email=document.getElementById('negusAuthEmail').value.trim().toLowerCase(),token=document.getElementById('negusAuthCode').value.trim(),e=document.getElementById('negusAuthStatus');e.textContent='Verifying…';try{const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',email,token})}),d=await r.json();if(!r.ok||!d.access_token)throw Error(d.error||'Verification failed');negusSaveAuthSession({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at,user:d.user});e.textContent='SIGNED IN — '+email;connectExnessAccount();}catch(x){e.textContent='FAILED — '+x.message;}}
 async function negusGetAccessToken(){if(!negusAuthSession?.access_token)throw Error('Sign in with the authorized email first.');const exp=Number(negusAuthSession.expires_at||0);if(exp&&exp*1000>Date.now()+60000)return negusAuthSession.access_token;const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'refresh',email:negusAuthSession.user?.email,refresh_token:negusAuthSession.refresh_token})}),d=await r.json();if(!r.ok||!d.access_token){negusSignOut();throw Error(d.error||'Session expired');}negusSaveAuthSession({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at,user:d.user});return d.access_token;}
 async function negusAuthHeaders(extra={}){return {...extra,Authorization:'Bearer '+await negusGetAccessToken()};}
-function negusSignOut(){negusAuthSession=null;localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);negusUpdateAuthStatus();}
+function negusSignOut(){negusAuthSession=null;try{localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);}catch(_){}if(typeof exnessResetDisplay==='function')exnessResetDisplay();negusUpdateAuthStatus();const e=document.getElementById('exnessConnectionStatus');if(e)e.textContent='Signed out. Sign in again to connect.';}
 
  
 function showPage(id,btn){
@@ -2646,7 +2646,7 @@ function exnessErrorText(response, payload) {
   } else if (upstreamCode === '2000' || upstreamMessage === 'ACCOUNT_NOT_FOUND') {
     message = 'Exness could not find this linked trading account (ACCOUNT_NOT_FOUND). Verify the account ID associated with the API key.';
   } else if (response.status === 401) {
-    message = 'NEGUS Access PIN was rejected by the backend. Check the website Access PIN; do not change the Exness API key for this response alone.';
+    message = 'Email session was rejected by the NEGUS backend. Sign in again with the authorized email.';
   } else if (response.status === 403) {
     message = 'Request forbidden. Check the website origin/CORS policy and Exness API account permissions.';
   } else if (response.status === 429 || upstreamStatus === 429) {
