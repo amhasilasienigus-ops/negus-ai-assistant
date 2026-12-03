@@ -1202,6 +1202,8 @@ nalysis · All Timeframes</h3>
 
 // Initialize market endpoint before any startup callbacks can request a refresh.
 const MARKET_API='/api/exness/market-data';
+// Initialize chart state before any market refresh or page callback can reference it.
+let smartChart=null,smartCandleSeries=null,smartVolumeSeries=null,smartChartReady=false,smartChartResizeObserver=null,smartChartLastTF='',smartLivePriceLine=null,liveSignalDirection='WAIT';
 // Define timeframe configuration before any UI callback can trigger market refresh.
 const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',3600],['M30','M30',1800],['M15','M15',900],['M5','M5',300],['M1','M1',60]];
 const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const EXNESS_AUTH_SESSION_KEY='exness_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
@@ -2204,7 +2206,7 @@ function renderMultiTimeframePanel(){
  
 /* v11 SMART CHART — simultaneous multi-timeframe overlays + live price */
  
-let smartChart=null,smartCandleSeries=null,smartVolumeSeries=null,smartChartReady=false,smartChartResizeObserver=null,smartChartLastTF='',smartLivePriceLine=null,liveSignalDirection='WAIT';
+/* Smart chart state is initialized at the beginning of this script. */
  
 function chartTime(value){return normalizeCandleTime(value);}
  
