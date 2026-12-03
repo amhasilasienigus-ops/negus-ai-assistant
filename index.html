@@ -1917,18 +1917,19 @@ async function refreshLiveMarket(){
   const quoteValid=quoteResultRaw.ok&&Number.isFinite(quoteBid)&&Number.isFinite(quoteAsk)&&quoteBid>0&&quoteAsk>=quoteBid&&(!Number.isFinite(quoteMid)||quoteMid<=0||quoteMid>=quoteBid&&quoteMid<=quoteAsk);
   const normalizedQuote=quoteValid?{...quoteData,mid:Number.isFinite(quoteMid)&&quoteMid>0?quoteMid:(quoteBid+quoteAsk)/2}:null;
   const quoteResult=quoteValid?{ok:true,data:normalizedQuote,error:''}:{ok:false,data:null,error:quoteResultRaw.error||'Quote response missing valid bid/ask fields or contains an inconsistent mid price'};
-  const frames=[];
-  // Limit provider burst traffic by fetching three timeframes at a time.
-  for(let i=0;i<TF_CONFIG.length;i+=3){
-   const batch=TF_CONFIG.slice(i,i+3).map(async([name,interval,intervalSeconds])=>{
-    try{
-     const data=await fetchJSON(MARKET_API+'?type=candles&timeframe='+encodeURIComponent(interval)+'&count=250',35000);
-     return [name,inspectFrame(data,intervalSeconds)];
-    }catch(error){
-     return [name,{ok:false,count:0,error:String(error&&error.name==='AbortError'?'Candle request timed out':(error&&error.message?error.message:error))}];
-    }
+  let frames=[];
+  // Fetch all seven timeframes through one backend invocation. The backend
+  // discovers the Exness access point once and requests candles sequentially.
+  try{
+   const payload=await fetchJSON(MARKET_API+'?type=candles&timeframe=ALL&count=250',90000);
+   frames=TF_CONFIG.map(([name,interval,intervalSeconds])=>{
+    const item=payload&&payload.timeframes&&payload.timeframes[name];
+    if(!item||item.ok!==true)return [name,{ok:false,count:0,error:item&&item.error?item.error:'Timeframe data missing from Exness response'}];
+    return [name,inspectFrame({ok:true,candles:item.candles||[]},intervalSeconds)];
    });
-   frames.push(...await Promise.all(batch));
+  }catch(error){
+   const message=String(error&&error.name==='AbortError'?'Combined candle request timed out':(error&&error.message?error.message:error));
+   frames=TF_CONFIG.map(([name])=>[name,{ok:false,count:0,error:message}]);
   }
   if(quoteResult.ok){
    liveQuote=quoteResult.data;
