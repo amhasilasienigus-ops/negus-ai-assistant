@@ -18,7 +18,8 @@ function send(res, status, body) {
 function allowedOrigin(origin) {
   return !origin || [
     "https://amhasilasienigus-ops.github.io",
-    "https://negus-ai-assistant.vercel.app"
+    "https://negus-ai-assistant.vercel.app",
+    "https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app"
   ].includes(origin);
 }
 function fail(message, code) {
