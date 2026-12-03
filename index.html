@@ -2443,7 +2443,7 @@ function startLiveUpdates(){
  
  refreshLiveMarket();setInterval(refreshLiveMarket,60000);
  
- setInterval(async()=>{try{const payload=await fetchJSON(MARKET_API+'?type=quote',8000),q=payload&&payload.quote;if(q&&typeof q==='object'){liveQuote=q;lastQuoteError='';renderLiveMarket();}}catch(e){lastQuoteError=String(e&&e.name==='AbortError'?'Quote request timed out':(e&&e.message?e.message:e));setText('feedStatus','ERROR');setText('feedUpdated','Exness live quote refresh failed: '+lastQuoteError+'. Candle feed status is unchanged.');}},2000);
+ setInterval(async()=>{if(!exnessHasSession())return;try{const payload=await fetchJSON(MARKET_API+'?type=quote',8000),q=payload&&payload.quote;if(q&&typeof q==='object'){liveQuote=q;lastQuoteError='';renderLiveMarket();}}catch(e){lastQuoteError=String(e&&e.name==='AbortError'?'Quote request timed out':(e&&e.message?e.message:e));setText('feedStatus','ERROR');setText('feedUpdated','Exness live quote refresh failed: '+lastQuoteError+'. Candle feed status is unchanged.');}},2000);
  
 }
  
