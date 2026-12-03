@@ -19,8 +19,18 @@ async function fetchJson(url, timeoutMs = 20000) {
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, { signal: controller.signal, cache: "no-store", headers: ACCESS_PIN ? { "X-NEGUS-ACCESS-PIN": ACCESS_PIN, Accept: "application/json" } : { Accept: "application/json" } });
-    if (!response.ok) throw new Error(`HTTP ${response.status} from ${url}`);
-    return await response.json();
+    const raw = await response.text();
+    let payload = {};
+    try { payload = raw ? JSON.parse(raw) : {}; } catch (_) {}
+    if (!response.ok) {
+      const detail = [
+        payload.code ? `code=${payload.code}` : "",
+        payload.upstreamStatus ? `upstreamStatus=${payload.upstreamStatus}` : "",
+        payload.upstreamCode ? `upstreamCode=${payload.upstreamCode}` : ""
+      ].filter(Boolean).join(" ");
+      throw new Error(`HTTP ${response.status} from ${url}${detail ? " (" + detail + ")" : ""}`);
+    }
+    return payload;
   } finally {
     clearTimeout(timer);
   }
