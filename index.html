@@ -262,11 +262,11 @@ window.negusOneSignalReady=new Promise(resolve=>{
   <form id="exnessConnectForm" autocomplete="off">
 <div class="grid">
       <button class="action" id="exnessConnectButton" type="submit">Connect / Refresh Exness</button>
-      <button class="secondary" id="exnessDisconnectButton" type="button">Clear PIN</button>
+      <button class="secondary" id="exnessDisconnectButton" type="button">Sign Out</button>
     </div>
   </form>
 
-  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">Not connected. Enter your Access PIN.</div>
+  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">Sign in with your authorized email to connect.</div>
 
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="small">ACCOUNT BALANCE</div><div class="metric gold" id="exnessBalance">—</div></div>
@@ -1066,7 +1066,6 @@ nalysis · All Timeframes</h3>
  <div class="card" id="journalScreenshotCard">
   <h3>♛ NEGUS AI · Screenshot Trade Journal</h3>
   <p>Exness Trade History / Closed Orders screenshot ጫን። NEGUS AI የሚታዩትን ትሬዶች ያነባል፣ የትሬድ ዝርዝርና የቀን/ሳምንት ማጠቃለያ ያዘጋጃል።</p>
-  <label>NEGUS AI Access PIN</label><input id="journalAiPin" type="password" autocomplete="off" placeholder="Access PIN">
   <label>Trade screenshot</label><input id="journalScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
   <div id="journalScreenshotPreview" class="negus-image-preview" hidden><img id="journalScreenshotImage" alt="Trade history screenshot preview"><button type="button" class="secondary" onclick="clearJournalScreenshot()">Remove</button></div>
   <label>Additional instructions (optional)</label><textarea id="journalScreenshotNotes" placeholder="ለምሳሌ፦ የዛሬን ትሬዶች ብቻ አጠቃልል።"></textarea>
@@ -1125,73 +1124,6 @@ nalysis · All Timeframes</h3>
  
   <div class="card"><div class="small">WEEKLY P/L</div><div class="metric" id="weeklyPL">$0.00</div></div>
  
-  <div class="card"><div class="small">MAX DRAWDOWN</div><div class="metric" id="maxDrawdown">$0.00</div></div>
- 
- </div>
- 
- <div class="card">
- 
-  <h3>Performance Notes</h3><p>Metrics are calculated from closed trades saved in this browser. They do not predict future results.</p><p>Profit factor = gross winning P/L divided by gross losing P/L.</p><p>Drawdown is calculated from the recorded sequence of trade results, not from live account equity.</p>
- 
- </div>
- 
-</section>
- 
-
-<section id="aiChat" class="page">
- <h2>NEGUS AI · Live Trading Conversation</h2>
- <div class="card">
-  <h3>ሙያዊ የTrading ውይይት</h3>
-  <p>ጥያቄህን በጽሑፍ ጻፍ ወይም የTradingView / Exness chart Screenshot ጫን። NEGUS AI የPrice Action፣ SMC፣ Market Structure፣ Liquidity፣ OB፣ FVG፣ Risk እና News ሁኔታን በማብራራት ይመልሳል። የላክኸውን ማስረጃ ብቻ ይመርምራል፤ የማይታይ የገበያ ውሂብ አይገምትም።</p>
-  <label for="negusChatPin">NEGUS AI Access PIN</label>
-  <input id="negusChatPin" type="password" autocomplete="off" placeholder="Backend ላይ ያዘጋጀኸውን Chat PIN አስገባ">
-  <div class="small">ይህ ከExness PIN የተለየ ነው። በVercel ላይ NEGUS_CHAT_PIN በሚለው Environment Variable የምታዘጋጀውን PIN ተጠቀም።</div>
-  <div class="small">PIN ከተሳካ በኋላ በዚህ መሣሪያ ላይ ተመስጥሮ ይቀመጣል፤ በሚቀጥለው ጊዜ እንደገና አያስገባም። ይህን መሣሪያ ከሌላ ሰው ጋር ካጋራህ የተቀመጠውን PIN አጥፋ።</div>
-  <button class="action" type="button" onclick="negusForgetSavedPin()">Forget saved PIN on this device</button>
- </div>
- <div class="card">
-  <div id="negusChatMessages" class="negus-chat-messages" aria-live="polite">
-   <div class="negus-chat-welcome"><b>♛ NEGUS AI</b><br>ሰላም! የምትፈልገውን የገበያ ጥያቄ ጻፍ ወይም Screenshot ላክ። ከዚያ ትንተናውን በደረጃ እንመርምራለን።</div>
-  </div>
-  <div id="negusImagePreview" class="negus-image-preview" hidden>
-   <img id="negusPreviewImage" alt="Chart screenshot preview">
-   <button class="secondary" type="button" onclick="negusClearImage()">Remove image</button>
-  </div>
-  <label for="negusChatInput">መልዕክትህ</label>
-  <textarea id="negusChatInput" rows="3" placeholder="ለምሳሌ፦ ይህን EUR/USD M15 chart ከH1 አቅጣጫ ጋር አገናኝተህ ተንትንልኝ..."></textarea>
-  <div class="negus-chat-actions">
-   <label class="secondary negus-upload-label" for="negusChatImage">📷 Screenshot ጫን</label>
-   <input id="negusChatImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <button class="action" id="negusChatSend" type="button" onclick="negusSendChatMessage()">Send to NEGUS AI</button>
-   <button class="secondary" type="button" onclick="negusResetChat()">New Conversation</button>
-  </div>
-  <div id="negusChatStatus" class="result" role="status">Ready. ጥያቄህን ወይም Screenshot ላክ።</div>
-  <p class="small">የምስል ጫን ገደብ፦ 12MB በፊት ከማቀነስ። የላክኸው ምስል ለAI ትንተና ወደ NEGUS backend ይላካል። የAI ምክር የውሳኔ ድጋፍ ብቻ ነው፤ ትሬድ በራሱ አይከፍትም።</p>
- </div>
- <div class="card">
-  <h3>የNEGUS AI የትንተና መዋቅር</h3>
-  <div class="grid">
-   <div class="result"><b>1. Market Bias</b><br>HTF አቅጣጫና የገበያ አወቃቀር</div>
-   <div class="result"><b>2. Liquidity</b><br>Liquidity pools፣ sweep እና inducement</div>
-   <div class="result"><b>3. Confirmation</b><br>BOS/CHoCH፣ OB/FVG፣ retest</div>
-   <div class="result"><b>4. Trade Plan</b><br>BUY / SELL / WAIT፣ Entry፣ SL፣ TP እና Risk</div>
-  </div>
-  <p class="small">ከScreenshot ብቻ የማይታዩ የዋጋ ደረጃዎች ወይም የዜና ሁኔታዎች እንደተረጋገጡ አይቀርቡም።</p>
- </div>
-</section>
-
-
-<section id="fundamentals" class="page">
- <h2>Fundamental Intelligence · EUR/USD</h2>
- <div class="card"><div class="grid">
-  <div><div class="small">MODULE STATUS</div><div class="metric gold" id="fundamentalStatus">WAIT</div></div>
-  <div><div class="small">EUR STRENGTH</div><div class="metric" id="eurStrength">—</div><div class="small" id="eurStrengthMeta">Awaiting verified data</div></div>
-  <div><div class="small">USD STRENGTH</div><div class="metric" id="usdStrength">—</div><div class="small" id="usdStrengthMeta">Awaiting verified data</div></div>
-  <div><div class="small">FUNDAMENTAL BIAS</div><div class="metric gold" id="fundamentalBias">WAIT</div><div class="small" id="fundamentalDiff">EUR/USD differential unavailable</div></div>
- </div>
- <button class="action" id="fundamentalRefresh" type="button" onclick="negusRefreshFundamentals()">Refresh Fundamental Data</button>
- <div class="small" id="fundamentalUpdated">No verified snapshot loaded.</div></div>
- <div class="grid">
   <div class="card"><h3>DXY · US Dollar Index</h3><div class="metric" id="dxyValue">—</div><div class="small" id="dxyChange">Change unavailable</div><div class="small" id="dxyTime">Timestamp unavailable</div></div>
   <div class="card"><h3>US Treasury Yields</h3><div class="metric" id="yield10y">10Y —</div><div class="small" id="yield10yChange">10Y change unavailable</div><div class="small" id="yield5y">5Y —</div><div class="small" id="yield5yChange">5Y change unavailable</div></div>
  </div>
@@ -3188,8 +3120,8 @@ async function negusSendChatMessage(){
   input.value='';negusClearImage();
   const pending=negusChatAddMessage('assistant','ትንተና በመካሄድ ላይ...',null,true);
   try{
-    const payload={message:shownText,accessPin,previousResponseId:negusChatResponseId||undefined,imageData:imageData||undefined,workspace:{...negusBuildLiveWorkspace(),strategy:'NEGUS Strategy · Intraday · Price Action + SMC'}};
-    const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const payload={message:shownText,previousResponseId:negusChatResponseId||undefined,imageData:imageData||undefined,workspace:{...negusBuildLiveWorkspace(),strategy:'NEGUS Strategy · Intraday · Price Action + SMC'}};
+    const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:await negusAuthHeaders({'Content-Type':'application/json'}),body:JSON.stringify(payload)});
     let data={};try{data=await response.json();}catch(_){throw new Error('Backend ትክክለኛ መልስ አልሰጠም።');}
     if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));
     if(!data.reply)throw new Error('AI መልስ አልተገኘም።');
