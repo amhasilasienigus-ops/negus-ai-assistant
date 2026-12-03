@@ -951,6 +951,58 @@ nalysis · All Timeframes</h3>
  
  
  
+<section id="aiChat" class="page">
+ <h2>NEGUS AI · Live Trading Conversation</h2>
+ <div class="card">
+  <div id="negusChatMessages" class="negus-chat-messages" aria-live="polite">
+   <div class="negus-chat-welcome"><b>♛ NEGUS AI</b><br>ሰላም! የምትፈልገውን የገበያ ጥያቄ ጻፍ ወይም Screenshot ላክ። ከዚያ ትንተናውን በደረጃ እንመርምራለን።</div>
+  </div>
+  <div id="negusImagePreview" class="negus-image-preview" hidden>
+   <img id="negusPreviewImage" alt="Chart screenshot preview">
+   <button class="secondary" type="button" onclick="negusClearImage()">Remove image</button>
+  </div>
+  <label for="negusChatInput">መልዕክትህ</label>
+  <textarea id="negusChatInput" rows="3" placeholder="ለምሳሌ፦ ይህን EUR/USD M15 chart ከH1 አቅጣጫ ጋር አገናኝተህ ተንትንልኝ..."></textarea>
+  <div class="negus-chat-actions">
+   <label class="secondary negus-upload-label" for="negusChatImage">📷 Screenshot ጫን</label>
+   <input id="negusChatImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <button class="action" id="negusChatSend" type="button" onclick="negusSendChatMessage()">Send to NEGUS AI</button>
+   <button class="secondary" type="button" onclick="negusResetChat()">New Conversation</button>
+  </div>
+  <div id="negusChatStatus" class="result" role="status">Ready. ጥያቄህን ወይም Screenshot ላክ።</div>
+  <p class="small">የምስል ጫን ገደብ፦ 12MB በፊት ከማቀነስ። የላክኸው ምስል ለAI ትንተና ወደ NEGUS backend ይላካል። የAI ምክር የውሳኔ ድጋፍ ብቻ ነው፤ ትሬድ በራሱ አይከፍትም።</p>
+ </div>
+ <div class="card">
+  <h3>የNEGUS AI የትንተና መዋቅር</h3>
+  <div class="grid">
+   <div class="result"><b>1. Market Bias</b><br>HTF አቅጣጫና የገበያ አወቃቀር</div>
+   <div class="result"><b>2. Liquidity</b><br>Liquidity pools፣ sweep እና inducement</div>
+   <div class="result"><b>3. Confirmation</b><br>BOS/CHoCH፣ OB/FVG፣ retest</div>
+   <div class="result"><b>4. Trade Plan</b><br>BUY / SELL / WAIT፣ Entry፣ SL፣ TP እና Risk</div>
+  </div>
+  <p class="small">ከScreenshot ብቻ የማይታዩ የዋጋ ደረጃዎች ወይም የዜና ሁኔታዎች እንደተረጋገጡ አይቀርቡም።</p>
+ </div>
+</section>
+
+<section id="fundamentals" class="page">
+ <h2>Fundamental Intelligence · EUR/USD</h2>
+ <div class="card"><div class="grid">
+  <div><div class="small">MODULE STATUS</div><div class="metric gold" id="fundamentalStatus">WAIT</div></div>
+  <div><div class="small">EUR STRENGTH</div><div class="metric" id="eurStrength">—</div><div class="small" id="eurStrengthMeta">Awaiting verified data</div></div>
+  <div><div class="small">USD STRENGTH</div><div class="metric" id="usdStrength">—</div><div class="small" id="usdStrengthMeta">Awaiting verified data</div></div>
+  <div><div class="small">FUNDAMENTAL BIAS</div><div class="metric gold" id="fundamentalBias">WAIT</div><div class="small" id="fundamentalDiff">EUR/USD differential unavailable</div></div>
+ </div>
+ <button class="action" id="fundamentalRefresh" type="button" onclick="negusRefreshFundamentals()">Refresh Fundamental Data</button>
+ <div class="small" id="fundamentalUpdated">No verified snapshot loaded.</div></div>
+ <div class="grid">
+  <div class="card"><h3>DXY · US Dollar Index</h3><div class="metric" id="dxyValue">—</div><div class="small" id="dxyChange">Change unavailable</div><div class="small" id="dxyTime">Timestamp unavailable</div></div>
+  <div class="card"><h3>US Treasury Yields</h3><div class="metric" id="yield10y">10Y —</div><div class="small" id="yield10yChange">10Y change unavailable</div><div class="small" id="yield5y">5Y —</div><div class="small" id="yield5yChange">5Y change unavailable</div></div>
+ </div>
+ <div class="card"><h3>High-Impact USD / EUR Economic News</h3><div id="fundamentalNews">Economic Calendar እየተጫነ ነው...</div><p class="small">ዜናው ከነባሩ Forex Factory Calendar ይመጣል። Actual ከሌለ የተፈጸመ ውጤት አይገመትም፤ Forecast እንደ Actual አይቆጠርም።</p></div>
+ <div class="card"><h3>Official USD / EUR Macro News · RSS</h3><div id="macroNewsFeed">Official news feeds are loading...</div><button class="secondary" type="button" onclick="negusRefreshMacroNews()">Refresh Official News</button></div>
+ <div class="card"><h3>Fundamental + SMC / Price Action Confluence</h3><div class="result" id="fundamentalConfluence">Fundamental data እና validated SMC/Price Action evidence እስኪገኙ WAIT.</div><p class="small">DXY እና nominal Treasury yields የcontext መረጃዎች ናቸው፤ ብቻቸውን BUY/SELL ምልክት አይደሉም። Fundamental module የRisk Guardን አይተካም።</p></div>
+</section>
+
 <section id="risk" class="page">
  
  <h2>Risk Calculator</h2>
