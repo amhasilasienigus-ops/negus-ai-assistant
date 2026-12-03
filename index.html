@@ -1206,6 +1206,7 @@ const MARKET_API='/api/exness/market-data';
 let smartChart=null,smartCandleSeries=null,smartVolumeSeries=null,smartChartReady=false,smartChartResizeObserver=null,smartChartLastTF='',smartLivePriceLine=null,liveSignalDirection='WAIT';
 // Define timeframe configuration before any UI callback can trigger market refresh.
 const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',3600],['M30','M30',1800],['M15','M15',900],['M5','M5',300],['M1','M1',60]];
+let newsEvents=[],newsCalendarState={status:'loading',message:'Calendar has not loaded'},newsFetchBusy=false,newsCalendarFetchedAt=null;
 const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const EXNESS_AUTH_SESSION_KEY='exness_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
 try{negusAuthSession=JSON.parse(localStorage.getItem(NEGUS_AUTH_SESSION_KEY)||'null');}catch(_){}
 function negusSaveAuthSession(x){negusAuthSession=x;localStorage.setItem(NEGUS_AUTH_SESSION_KEY,JSON.stringify(x));negusUpdateAuthStatus();}
@@ -2498,7 +2499,7 @@ negusRefreshMacroNews();
 setInterval(negusRefreshMacroNews,5*60*1000);
 
  
-let newsEvents=[],newsCalendarState={status:'loading',message:'Calendar has not loaded'},newsFetchBusy=false,newsCalendarFetchedAt=null;
+/* NEWS CALENDAR STATE is initialized before market callbacks can evaluate signals. */
  
 function newsTimeEAT(date){
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
