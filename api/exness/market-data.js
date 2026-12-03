@@ -1,7 +1,7 @@
 // NEGUS AI — Exness-only market data backend.
 // Read-only signed Exness requests. Credentials never leave this serverless function.
 const crypto = require("crypto");
-const { requireNegusAuth } = require("../_lib/negus-auth");
+const { requireExnessAuth } = require("../_lib/negus-auth");
 
 let cachedAccessPoint = "";
 let cachedAt = 0;
@@ -126,7 +126,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== "GET") return send(res, 405, { ok: false, error: "Method not allowed" });
   const required = ["EXN_API_KEY", "EXN_PRIVATE_KEY", "EXN_ACCOUNT_ID", "EXN_DISCOVERY_BASE_URL"];
   if (required.some(name => !process.env[name])) return send(res, 503, { ok: false, error: "Server configuration incomplete" });
-  const auth = await requireNegusAuth(req);
+  const auth = await requireExnessAuth(req);
   if (!auth.ok) return send(res, auth.status, { ok: false, error: auth.error });
   try {
     const type = String(req.query.type || "candles").toLowerCase();

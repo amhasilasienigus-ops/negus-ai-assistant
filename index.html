@@ -259,12 +259,19 @@ window.negusOneSignalReady=new Promise(resolve=>{
 
   <form id="exnessConnectForm" autocomplete="off">
 <div class="grid">
+      <label class="small" for="exnessConnectPin">EXNESS CONNECTION PIN
+        <input id="exnessConnectPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter separate Exness PIN">
+      </label>
+      <button class="secondary" id="exnessPinAuthorizeButton" type="button" onclick="exnessPinLogin()">Authorize Exness</button>
+    </div>
+    <div class="grid">
       <button class="action" id="exnessConnectButton" type="submit">Connect / Refresh Exness</button>
       <button class="secondary" id="exnessDisconnectButton" type="button">Clear Account Display</button>
+      <button class="secondary" id="exnessSignOutButton" type="button">Exness Sign Out</button>
     </div>
   </form>
 
-  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">NEGUS PIN session is required. Sign in once above to connect securely.</div>
+  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">Exness PIN authorization is separate. Enter the Exness PIN above; NEGUS sign-in is independent.</div>
 
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="small">ACCOUNT BALANCE</div><div class="metric gold" id="exnessBalance">—</div></div>
@@ -1191,16 +1198,24 @@ nalysis · All Timeframes</h3>
  
 <script>
 
-const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
+const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const EXNESS_AUTH_SESSION_KEY='exness_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
 try{negusAuthSession=JSON.parse(localStorage.getItem(NEGUS_AUTH_SESSION_KEY)||'null');}catch(_){}
 function negusSaveAuthSession(x){negusAuthSession=x;localStorage.setItem(NEGUS_AUTH_SESSION_KEY,JSON.stringify(x));negusUpdateAuthStatus();}
 function negusUpdateAuthStatus(){const card=document.getElementById('negusAuthCard'),e=document.getElementById('negusAuthStatus'),signed=!!(negusAuthSession?.session_token&&Number(negusAuthSession.expires_at)>Math.floor(Date.now()/1000));if(card){card.querySelectorAll('label,input,button').forEach(el=>{const signOut=el.tagName==='BUTTON'&&/negusSignOut/.test(el.getAttribute('onclick')||'');el.style.display=signed?(signOut?'inline-flex':'none'):(signOut?'none':'');});card.style.padding=signed?'8px 12px':'';card.style.margin=signed?'6px 14px':'14px';}if(e)e.textContent=signed?'SIGNED IN — session saved on this device · Sign Out ሲደረግ ብቻ ይወጣል':'NOT SIGNED IN — የNEGUS PIN አስገባ።';}
 // Apply saved sign-in state immediately; do not wait for DOMContentLoaded.
 negusUpdateAuthStatus();
-async function negusPinSignIn(){const pin=document.getElementById('negusAuthPin')?.value||'',e=document.getElementById('negusAuthStatus');if(!pin){e.textContent='NEGUS PIN አስገባ።';return;}e.textContent='Signing in securely…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',pin})}),d=await r.json();if(!r.ok||!d.session_token)throw Error(d.error||'PIN ትክክል አይደለም።');negusSaveAuthSession({session_token:d.session_token,expires_at:d.expires_at});const f=document.getElementById('negusAuthPin');if(f)f.value='';e.textContent='SIGNED IN — this device is authorized.';if(typeof connectExnessAccount==='function')connectExnessAccount();}catch(x){e.textContent='FAILED — '+x.message;}}
+async function negusPinSignIn(){const pin=document.getElementById('negusAuthPin')?.value||'',e=document.getElementById('negusAuthStatus');if(!pin){e.textContent='NEGUS PIN አስገባ።';return;}e.textContent='Signing in securely…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',pin})}),d=await r.json();if(!r.ok||!d.session_token)throw Error(d.error||'PIN ትክክል አይደለም።');negusSaveAuthSession({session_token:d.session_token,expires_at:d.expires_at});const f=document.getElementById('negusAuthPin');if(f)f.value='';e.textContent='SIGNED IN — this device is authorized.';}catch(x){e.textContent='FAILED — '+x.message;}}
 async function negusGetAccessToken(){if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){negusSignOut();throw Error('NEGUS session expired. Enter your PIN again.');}return negusAuthSession.session_token;}
 async function negusAuthHeaders(extra={}){return {...extra,Authorization:'Bearer '+await negusGetAccessToken()};}
-function negusSignOut(){negusAuthSession=null;try{localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);}catch(_){}if(typeof exnessResetDisplay==='function')exnessResetDisplay();negusUpdateAuthStatus();const e=document.getElementById('exnessConnectionStatus');if(e)e.textContent='Signed out. Enter your NEGUS PIN to reconnect.';}
+let exnessAuthSession=null;
+try{exnessAuthSession=JSON.parse(localStorage.getItem(EXNESS_AUTH_SESSION_KEY)||'null');}catch(_){}
+function exnessSaveAuthSession(x){exnessAuthSession=x;try{localStorage.setItem(EXNESS_AUTH_SESSION_KEY,JSON.stringify(x));}catch(_){}}
+function exnessHasSession(){return !!(exnessAuthSession?.session_token&&Number(exnessAuthSession.expires_at)>Math.floor(Date.now()/1000));}
+async function exnessGetAccessToken(){if(!exnessHasSession()){exnessSignOut();throw Error('Exness PIN authorization is required. Enter the Exness PIN separately.');}return exnessAuthSession.session_token;}
+async function exnessAuthHeaders(extra={}){return {...extra,Authorization:'Bearer '+await exnessGetAccessToken()};}
+async function exnessPinLogin(){const pin=document.getElementById('exnessConnectPin')?.value||'',status=document.getElementById('exnessConnectionStatus');if(!pin){exnessStatus('Enter the separate Exness PIN to authorize this connection.',true);return;}const button=document.getElementById('exnessPinAuthorizeButton');if(button){button.disabled=true;button.textContent='Authorizing…';}try{const response=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'exness_login',pin})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.session_token)throw Error(data.error||'Exness PIN authorization failed.');exnessSaveAuthSession({session_token:data.session_token,expires_at:data.expires_at});const input=document.getElementById('exnessConnectPin');if(input)input.value='';if(status)status.textContent='EXNESS AUTHORIZED — connecting read-only account…';await connectExnessAccount();}catch(error){exnessStatus(error?.message||'Exness PIN authorization failed.',true);}finally{if(button){button.disabled=false;button.textContent='Authorize Exness';}}}
+function exnessSignOut(){exnessAuthSession=null;try{localStorage.removeItem(EXNESS_AUTH_SESSION_KEY);}catch(_){}exnessResetDisplay();exnessStatus('Exness signed out. NEGUS sign-in remains active. Enter the Exness PIN to reconnect.');}
+function negusSignOut(){negusAuthSession=null;try{localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);}catch(_){}negusUpdateAuthStatus();}
 
 
  
@@ -1876,7 +1891,7 @@ async function fetchJSON(url, timeoutMs=12000){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
  try{
-  const headers=await negusAuthHeaders({'Accept':'application/json'});
+  const headers=await exnessAuthHeaders({'Accept':'application/json'});
   const res=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error',headers});
   const payload=await res.json().catch(()=>({}));
   if(!res.ok||payload.ok===false)throw new Error(payload.error||('HTTP '+res.status+' from Exness market data'));
@@ -2428,7 +2443,7 @@ function startLiveUpdates(){
  
  refreshLiveMarket();setInterval(refreshLiveMarket,60000);
  
- setInterval(async()=>{try{const payload=await fetchJSON(MARKET_API+'?type=quote',8000),q=payload&&payload.quote;if(q&&typeof q==='object'){liveQuote=q;lastQuoteError='';renderLiveMarket();}}catch(e){lastQuoteError=String(e&&e.name==='AbortError'?'Quote request timed out':(e&&e.message?e.message:e));setText('feedStatus','ERROR');setText('feedUpdated','Exness live quote refresh failed: '+lastQuoteError+'. Candle feed status is unchanged.');}},2000);
+ setInterval(async()=>{if(!exnessHasSession())return;try{const payload=await fetchJSON(MARKET_API+'?type=quote',8000),q=payload&&payload.quote;if(q&&typeof q==='object'){liveQuote=q;lastQuoteError='';renderLiveMarket();}}catch(e){lastQuoteError=String(e&&e.name==='AbortError'?'Quote request timed out':(e&&e.message?e.message:e));setText('feedStatus','ERROR');setText('feedUpdated','Exness live quote refresh failed: '+lastQuoteError+'. Candle feed status is unchanged.');}},2000);
  
 }
  
@@ -2698,7 +2713,7 @@ function exnessErrorText(response, payload) {
   } else if (upstreamCode === '2000' || upstreamMessage === 'ACCOUNT_NOT_FOUND') {
     message = 'Exness could not find this linked trading account (ACCOUNT_NOT_FOUND). Verify the account ID associated with the API key.';
   } else if (response.status === 401) {
-    message = 'NEGUS PIN session was rejected or expired. Sign in again above.';
+    message = 'Exness PIN authorization was rejected or expired. Enter the separate Exness PIN again.';
   } else if (response.status === 403) {
     message = 'Request forbidden. Check the website origin/CORS policy and Exness API account permissions.';
   } else if (response.status === 429 || upstreamStatus === 429) {
@@ -2779,12 +2794,13 @@ async function connectExnessAccount(event) {
  if(event)event.preventDefault();
  const button=document.getElementById('exnessConnectButton');
  if(!button||button.disabled)return;
+ if(!exnessHasSession()){exnessStatus('Enter the separate Exness PIN and select Authorize Exness first. NEGUS sign-in is independent.',true);return;}
  if(exnessActiveController)exnessActiveController.abort();
  const controller=new AbortController();exnessActiveController=controller;exnessResetDisplay();
- button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying NEGUS PIN session and connecting to Exness…');
+ button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying Exness PIN authorization and connecting read-only…');
  const timeoutId=setTimeout(()=>controller.abort(),20000);
  try{
-  const headers=await negusAuthHeaders({'Accept':'application/json'});
+  const headers=await exnessAuthHeaders({'Accept':'application/json'});
   const response=await fetch(EXNESS_ACCOUNT_API,{method:'GET',cache:'no-store',redirect:'error',signal:controller.signal,headers});
   const raw=await response.text();let payload;
   try{payload=raw?JSON.parse(raw):{};}catch(_){throw new Error('NEGUS backend returned non-JSON content.');}
@@ -2808,15 +2824,16 @@ function syncExnessBalanceToRiskCalculator() {
 }
 
 function initExnessAccount(){
- const form=document.getElementById('exnessConnectForm'),clear=document.getElementById('exnessDisconnectButton'),sync=document.getElementById('exnessSyncBalanceButton');
+ const form=document.getElementById('exnessConnectForm'),clear=document.getElementById('exnessDisconnectButton'),sync=document.getElementById('exnessSyncBalanceButton'),signOut=document.getElementById('exnessSignOutButton');
  if(!form||!clear)return;
  form.addEventListener('submit',connectExnessAccount);
  if(sync)sync.addEventListener('click',syncExnessBalanceToRiskCalculator);
- clear.addEventListener('click',()=>{exnessResetDisplay();exnessStatus('Account display cleared. NEGUS PIN session remains signed in.');});
+ clear.addEventListener('click',()=>{exnessResetDisplay();exnessStatus('Account display cleared. Both PIN sessions remain independent.');});
+ if(signOut)signOut.addEventListener('click',exnessSignOut);
 }
 document.addEventListener('DOMContentLoaded',async()=>{
  initExnessAccount();negusUpdateAuthStatus();
- if(negusAuthSession?.session_token){try{await negusGetAccessToken();negusUpdateAuthStatus();connectExnessAccount();}catch(err){negusSignOut();}}
+ if(exnessHasSession()){connectExnessAccount();}
 });
 
 /* END NEGUS AI — EXNESS READ-ONLY ACCOUNT INTEGRATION */
