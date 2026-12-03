@@ -98,7 +98,8 @@ async function accessPoint(accountId) {
   return cachedAccessPoint;
 }
 function checkPin(req) {
-  // One shared NEGUS PIN: prefer the legacy Exness variable when present, otherwise reuse the Chat/Price Alert PIN.\n  const expected = process.env.NEGUS_ACCESS_PIN || process.env.NEGUS_CHAT_PIN;
+  // One shared NEGUS PIN: prefer the legacy Exness variable when present, otherwise reuse the Chat/Price Alert PIN.
+  const expected = process.env.NEGUS_ACCESS_PIN || process.env.NEGUS_CHAT_PIN;
   const supplied = req.headers["x-negus-access-pin"];
   if (!expected || !supplied || supplied !== expected) return false;
   return true;
@@ -127,7 +128,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "X-NEGUS-ACCESS-PIN, Content-Type, Accept");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET") return send(res, 405, { ok: false, error: "Method not allowed" });
-  const required = ["NEGUS_ACCESS_PIN", "EXN_API_KEY", "EXN_PRIVATE_KEY", "EXN_ACCOUNT_ID", "EXN_DISCOVERY_BASE_URL"];
+  const required = ["EXN_API_KEY", "EXN_PRIVATE_KEY", "EXN_ACCOUNT_ID", "EXN_DISCOVERY_BASE_URL"];
   if (required.some(name => !process.env[name])) return send(res, 503, { ok: false, error: "Server configuration incomplete" });
   if (!checkPin(req)) return send(res, 401, { ok: false, error: "NEGUS Access PIN required or incorrect" });
   try {
