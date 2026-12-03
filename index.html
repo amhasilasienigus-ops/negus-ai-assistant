@@ -142,6 +142,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
  
 <script>
+// Initialize Exness endpoint before any authentication callbacks can invoke account connection.
+var EXNESS_ACCOUNT_API = '/api/exness/account';
  
 window.OneSignalDeferred=window.OneSignalDeferred||[];
  
@@ -2645,8 +2647,7 @@ function renderEconomicNews(){
    No order placement, modification, or closure is implemented.
    ===================================================== */
 
-const EXNESS_ACCOUNT_API =
-  '/api/exness/account';
+
 
 var exnessActiveController = null;
 var exnessLastAccountData = null;
