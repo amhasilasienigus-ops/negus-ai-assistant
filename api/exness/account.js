@@ -22,7 +22,7 @@ function send(res, status, body) {
 
 function allowedOrigin(origin) {
   if (!origin) return true;
-  return origin === "https://amhasilasienigus-ops.github.io";
+  return !origin || ["https://amhasilasienigus-ops.github.io", "https://negus-ai-assistant.vercel.app"].includes(origin);
 }
 
 function makeError(message, code) {
