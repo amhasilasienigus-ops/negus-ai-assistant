@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
       if (!response.ok || !payload.access_token || String(payload.user?.email || '').trim().toLowerCase() !== allowed) {
         return res.status(401).json({ error: 'Email session expired. Sign in again.' });
       }
-      return res.status(200).json({ ok: true, access_token: payload.access_token, refresh_token: payload.refresh_token, expires_at: payload.expires_at, user: { email: allowed } });
+      return res.status(200).json({ ok: true, access_token: payload.access_token, refresh_token: payload.refresh_token, expires_at: payload.expires_at || (Math.floor(Date.now() / 1000) + Number(payload.expires_in || 3600)), user: { email: allowed } });
     }
     if (body.action === 'verify') {
       const token = String(body.token || '').trim();
