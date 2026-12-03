@@ -2,7 +2,7 @@
 const crypto = require('node:crypto');
 const { requireNegusAuth } = require('../_lib/negus-auth');
 
-const ALLOWED_ORIGINS = new Set(['https://amhasilasienigus-ops.github.io', 'https://negus-ai-assistant.vercel.app']);
+const ALLOWED_ORIGINS = new Set(['https://amhasilasienigus-ops.github.io', 'https://negus-ai-assistant.vercel.app','https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app']);
 const MODEL = 'gemini-3.5-flash-lite';
 const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
 
