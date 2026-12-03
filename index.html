@@ -2648,8 +2648,8 @@ function renderEconomicNews(){
 const EXNESS_ACCOUNT_API =
   '/api/exness/account';
 
-let exnessActiveController = null;
-let exnessLastAccountData = null;
+var exnessActiveController = null;
+var exnessLastAccountData = null;
 
 function exnessGet(obj, path) {
   return path.split('.').reduce((value, key) =>
