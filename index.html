@@ -1233,7 +1233,7 @@ function showPage(id,btn){
  
  if(id==='performance')renderPerformance();
  if(id==='fundamentals')negusRefreshFundamentals();
- if(id==='analysis')refreshLiveMarket();
+ if(id==='analysis')setTimeout(()=>refreshLiveMarket(),0);
 
  if(id==='market'){renderMultiTimeframePanel();updateChartQuote();setTimeout(()=>{const host=document.getElementById('chartHost');if(smartChart&&host)smartChart.applyOptions({width:host.clientWidth||600,height:host.clientHeight||430});resizeOverlayCanvas();renderSmartChart(true);},120);}
  
