@@ -881,7 +881,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
      <button class="secondary" type="button" onclick="cancelNegusPriceAlert()">Cancel Alerts</button>
     </div>
     <div id="negusPriceAlertStatus" class="result" role="status" aria-live="polite">No active price alerts.</div>
-    <p class="chart-note">Important: የNEGUS ገጹን በChrome ክፍት አድርግና የገበያ ዋጋው እየተዘመነ መሆኑን አረጋግጥ። ገጹ ሲዘጋ ወይም ሲታገድ ይህ ማስጠንቀቂያ አይከታተልም፤ Exness ዋጋ ከExness ሊለያይ ይችላል።</p>
+    <p class="chart-note">Important: የChrome የLOCAL ማንቂያ ገጹ ክፍት ሲሆን ብቻ ይሰራል። ገጹ ተዘግቶ ሳለ Background Push እንዲሰራ Exness Live Price Worker በቀጣይነት መስራትና Exness WebSocket ጋር መገናኘት አለበት፤ የ5 ደቂቃ GitHub ምርመራ ቅጽበታዊ አይደለም።</p>
    </div>
 
    <label>Chart timeframe</label>
@@ -1404,7 +1404,7 @@ async function armNegusPriceAlert(){
   alert.subscriptionId=sub.id;
   negusActivePriceAlert=alert;
   try{localStorage.setItem('negus_active_price_alert',JSON.stringify(alert));}catch(_){}
-  renderNegusPriceAlertStatus('LOCAL + BACKGROUND ACTIVE — '+parts.join('  |  ')+' · 5 ደቂቃ የGitHub ምርመራ።');
+  renderNegusPriceAlertStatus('LOCAL + ALERT SAVED — '+parts.join('  |  ')+' · ቅጽበታዊ Background Push ለመላክ Exness Live Worker መስራትና መገናኘት አለበት።');
  }catch(error){
   renderNegusPriceAlertStatus('LOCAL ACTIVE — '+parts.join('  |  ')+' · BACKGROUND FAILED: '+String(error?.message||error)+' · ገጹ ክፍት ሲሆን ብቻ ይከታተላል።');
  }
