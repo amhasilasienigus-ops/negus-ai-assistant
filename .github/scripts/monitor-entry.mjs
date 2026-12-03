@@ -273,13 +273,14 @@ if (quote.stale !== false || !Number.isFinite(age) || age > MAX_QUOTE_AGE_SECOND
 if (!Number.isFinite(spread) || spread < 0 || spread > MAX_SPREAD_PIPS) throw new Error(`Spread is unavailable or too high: ${spread}`);
 
 const frames = {};
-for (let i = 0; i < TIMEFRAMES.length; i += 3) {
-  const batch = TIMEFRAMES.slice(i, i + 3).map(async ([name, interval, timeframeSeconds]) => {
-    const data = await fetchJson(API + "?type=candles&timeframe=" + encodeURIComponent(name) + "&count=250", 35000);
-    if (!data || data.source !== "Exness" || !Array.isArray(data.candles)) throw new Error("Exness " + name + " candles unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
-    frames[name] = inspectFrame(data, timeframeSeconds);
-  });
-  await Promise.all(batch);
+// Exness may rate-limit bursts of signed authentication requests. Fetch each timeframe
+// sequentially with a pause; never retry immediately after an AUTH_RATE_LIMIT response.
+for (let i = 0; i < TIMEFRAMES.length; i++) {
+  const [name, interval, timeframeSeconds] = TIMEFRAMES[i];
+  if (i > 0) await new Promise(resolve => setTimeout(resolve, 2000));
+  const data = await fetchJson(API + "?type=candles&timeframe=" + encodeURIComponent(name) + "&count=250", 35000);
+  if (!data || data.source !== "Exness" || !Array.isArray(data.candles)) throw new Error("Exness " + name + " candles unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
+  frames[name] = inspectFrame(data, timeframeSeconds);
 }
 
 const [d1, h4, h1, m15, m5] = ["D1", "H4", "H1", "M15", "M5"].map(tf => frames[tf]);
