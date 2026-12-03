@@ -1,12 +1,12 @@
 'use strict';
 
 const ALLOWED_EMAIL = String(process.env.NEGUS_ALLOWED_EMAIL || '').trim().toLowerCase();
-const SUPABASE_URL = String(process.env.SUPABASE_URL || '').replace(/\\/$/, '');
+const SUPABASE_URL = String(process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '';
 
 async function requireNegusAuth(req) {
   const header = String(req.headers.authorization || '');
-  const match = header.match(/^Bearer\\s+(.+)$/i);
+  const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match || !SUPABASE_URL || !SUPABASE_KEY || !ALLOWED_EMAIL) {
     return { ok: false, status: 401, error: 'NEGUS email sign-in required.' };
   }
