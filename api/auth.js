@@ -39,6 +39,20 @@ module.exports = async function handler(req, res) {
       if (!response.ok) return res.status(response.status).json({ error: payload.msg || payload.message || payload.error_description || 'Could not send the email code.' });
       return res.status(200).json({ ok: true, message: 'Verification code sent.' });
     }
+    if (body.action === 'refresh') {
+      const refreshToken = String(body.refresh_token || '').trim();
+      if (!refreshToken) return res.status(400).json({ error: 'Session refresh token is missing.' });
+      const response = await fetch(base + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { apikey: key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: refreshToken })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.access_token || String(payload.user?.email || '').trim().toLowerCase() !== allowed) {
+        return res.status(401).json({ error: 'Email session expired. Sign in again.' });
+      }
+      return res.status(200).json({ ok: true, access_token: payload.access_token, refresh_token: payload.refresh_token, expires_at: payload.expires_at, user: { email: allowed } });
+    }
     if (body.action === 'verify') {
       const token = String(body.token || '').trim();
       if (!/^\\d{6,8}$/.test(token)) return res.status(400).json({ error: 'Enter the verification code from your email.' });
