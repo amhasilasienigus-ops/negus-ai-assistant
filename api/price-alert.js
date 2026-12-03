@@ -1,6 +1,9 @@
 const crypto = require('node:crypto');
 
-const ORIGIN = 'https://amhasilasienigus-ops.github.io';
+const ALLOWED_ORIGINS = new Set([
+  'https://amhasilasienigus-ops.github.io',
+  'https://negus-ai-assistant.vercel.app'
+]);
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const ACCESS_PIN = process.env.NEGUS_CHAT_PIN;
@@ -10,8 +13,11 @@ function safeEqual(a, b) {
   const x = Buffer.from(a, 'utf8'), y = Buffer.from(b, 'utf8');
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
-function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin', ORIGIN);
+function cors(req, res) {
+  const origin = req.headers.origin;
+  if (typeof origin === 'string' && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -30,7 +36,7 @@ async function db(url, options = {}) {
 }
 
 module.exports = async function handler(req, res) {
-  cors(res);
+  cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (!['POST', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
   if (!SUPABASE_URL || !SUPABASE_KEY || !ACCESS_PIN) return res.status(503).json({ error: 'Backend setup incomplete: set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and NEGUS_CHAT_PIN in Vercel.' });
