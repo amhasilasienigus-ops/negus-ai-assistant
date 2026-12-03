@@ -3,7 +3,7 @@ const crypto=require('node:crypto');
 const SECRET=String(process.env.NEGUS_SESSION_SECRET||process.env.SUPABASE_SERVICE_ROLE_KEY||'');
 function requireScopedAuth(req,scope){
  const header=String(req.headers.authorization||'');
- const match=header.match(/^Bearer\\s+v1\\.([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)$/i);
+ const match=header.match(/^Bearer\s+v1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/i);
  if(!match||SECRET.length<32)return {ok:false,status:401,error:scope==='exness'?'Exness PIN authorization required.':'NEGUS sign-in required.'};
  try{
   const expected=crypto.createHmac('sha256',SECRET).update(match[1]).digest();
