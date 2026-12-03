@@ -2840,70 +2840,22 @@ function exnessRenderAccount(payload) {
 }
 
 async function connectExnessAccount(event) {
-  if (event) event.preventDefault();
-  const pinInput = document.getElementById('exnessAccessPin');
-  const button = document.getElementById('exnessConnectButton');
-  if (!pinInput || !button || button.disabled) return;
-
-  const sharedPin = document.getElementById('negusChatPin')?.value?.trim() || document.getElementById('journalAiPin')?.value?.trim() || '';
-  const pin = pinInput.value.trim() || sharedPin;
-  if (pinInput && !pinInput.value && pin) pinInput.value = pin;
-  if (!pin) {
-    exnessStatus('Enter your NEGUS Access PIN.', true);
-    return;
-  }
-
-  if (exnessActiveController) exnessActiveController.abort();
-  const controller = new AbortController();
-  exnessActiveController = controller;
-  exnessResetDisplay();
-  button.disabled = true;
-  button.textContent = 'Connecting…';
-  exnessStatus('Connecting securely to the NEGUS backend and Exness…');
-  const timeoutId = setTimeout(() => controller.abort(), 20000);
-
-  try {
-    const response = await fetch(EXNESS_ACCOUNT_API, {
-      method: 'GET',
-      cache: 'no-store',
-      redirect: 'error',
-      signal: controller.signal,
-      headers: {
-        'X-NEGUS-ACCESS-PIN': pin,
-        'Accept': 'application/json'
-      }
-    });
-
-    const responseText = await response.text();
-    let payload;
-    try {
-      payload = responseText ? JSON.parse(responseText) : {};
-    } catch (_) {
-      throw new Error('NEGUS backend returned non-JSON content. Check the Vercel function response and deployment logs.');
-    }
-
-    if (!response.ok || payload.ok !== true) {
-      throw new Error(exnessErrorText(response, payload));
-    }
-
-    exnessRenderAccount(payload);
-    refreshLiveMarket(); // Immediately load Exness candles after the user authenticates.
-  } catch (error) {
-    exnessResetDisplay();
-    if (error && error.name === 'AbortError' && !pinInput.value.trim()) {
-      exnessStatus('PIN cleared. Not connected.');
-    } else {
-      const message = error && error.name === 'AbortError'
-        ? 'Connection timed out or was cancelled. Check network/backend status and try again.'
-        : (error && error.message ? error.message : 'Connection failed.');
-      exnessStatus(message, true);
-    }
-  } finally {
-    clearTimeout(timeoutId);
-    if (exnessActiveController === controller) exnessActiveController = null;
-    button.disabled = false;
-    button.textContent = 'Connect / Refresh Exness';
-  }
+ if(event)event.preventDefault();
+ const button=document.getElementById('exnessConnectButton');
+ if(!button||button.disabled)return;
+ if(exnessActiveController)exnessActiveController.abort();
+ const controller=new AbortController();exnessActiveController=controller;exnessResetDisplay();
+ button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying email session and connecting to Exness…');
+ const timeoutId=setTimeout(()=>controller.abort(),20000);
+ try{
+  const headers=await negusAuthHeaders({'Accept':'application/json'});
+  const response=await fetch(EXNESS_ACCOUNT_API,{method:'GET',cache:'no-store',redirect:'error',signal:controller.signal,headers});
+  const raw=await response.text();let payload;
+  try{payload=raw?JSON.parse(raw):{};}catch(_){throw new Error('NEGUS backend returned non-JSON content.');}
+  if(!response.ok||payload.ok!==true)throw new Error(exnessErrorText(response,payload));
+  exnessRenderAccount(payload);refreshLiveMarket();
+ }catch(error){exnessResetDisplay();exnessStatus(error?.message||'Connection failed.',true);}
+ finally{clearTimeout(timeoutId);if(exnessActiveController===controller)exnessActiveController=null;button.disabled=false;button.textContent='Connect / Refresh Exness';}
 }
 
 function syncExnessBalanceToRiskCalculator() {
