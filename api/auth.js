@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
-  const base = String(process.env.SUPABASE_URL || '').replace(/\\/$/, '');
+  const base = String(process.env.SUPABASE_URL || '').replace(/\/$/, '');
   const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '';
   const allowed = String(process.env.NEGUS_ALLOWED_EMAIL || '').trim().toLowerCase();
   if (!base || !key || !allowed) return res.status(503).json({ error: 'Email sign-in is not configured. Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and NEGUS_ALLOWED_EMAIL.' });
@@ -55,7 +55,7 @@ module.exports = async function handler(req, res) {
     }
     if (body.action === 'verify') {
       const token = String(body.token || '').trim();
-      if (!/^\\d{6,8}$/.test(token)) return res.status(400).json({ error: 'Enter the verification code from your email.' });
+      if (!/^\d{6,8}$/.test(token)) return res.status(400).json({ error: 'Enter the verification code from your email.' });
       const response = await fetch(base + '/auth/v1/verify', {
         method: 'POST',
         headers: { apikey: key, 'Content-Type': 'application/json' },
