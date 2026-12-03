@@ -5,6 +5,7 @@
 // READ-ONLY: signed GET requests only. No trade execution or modification.
 
 const crypto = require("crypto");
+const { requireNegusAuth } = require("../_lib/negus-auth");
 
 let cachedAccessPoint = "";
 let cachedAt = 0;
@@ -245,15 +246,17 @@ module.exports = async function handler(req, res) {
   );
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "X-NEGUS-ACCESS-PIN, Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
 
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET") {
     return send(res, 405, { ok: false, error: "Method not allowed" });
   }
 
+  const auth = await requireNegusAuth(req);
+  if (!auth.ok) return send(res, auth.status, { ok: false, error: auth.error });
+
   const required = [
-    "NEGUS_ACCESS_PIN",
     "EXN_API_KEY",
     "EXN_PRIVATE_KEY",
     "EXN_ACCOUNT_ID",
@@ -264,14 +267,6 @@ module.exports = async function handler(req, res) {
     return send(res, 503, {
       ok: false,
       error: "Server configuration incomplete"
-    });
-  }
-
-  const suppliedPin = req.headers["x-negus-access-pin"];
-  if (!suppliedPin || suppliedPin !== process.env.NEGUS_ACCESS_PIN) {
-    return send(res, 401, {
-      ok: false,
-      error: "Access PIN required or incorrect"
     });
   }
 
