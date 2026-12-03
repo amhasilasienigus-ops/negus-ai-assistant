@@ -1352,7 +1352,7 @@ async function armNegusPriceAlert(){
   const sub=OneSignal&&OneSignal.User&&OneSignal.User.PushSubscription;
   if(!sub||!sub.optedIn||!sub.id)throw new Error('OneSignal subscription is not ACTIVE on this device.');
   const headers=await negusAuthHeaders({'Content-Type':'application/json'});
-  const response=await fetch('https://negus-ai-assistant.vercel.app/api/price-alert',{method:'POST',headers,body:JSON.stringify({subscriptionId:sub.id,above,below})});
+  const response=await fetch('/api/price-alert',{method:'POST',headers,body:JSON.stringify({subscriptionId:sub.id,above,below})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||data.ok!==true)throw new Error((data.error||('Server returned HTTP '+response.status))+(data.diagnostic?' — '+data.diagnostic:''));
   alert.subscriptionId=sub.id;
@@ -2629,7 +2629,7 @@ function renderEconomicNews(){
    ===================================================== */
 
 const EXNESS_ACCOUNT_API =
-  'https://negus-ai-assistant.vercel.app/api/exness/account';
+  '/api/exness/account';
 
 let exnessActiveController = null;
 let exnessLastAccountData = null;
@@ -2998,7 +2998,7 @@ setInterval(negusUpdateNewsCountdowns,15000);
    NEGUS AI V13 — SECURE TEXT + SCREENSHOT CONVERSATION
    AI provider key stays on Vercel; browser only calls own API.
    ===================================================== */
-const NEGUS_CHAT_API = 'https://negus-ai-assistant.vercel.app/api/ai/chat';
+const NEGUS_CHAT_API = '/api/ai/chat';
 let negusChatImageData = null;
 let negusChatBusy = false;
 let negusChatResponseId = sessionStorage.getItem('negus_ai_response_id') || '';
