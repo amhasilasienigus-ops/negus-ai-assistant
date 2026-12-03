@@ -2794,9 +2794,9 @@ async function connectExnessAccount(event) {
  if(event)event.preventDefault();
  const button=document.getElementById('exnessConnectButton');
  if(!button||button.disabled)return;
+ if(!exnessHasSession()){exnessStatus('Enter the separate Exness PIN and select Authorize Exness first. NEGUS sign-in is independent.',true);return;}
  if(exnessActiveController)exnessActiveController.abort();
  const controller=new AbortController();exnessActiveController=controller;exnessResetDisplay();
- if(!exnessHasSession()){exnessStatus('Enter the separate Exness PIN and select Authorize Exness first. NEGUS sign-in is independent.',true);return;}
  button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying Exness PIN authorization and connecting read-only…');
  const timeoutId=setTimeout(()=>controller.abort(),20000);
  try{
