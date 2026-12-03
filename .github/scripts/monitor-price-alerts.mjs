@@ -29,17 +29,21 @@ async function supabase(url, options = {}) {
   if (!res.ok) throw new Error(`Supabase HTTP ${res.status}: ${body.slice(0, 400)}`);
   return body ? JSON.parse(body) : null;
 }
-const qr = await fetch("https://biquote.io/api/EURUSD", { cache: "no-store" });
-if (!qr.ok) throw new Error(`BiQuote HTTP ${qr.status}`);
-const q = await qr.json();
-const bid = Number(q?.bid), ask = Number(q?.ask), mid = Number(q?.mid);
+// Read the latest Exness tick persisted by the live WebSocket worker.
+// This scheduled monitor is a backup only; the persistent worker evaluates every tick.
+const tickUrl = `${SUPABASE_URL}/rest/v1/market_ticks?instrument=eq.EURUSD&select=bid,ask,mid,updated_at&limit=1`;
+const ticks = await supabase(tickUrl);
+const tick = Array.isArray(ticks) ? ticks[0] : null;
+const bid = Number(tick?.bid), ask = Number(tick?.ask), mid = Number(tick?.mid);
 const price = Number.isFinite(mid) && mid > 0 ? mid : (bid > 0 && ask >= bid ? (bid + ask) / 2 : NaN);
-const age = Number(q?.quoteAgeSeconds);
-if (!Number.isFinite(price)) throw new Error("No valid EUR/USD quote.");
-if (String(q?.marketState || "").toLowerCase() !== "open" || q?.stale !== false || !Number.isFinite(age) || age > 60) {
-  console.log("Skipped: market not confirmed open or quote stale/unverified."); process.exit(0);
+const updatedAt = Date.parse(tick?.updated_at || "");
+const age = Number.isFinite(updatedAt) ? (Date.now() - updatedAt) / 1000 : Infinity;
+if (!Number.isFinite(price)) throw new Error("No valid Exness EUR/USD tick in Supabase market_ticks.");
+if (age < -5 || age > 15) {
+  console.log(`Skipped: Exness tick is stale/unverified (age ${Number.isFinite(age) ? age.toFixed(1) : "unknown"}s).`);
+  process.exit(0);
 }
-const rows = await supabase(`${SUPABASE_URL}/rest/v1/price_alerts?select=id,onesignal_subscription_id,upper_price,lower_price,is_armed&is_armed=eq.true`);
+const rows = await supabase(`${SUPABASE_URL}/rest/v1/price_alerts?select=id,onesignal_subscription_id,upper_price,lower_price,is_armed,updated_at&is_armed=eq.true`);
 if (!Array.isArray(rows) || !rows.length) { console.log("No armed background price alerts."); process.exit(0); }
 for (const row of rows) {
   const upper = row.upper_price == null ? null : Number(row.upper_price);
@@ -53,7 +57,7 @@ for (const row of rows) {
   const target = hitUpper ? upper : lower;
   const nr = await fetch("https://api.onesignal.com/notifications?c=push", {
     method: "POST", headers: { Authorization: `Key ${ONESIGNAL_KEY}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ app_id: APP_ID, include_subscription_ids: [sid], headings: { en: "NEGUS AI PRICE ALERT" }, contents: { en: `NEGUS AI PRICE ALERT — EUR/USD ${price.toFixed(5)} reached your ${direction} target ${target.toFixed(5)}.` }, url: APP_URL, idempotency_key: makeIdempotencyUuid(`negus-price-${row.id}-${direction}-${target}-${Math.floor(Date.now()/300000)}`) })
+    body: JSON.stringify({ app_id: APP_ID, include_subscription_ids: [sid], headings: { en: "NEGUS AI PRICE ALERT" }, contents: { en: `NEGUS AI PRICE ALERT — EUR/USD ${price.toFixed(5)} reached your ${direction} target ${target.toFixed(5)}.` }, url: APP_URL, idempotency_key: makeIdempotencyUuid(`negus-exness-live-${row.id}-${direction}-${target}-${row.updated_at || "legacy"}`) })
   });
   const result = await nr.json().catch(() => ({}));
   if (!nr.ok || !result.id) throw new Error(`OneSignal failed for alert ${row.id}: HTTP ${nr.status} ${JSON.stringify(result)}`);
