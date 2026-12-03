@@ -2,7 +2,7 @@ const { requireNegusAuth } = require('./_lib/negus-auth');
 
 const ALLOWED_ORIGINS = new Set([
   'https://amhasilasienigus-ops.github.io',
-  'https://negus-ai-assistant.vercel.app'
+  'https://negus-ai-assistant.vercel.app','https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app'
 ]);
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
