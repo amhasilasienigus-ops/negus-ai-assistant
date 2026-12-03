@@ -1,6 +1,6 @@
 'use strict';
 const crypto = require('node:crypto');
-const ALLOWED_ORIGINS = new Set(['https://amhasilasienigus-ops.github.io','https://negus-ai-assistant.vercel.app']);
+const ALLOWED_ORIGINS = new Set(['https://amhasilasienigus-ops.github.io','https://negus-ai-assistant.vercel.app','https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app']);
 function cors(req,res){const origin=req.headers.origin||'';if(ALLOWED_ORIGINS.has(origin))res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type');res.setHeader('Cache-Control','no-store');}
 module.exports=async function handler(req,res){
  cors(req,res);
