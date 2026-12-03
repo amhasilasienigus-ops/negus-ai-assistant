@@ -1673,15 +1673,14 @@ function clearJournalScreenshot(){
 }
 async function analyzeJournalScreenshot(){
  const status=document.getElementById('journalScreenshotStatus'),result=document.getElementById('journalScreenshotResult'),button=document.getElementById('journalScreenshotAnalyze');
- const pin=document.getElementById('journalAiPin').value.trim(),notes=document.getElementById('journalScreenshotNotes').value.trim();
- if(!pin){status.textContent='NEGUS AI Access PIN አስገባ።';return;}
+ const notes=document.getElementById('journalScreenshotNotes').value.trim();
  if(!journalScreenshotData){status.textContent='እባክህ የTrade History Screenshot ጫን።';return;}
  button.disabled=true;button.textContent='Reading trades...';status.textContent='NEGUS AI የScreenshot ውሂቡን እያነበበ ነው...';result.textContent='';
  try{
   const dailyTarget=(dailyLimit(Number(document.getElementById('balance')?.value)||15)*2).toFixed(2);
   const journalContext=trades.slice(0,100).map(t=>({date:t.date,side:t.side,lot:t.lot,entry:t.entry,stop:t.stop,target:t.target,pnl:t.pnl,notes:t.notes}));
   const message='NEGUS TRADE JOURNAL SCREENSHOT REVIEW. Read the attached broker trade-history screenshot as a trade journal data-extraction task, not a chart signal. Extract every clearly visible CLOSED trade into a table with date/time, symbol, BUY/SELL, lot, open price, close price, commission, swap, net profit/loss, and ticket/order ID only when visible. Do not invent unreadable values; mark them unreadable/uncertain. Distinguish closed trades from open positions and pending orders. Calculate totals only from clearly readable values. Give daily and weekly net P/L summaries where dates permit, number of wins/losses, win rate only when count is clear, average win/loss only when computable, and concise discipline observations. Compare the daily net result with the current daily qualification threshold USD '+dailyTarget+' (2R = twice the current daily maximum loss; threshold is balance-dependent, not permanently USD 1.70). Explain that screenshot figures are user-supplied and not independently verified. Existing browser journal records for cross-check: '+JSON.stringify(journalContext)+'. User notes: '+(notes||'None')+'. Reply in clear Amharic. End with a list of extracted fields that need user confirmation. Do not claim to save records; do not create trades.';
-  const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,accessPin:pin,imageData:journalScreenshotData,workspace:{strategy:'NEGUS AI Trade Journal OCR and performance summary',riskControl:{balanceUSD:Number(document.getElementById('balance')?.value)||15,dailyLossLimitUSD:dailyLimit(Number(document.getElementById('balance')?.value)||15),dailyProfitQualificationUSD:Number(dailyTarget),maxTradesPerDay:maxTradesPerDay(Number(document.getElementById('balance')?.value)||15),dailyTradesTaken:getDailyTradeCount(),rewardRiskMinimum:2},journal:{records:journalContext}}})});
+  const response=await fetch(NEGUS_CHAT_API,{method:'POST',headers:await negusAuthHeaders({'Content-Type':'application/json'}),body:JSON.stringify({message,imageData:journalScreenshotData,workspace:{strategy:'NEGUS AI Trade Journal OCR and performance summary',riskControl:{balanceUSD:Number(document.getElementById('balance')?.value)||15,dailyLossLimitUSD:dailyLimit(Number(document.getElementById('balance')?.value)||15),dailyProfitQualificationUSD:Number(dailyTarget),maxTradesPerDay:maxTradesPerDay(Number(document.getElementById('balance')?.value)||15),dailyTradesTaken:getDailyTradeCount(),rewardRiskMinimum:2},journal:{records:journalContext}}})});
   let data={};try{data=await response.json();}catch(_){throw new Error('Backend ትክክለኛ መልስ አልሰጠም።');}
   if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));
   if(!data.reply)throw new Error('AI ማጠቃለያ አልተገኘም።');
@@ -3242,10 +3241,8 @@ function negusRenderChatMarkdown(container,source){
 
 async function negusSendChatMessage(){
   if(negusChatBusy)return;
-  const input=document.getElementById('negusChatInput'),pin=document.getElementById('negusChatPin'),status=document.getElementById('negusChatStatus'),button=document.getElementById('negusChatSend');
+  const input=document.getElementById('negusChatInput'),status=document.getElementById('negusChatStatus'),button=document.getElementById('negusChatSend');
   const message=(input?.value||'').trim();
-  const accessPin=(pin?.value||'').trim();
-  if(!accessPin){status.textContent='እባክህ NEGUS AI Access PIN አስገባ።';pin?.focus();return;}
   if(!message&&!negusChatImageData){status.textContent='ጽሑፍ ጻፍ ወይም Screenshot ጫን።';return;}
   if(message.length>8000){status.textContent='መልዕክቱ ከ8000 ቁምፊ በላይ ነው። አጭር አድርገው።';return;}
   negusChatBusy=true;button.disabled=true;button.textContent='Analyzing...';status.textContent='NEGUS AI መልዕክትህን እየመረመረ ነው...';
