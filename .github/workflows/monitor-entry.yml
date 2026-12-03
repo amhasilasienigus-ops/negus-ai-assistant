@@ -32,7 +32,7 @@ jobs:
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
-          NEGUS_CHAT_PIN: ${{ secrets.NEGUS_CHAT_PIN }}
+          NEGUS_CHAT_PIN: ${{ secrets.NEGUS_CHAT_PIN || secrets.NEGUS_ACCESS_PIN }}
           SEND_TEST_PUSH: ${{ inputs.send_test_push }}
         run: node .github/scripts/monitor-entry.mjs
 
