@@ -789,6 +789,7 @@ module.exports = async function handler(req, res) {
 
   const auth = await requireNegusAuth(req);
   if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
+  const historySecret = process.env.NEGUS_SESSION_SECRET;
   // Gemini is the configured model provider. Keep OPENAI_API_KEY as a
   // backwards-compatible fallback for existing Vercel environments.
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.OPENAI_API_KEY;
@@ -861,7 +862,7 @@ module.exports = async function handler(req, res) {
 
     const history = readHistoryToken(
       body.previousResponseId,
-      expectedPin
+      historySecret
     );
 
     const userParts = [
@@ -987,7 +988,7 @@ module.exports = async function handler(req, res) {
 
     const responseId = createHistoryToken(
       updatedHistory,
-      expectedPin
+      historySecret
     );
 
     return res.status(200).json({
