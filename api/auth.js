@@ -6,7 +6,7 @@ module.exports=async function handler(req,res){
  cors(req,res);
  if(req.method==='OPTIONS')return res.status(204).end();
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed.'});
- const expected=String(process.env.NEGUS_ACCESS_PIN||'').trim();
+ const expected=String(process.env.NEGUS_CHAT_PIN||process.env.NEGUS_ACCESS_PIN||'').trim();
  const secret=String(process.env.NEGUS_SESSION_SECRET||process.env.SUPABASE_SERVICE_ROLE_KEY||'');
  if(!expected||secret.length<32)return res.status(503).json({error:'Secure PIN sign-in is not configured. Set NEGUS_ACCESS_PIN and a 32+ character NEGUS_SESSION_SECRET.'});
  const body=req.body&&typeof req.body==='object'?req.body:{};
