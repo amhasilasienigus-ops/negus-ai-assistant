@@ -95,7 +95,7 @@ async function supabase(path, options = {}) {
   return text ? JSON.parse(text) : null;
 }
 async function loadAlerts() {
-  const rows = await supabase("?select=id,onesignal_subscription_id,upper_price,lower_price,is_armed&is_armed=eq.true");
+  const rows = await supabase("?select=id,onesignal_subscription_id,upper_price,lower_price,is_armed,updated_at&is_armed=eq.true");
   return Array.isArray(rows) ? rows : [];
 }
 async function storeLatestTick(tick) {
@@ -118,7 +118,7 @@ async function storeLatestTick(tick) {
 async function sendAlert(row, direction, target, price) {
   const sid = String(row.onesignal_subscription_id || "");
   if (!sid) throw new Error(`Armed alert ${row.id} has no OneSignal subscription ID.`);
-  const key = makeIdempotencyUuid(`negus-exness-live-${row.id}-${direction}-${target}-${Math.floor(Date.now() / 1000)}`);
+  const key = makeIdempotencyUuid(`negus-exness-live-${row.id}-${direction}-${target}-${row.updated_at || "legacy"}`);
   const response = await fetch("https://api.onesignal.com/notifications?c=push", {
     method: "POST",
     headers: { Authorization: `Key ${ONESIGNAL_REST_API_KEY}`, "Content-Type": "application/json", Accept: "application/json" },
