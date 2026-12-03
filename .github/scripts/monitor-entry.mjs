@@ -5,7 +5,8 @@ const APP_ID = process.env.ONESIGNAL_APP_ID;
 const REST_API_KEY = process.env.ONESIGNAL_REST_API_KEY;
 const APP_URL = "https://amhasilasienigus-ops.github.io/negus-ai-assistant/";
 const STATE_PATH = ".github/state/entry-monitor-state.json";
-const API = "https://biquote.io/api";
+const API = "https://negus-ai-assistant.vercel.app/api/exness/market-data";
+const ACCESS_PIN = process.env.NEGUS_CHAT_PIN;
 const TIMEFRAMES = [["D1","1d",86400],["H4","4h",14400],["H1","1h",3600],["M15","15m",900],["M5","5m",300]];
 const MAX_QUOTE_AGE_SECONDS = 60;
 const MAX_SPREAD_PIPS = 1.5;
@@ -17,7 +18,7 @@ async function fetchJson(url, timeoutMs = 20000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+    const response = await fetch(url, { signal: controller.signal, cache: "no-store", headers: ACCESS_PIN ? { "X-NEGUS-ACCESS-PIN": ACCESS_PIN, Accept: "application/json" } : { Accept: "application/json" } });
     if (!response.ok) throw new Error(`HTTP ${response.status} from ${url}`);
     return await response.json();
   } finally {
@@ -244,25 +245,28 @@ if (process.env.SEND_TEST_PUSH === "true") {
   await sendPush("TEST: NEGUS AI background EUR/USD setup monitor is connected. This is a test, not a trade signal.");
 }
 
-const [quote, calendarEvents] = await Promise.all([
-  fetchJson(API + "/EURUSD", 15000),
+if (!ACCESS_PIN) throw new Error("NEGUS_CHAT_PIN GitHub Actions secret is required for Exness market data. DATA QUALITY ERROR — WAIT.");
+const [quotePayload, calendarEvents] = await Promise.all([
+  fetchJson(API + "?type=quote", 15000),
   loadCalendar()
 ]);
-if (!quote || typeof quote !== "object") throw new Error("Invalid EUR/USD quote response.");
+if (!quotePayload || quotePayload.source !== "Exness" || !quotePayload.quote || typeof quotePayload.quote !== "object") throw new Error("Exness quote unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
+const quote = quotePayload.quote;
 const bid = Number(quote.bid), ask = Number(quote.ask);
 const mid = Number(quote.mid);
 const price = Number.isFinite(mid) && mid > 0 ? mid : (bid > 0 && ask > 0 ? (bid + ask) / 2 : NaN);
 const spread = bid > 0 && ask >= bid ? (ask - bid) * 10000 : Number(quote.spread) * 10000;
 const age = Number(quote.quoteAgeSeconds);
 if (!Number.isFinite(price)) throw new Error("Live EUR/USD quote unavailable.");
-if (String(quote.marketState || "").toLowerCase() !== "open") throw new Error("Market is not confirmed open.");
+if (String(quote.marketState || "").toLowerCase() !== "live") throw new Error("Exness market state is not confirmed live.");
 if (quote.stale !== false || !Number.isFinite(age) || age > MAX_QUOTE_AGE_SECONDS) throw new Error("Quote is stale or freshness is unverified.");
 if (!Number.isFinite(spread) || spread < 0 || spread > MAX_SPREAD_PIPS) throw new Error(`Spread is unavailable or too high: ${spread}`);
 
 const frames = {};
 for (let i = 0; i < TIMEFRAMES.length; i += 3) {
   const batch = TIMEFRAMES.slice(i, i + 3).map(async ([name, interval, timeframeSeconds]) => {
-    const data = await fetchJson(API + "/EURUSD/ohlc?interval=" + interval + "&limit=250", 35000);
+    const data = await fetchJson(API + "?type=candles&timeframe=" + encodeURIComponent(name) + "&count=250", 35000);
+    if (!data || data.source !== "Exness" || !Array.isArray(data.candles)) throw new Error("Exness " + name + " candles unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
     frames[name] = inspectFrame(data, timeframeSeconds);
   });
   await Promise.all(batch);
@@ -314,4 +318,4 @@ if (!direction) {
   }
 }
 
-console.log("Background monitor completed. Market feed is BiQuote, not Exness MT5; no order was placed.");
+console.log("Background monitor completed. Verified market-data source: Exness only; no order was placed.");
