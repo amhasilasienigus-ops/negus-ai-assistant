@@ -1201,7 +1201,7 @@ nalysis · All Timeframes</h3>
 <script>
 
 // Initialize market endpoint before any startup callbacks can request a refresh.
-// MARKET_API is initialized at the start of this script.
+const MARKET_API='/api/exness/market-data';
 const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const EXNESS_AUTH_SESSION_KEY='exness_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
 try{negusAuthSession=JSON.parse(localStorage.getItem(NEGUS_AUTH_SESSION_KEY)||'null');}catch(_){}
 function negusSaveAuthSession(x){negusAuthSession=x;localStorage.setItem(NEGUS_AUTH_SESSION_KEY,JSON.stringify(x));negusUpdateAuthStatus();}
