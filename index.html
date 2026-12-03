@@ -1372,7 +1372,7 @@ async function cancelNegusPriceAlert(){
  if(oldAlert?.subscriptionId){
   try{
    const headers=await negusAuthHeaders({'Content-Type':'application/json'});
-    const response=await fetch('https://negus-ai-assistant.vercel.app/api/price-alert',{method:'DELETE',headers,body:JSON.stringify({subscriptionId:oldAlert.subscriptionId})});
+    const response=await fetch('/api/price-alert',{method:'DELETE',headers,body:JSON.stringify({subscriptionId:oldAlert.subscriptionId})});
    const data=await response.json().catch(()=>({}));
    if(!response.ok||data.ok!==true)throw new Error(data.error||('HTTP '+response.status));
    renderNegusPriceAlertStatus('CANCELLED — background price alert stopped.');
@@ -1770,7 +1770,7 @@ restoreNegusPriceAlertUI();
  
 /* LIVE MARKET DATA + MULTI-TIMEFRAME RULE ENGINE */
  
-const MARKET_API='https://negus-ai-assistant.vercel.app/api/exness/market-data';
+const MARKET_API='/api/exness/market-data';
  
 
  
@@ -2879,7 +2879,7 @@ refreshEconomicNews();setInterval(refreshEconomicNews,NEWS_REFRESH_MS);startLive
 
 
 /* NEGUS AI Fundamental Intelligence · read-only market context */
-const NEGUS_FUNDAMENTAL_API='https://negus-ai-assistant.vercel.app/api/market/fundamentals';
+const NEGUS_FUNDAMENTAL_API='/api/market/fundamentals';
 window.negusFundamentalSnapshot=null;
 let negusFundamentalBusy=false;
 function negusSetText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
