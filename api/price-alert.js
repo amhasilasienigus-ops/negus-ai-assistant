@@ -36,7 +36,8 @@ module.exports = async function handler(req, res) {
   if (!['POST', 'DELETE'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed.' });
   if (!SUPABASE_URL || !SUPABASE_KEY) return res.status(503).json({ error: 'Price alert storage is not configured.' });
   const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const auth = await requireNegusAuth(req);\n  if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
+  const auth = await requireNegusAuth(req);
+  if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
   const sid = typeof body.subscriptionId === 'string' ? body.subscriptionId : '';
   if (!/^[A-Za-z0-9-]{20,80}$/.test(sid)) return res.status(400).json({ error: 'Invalid OneSignal subscription ID.' });
   try {
