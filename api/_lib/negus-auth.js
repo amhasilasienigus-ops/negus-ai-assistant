@@ -1,6 +1,6 @@
 'use strict';
 const crypto=require('node:crypto');
-const SECRET=String(process.env.NEGUS_SESSION_SECRET||'');
+const SECRET=String(process.env.NEGUS_SESSION_SECRET||process.env.SUPABASE_SERVICE_ROLE_KEY||'');
 function requireNegusAuth(req){
  const header=String(req.headers.authorization||'');
  const match=header.match(/^Bearer\s+v1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/i);
