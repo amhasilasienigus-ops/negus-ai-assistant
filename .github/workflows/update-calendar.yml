@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/update-calendar.yml'
       - '.github/scripts/fetch-macro-news.mjs'
+      - '.github/scripts/enrich-calendar.mjs'
       - '.github/scripts/notify-calendar.mjs'
   schedule:
     - cron: '*/5 * * * *'
