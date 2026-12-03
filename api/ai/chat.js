@@ -1,5 +1,6 @@
 
 const crypto = require('node:crypto');
+const { requireNegusAuth } = require('../_lib/negus-auth');
 
 const ALLOWED_ORIGIN = 'https://amhasilasienigus-ops.github.io';
 const MODEL = 'gemini-3.5-flash-lite';
@@ -15,7 +16,7 @@ function setCors(res) {
   res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 
@@ -785,31 +786,20 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const expectedPin = process.env.NEGUS_CHAT_PIN;
+  const auth = await requireNegusAuth(req);
+  if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
   // Gemini is the configured model provider. Keep OPENAI_API_KEY as a
   // backwards-compatible fallback for existing Vercel environments.
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.OPENAI_API_KEY;
 
-  if (!expectedPin || !apiKey) {
-    return res.status(503).json({
-      error: 'Backend setup incomplete. Check GEMINI_API_KEY (or GOOGLE_API_KEY / OPENAI_API_KEY fallback) and NEGUS_CHAT_PIN in Vercel.'
-    });
+  if (!apiKey) {
+    return res.status(503).json({ error: 'AI provider API key is not configured.' });
   }
 
   try {
     const body = req.body && typeof req.body === 'object'
       ? req.body
       : {};
-
-    const suppliedPin = typeof body.accessPin === 'string'
-      ? body.accessPin
-      : '';
-
-    if (!safeEqual(suppliedPin, expectedPin)) {
-      return res.status(401).json({
-        error: 'Access PIN ትክክል አይደለም።'
-      });
-    }
 
     const message = typeof body.message === 'string'
       ? body.message.trim()
