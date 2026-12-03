@@ -260,9 +260,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
   <p class="small">Secure account connection. This dashboard only reads account information and cannot place or modify trades.</p>
 
   <form id="exnessConnectForm" autocomplete="off">
-    <label for="exnessAccessPin">NEGUS Access PIN</label>
-    <input id="exnessAccessPin" type="password" placeholder="Enter your NEGUS Access PIN" autocomplete="off" required>
-    <div class="grid">
+<div class="grid">
       <button class="action" id="exnessConnectButton" type="submit">Connect / Refresh Exness</button>
       <button class="secondary" id="exnessDisconnectButton" type="button">Clear PIN</button>
     </div>
@@ -1329,49 +1327,6 @@ async function sendNegusPriceAlertTest(){
   console.error('NEGUS price alert test failed:',error);
   status.textContent='TEST FAILED — '+(error&&error.message?error.message:'Notification could not be displayed');
  }
-}
-
-// Store the user's NEGUS Access PIN encrypted on this device (Web Crypto + non-exportable IndexedDB key).
-const NEGUS_PIN_STORE='negus_pin_cipher_v1';
-function negusOpenPinDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open('negus-secure-local',1);
-  req.onupgradeneeded=()=>req.result.createObjectStore('keys');
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });
-}
-async function negusGetPinKey(create=false){
- const db=await negusOpenPinDB();
- const key=await new Promise((resolve,reject)=>{
-  const tx=db.transaction('keys',create?'readwrite':'readonly'),store=tx.objectStore('keys'),req=store.get('pin-aes');
-  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
- });
- if(key||!create){db.close();return key;}
- const fresh=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
- await new Promise((resolve,reject)=>{const tx=db.transaction('keys','readwrite');tx.objectStore('keys').put(fresh,'pin-aes');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
- db.close();return fresh;
-}
-async function negusRememberPin(pin){
- if(!pin||!window.crypto?.subtle||!window.indexedDB)return;
- const key=await negusGetPinKey(true),iv=crypto.getRandomValues(new Uint8Array(12));
- const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(pin));
- localStorage.setItem(NEGUS_PIN_STORE,JSON.stringify({iv:Array.from(iv),data:Array.from(new Uint8Array(encrypted))}));
-}
-async function negusRestorePin(){
- try{
-  const raw=localStorage.getItem(NEGUS_PIN_STORE);if(!raw)return;
-  const saved=JSON.parse(raw),key=await negusGetPinKey(false);if(!key)return;
-  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(saved.iv)},key,new Uint8Array(saved.data));
-  const restored=new TextDecoder().decode(plain);
-  for(const id of ['negusChatPin','exnessAccessPin','journalAiPin']){
-   const field=document.getElementById(id);if(field&&!field.value)field.value=restored;
-  }
- }catch(error){console.warn('Saved NEGUS PIN could not be restored:',error);}
-}
-async function negusForgetSavedPin(){
- try{localStorage.removeItem(NEGUS_PIN_STORE);const db=await negusOpenPinDB();await new Promise(resolve=>{const tx=db.transaction('keys','readwrite');tx.objectStore('keys').delete('pin-aes');tx.oncomplete=resolve;tx.onerror=resolve;});db.close();}catch(_){}
- const field=document.getElementById('negusChatPin');if(field)field.value='';
- const status=document.getElementById('negusPriceAlertStatus');if(status)status.textContent='Saved PIN cleared from this device.';
 }
 
 let negusActivePriceAlert=null;
@@ -2868,33 +2823,16 @@ function syncExnessBalanceToRiskCalculator() {
   exnessStatus('Exness USD balance copied into the Risk Calculator. No trade was placed or changed.');
 }
 
-function initExnessAccount() {
-  const form = document.getElementById('exnessConnectForm');
-  const clearButton = document.getElementById('exnessDisconnectButton');
-  const syncButton = document.getElementById('exnessSyncBalanceButton');
-  if (!form || !clearButton) return;
-
-  form.addEventListener('submit', connectExnessAccount);
-  if (syncButton) syncButton.addEventListener('click', syncExnessBalanceToRiskCalculator);
-  clearButton.addEventListener('click', () => {
-    if (exnessActiveController) exnessActiveController.abort();
-    const pinInput = document.getElementById('exnessAccessPin');
-    if (pinInput) pinInput.value = '';
-    exnessResetDisplay();
-    exnessStatus('PIN cleared. Not connected.');
-  });
+function initExnessAccount(){
+ const form=document.getElementById('exnessConnectForm'),clear=document.getElementById('exnessDisconnectButton'),sync=document.getElementById('exnessSyncBalanceButton');
+ if(!form||!clear)return;
+ form.addEventListener('submit',connectExnessAccount);
+ if(sync)sync.addEventListener('click',syncExnessBalanceToRiskCalculator);
+ clear.addEventListener('click',negusSignOut);
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  initExnessAccount();
-  const shared = document.getElementById('negusChatPin');
-  if (shared) shared.addEventListener('input', () => {
-    const value = shared.value;
-    for (const id of ['exnessAccessPin','journalAiPin']) {
-      const field = document.getElementById(id);
-      if (field) field.value = value;
-    }
-  });
+document.addEventListener('DOMContentLoaded',()=>{
+ initExnessAccount();negusUpdateAuthStatus();
+ if(negusAuthSession?.access_token)connectExnessAccount();
 });
 
 /* END NEGUS AI — EXNESS READ-ONLY ACCOUNT INTEGRATION */
