@@ -1,30 +1,18 @@
 'use strict';
-
-const ALLOWED_EMAIL = String(process.env.NEGUS_ALLOWED_EMAIL || '').trim().toLowerCase();
-const SUPABASE_URL = String(process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || '';
-
-async function requireNegusAuth(req) {
-  const header = String(req.headers.authorization || '');
-  const match = header.match(/^Bearer\s+(.+)$/i);
-  if (!match || !SUPABASE_URL || !SUPABASE_KEY || !ALLOWED_EMAIL) {
-    return { ok: false, status: 401, error: 'NEGUS email sign-in required.' };
-  }
-  try {
-    const response = await fetch(SUPABASE_URL + '/auth/v1/user', {
-      method: 'GET',
-      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + match[1], Accept: 'application/json' },
-      cache: 'no-store'
-    });
-    if (!response.ok) return { ok: false, status: 401, error: 'Email session expired. Sign in again.' };
-    const user = await response.json();
-    if (String(user.email || '').trim().toLowerCase() !== ALLOWED_EMAIL) {
-      return { ok: false, status: 403, error: 'This email is not authorized for NEGUS AI.' };
-    }
-    return { ok: true, user };
-  } catch (_) {
-    return { ok: false, status: 503, error: 'Could not verify the NEGUS email session.' };
-  }
+const crypto=require('node:crypto');
+const SECRET=String(process.env.NEGUS_SESSION_SECRET||'');
+function requireNegusAuth(req){
+ const header=String(req.headers.authorization||'');
+ const match=header.match(/^Bearer\\s+v1\\.([A-Za-z0-9_-]+)\\.([A-Za-z0-9_-]+)$/i);
+ if(!match||SECRET.length<32)return {ok:false,status:401,error:'NEGUS sign-in required.'};
+ try{
+  const expected=crypto.createHmac('sha256',SECRET).update(match[1]).digest();
+  const supplied=Buffer.from(match[2],'base64url');
+  if(expected.length!==supplied.length||!crypto.timingSafeEqual(expected,supplied))return {ok:false,status:401,error:'NEGUS session is invalid.'};
+  const payload=JSON.parse(Buffer.from(match[1],'base64url').toString('utf8'));
+  const now=Math.floor(Date.now()/1000);
+  if(payload.v!==1||!Number.isFinite(payload.exp)||payload.exp<=now||payload.iat>now+60)return {ok:false,status:401,error:'NEGUS session expired. Sign in again.'};
+  return {ok:true};
+ }catch(_){return {ok:false,status:401,error:'NEGUS session is invalid.'};}
 }
-
-module.exports = { requireNegusAuth };
+module.exports={requireNegusAuth};
