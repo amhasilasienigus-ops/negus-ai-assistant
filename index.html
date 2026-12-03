@@ -264,7 +264,7 @@ window.negusOneSignalReady=new Promise(resolve=>{
     </div>
   </form>
 
-  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">Sign in with your authorized email to connect.</div>
+  <div id="exnessConnectionStatus" class="result" role="status" aria-live="polite">NEGUS PIN session is required. Sign in once above to connect securely.</div>
 
   <div class="grid" style="margin-top:12px">
     <div class="card"><div class="small">ACCOUNT BALANCE</div><div class="metric gold" id="exnessBalance">—</div></div>
@@ -1345,7 +1345,7 @@ async function armNegusPriceAlert(){
  const parts=[];
  if(alert.above!==null)parts.push('ወደላይ ≥ '+alert.above.toFixed(5));
  if(alert.below!==null)parts.push('ወደታች ≤ '+alert.below.toFixed(5));
- if(!negusAuthSession?.access_token){renderNegusPriceAlertStatus('LOCAL ACTIVE — Sign in with your authorized email to enable background alerts.');return;}
+ if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){renderNegusPriceAlertStatus('LOCAL ACTIVE — NEGUS PIN session required for background alerts.');return;}
  renderNegusPriceAlertStatus('LOCAL ACTIVE — Background connection እየተሞከረ ነው…');
  try{
   const OneSignal=await window.negusOneSignalReady;
@@ -2696,7 +2696,7 @@ function exnessErrorText(response, payload) {
   } else if (upstreamCode === '2000' || upstreamMessage === 'ACCOUNT_NOT_FOUND') {
     message = 'Exness could not find this linked trading account (ACCOUNT_NOT_FOUND). Verify the account ID associated with the API key.';
   } else if (response.status === 401) {
-    message = 'Email session was rejected by the NEGUS backend. Sign in again with the authorized email.';
+    message = 'NEGUS PIN session was rejected or expired. Sign in again above.';
   } else if (response.status === 403) {
     message = 'Request forbidden. Check the website origin/CORS policy and Exness API account permissions.';
   } else if (response.status === 429 || upstreamStatus === 429) {
@@ -2779,7 +2779,7 @@ async function connectExnessAccount(event) {
  if(!button||button.disabled)return;
  if(exnessActiveController)exnessActiveController.abort();
  const controller=new AbortController();exnessActiveController=controller;exnessResetDisplay();
- button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying email session and connecting to Exness…');
+ button.disabled=true;button.textContent='Connecting…';exnessStatus('Verifying NEGUS PIN session and connecting to Exness…');
  const timeoutId=setTimeout(()=>controller.abort(),20000);
  try{
   const headers=await negusAuthHeaders({'Accept':'application/json'});
