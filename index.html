@@ -167,12 +167,10 @@ window.negusOneSignalReady=new Promise(resolve=>{
  
 <body>
 <div class="card" id="negusAuthCard" style="margin:14px">
-<h3>♛ NEGUS AI Secure Email Sign-in</h3><p class="small">PIN አያስፈልግም። የተፈቀደው ኢሜይል ብቻ ይጠቀሙ።</p>
-<label>Email</label><input id="negusAuthEmail" type="email" value="amhasilasienigus@gmail.com" autocomplete="email">
-<button class="action" type="button" onclick="negusSendEmailCode()">Send Email Code</button>
-<label>Email verification code</label><input id="negusAuthCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
-<button class="action" type="button" onclick="negusVerifyEmailCode()">Verify & Sign In</button><button class="secondary" type="button" onclick="negusSignOut()">Sign Out</button>
-<div class="result" id="negusAuthStatus">Sign in to use protected NEGUS features.</div></div>
+<h3>♛ NEGUS AI Secure Sign-in</h3><p class="small">አንድ የNEGUS PIN ብቻ አስገባ፤ ከገባህ በኋላ ሁሉንም የተጠበቁ ባህሪያት ተጠቀም።</p>
+<label>NEGUS Access PIN</label><input id="negusAuthPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your NEGUS PIN">
+<button class="action" type="button" onclick="negusPinSignIn()">Sign In</button><button class="secondary" type="button" onclick="negusSignOut()">Sign Out</button>
+<div class="result" id="negusAuthStatus">PIN አስገብተህ አንድ ጊዜ ግባ።</div></div>
  
 <header>
  
@@ -1193,15 +1191,15 @@ nalysis · All Timeframes</h3>
  
 <script>
 
-const NEGUS_AUTH_SESSION_KEY='negus_email_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
+const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
 try{negusAuthSession=JSON.parse(localStorage.getItem(NEGUS_AUTH_SESSION_KEY)||'null');}catch(_){}
 function negusSaveAuthSession(x){negusAuthSession=x;localStorage.setItem(NEGUS_AUTH_SESSION_KEY,JSON.stringify(x));negusUpdateAuthStatus();}
-function negusUpdateAuthStatus(){const card=document.getElementById('negusAuthCard'),e=document.getElementById('negusAuthStatus'),signed=!!(negusAuthSession?.access_token&&negusAuthSession?.refresh_token);if(card){card.querySelectorAll('label,input,button').forEach(el=>{const signOut=el.tagName==='BUTTON'&&/negusSignOut/.test(el.getAttribute('onclick')||'');el.style.display=signed?(signOut?'inline-flex':'none'):(signOut?'none':'');});card.style.padding=signed?'8px 12px':'';card.style.margin=signed?'6px 14px':'14px';}if(e)e.textContent=signed?'SIGNED IN — '+(negusAuthSession.user?.email||'authorized email')+' · session saved on this device':'NOT SIGNED IN — send and verify your email code.';}
-async function negusSendEmailCode(){const email=document.getElementById('negusAuthEmail').value.trim().toLowerCase(),e=document.getElementById('negusAuthStatus');e.textContent='Sending code…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send',email})}),d=await r.json();if(!r.ok)throw Error(d.error||'Could not send code');e.textContent='CODE SENT — check your inbox.';}catch(x){e.textContent='FAILED — '+x.message;}}
-async function negusVerifyEmailCode(){const email=document.getElementById('negusAuthEmail').value.trim().toLowerCase(),token=document.getElementById('negusAuthCode').value.trim(),e=document.getElementById('negusAuthStatus');e.textContent='Verifying…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',email,token})}),d=await r.json();if(!r.ok||!d.access_token)throw Error(d.error||'Verification failed');negusSaveAuthSession({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at,user:d.user});e.textContent='SIGNED IN — '+email;connectExnessAccount();}catch(x){e.textContent='FAILED — '+x.message;}}
-async function negusGetAccessToken(){if(!negusAuthSession?.access_token)throw Error('Sign in with the authorized email first.');const exp=Number(negusAuthSession.expires_at||0);if(exp&&exp*1000>Date.now()+60000)return negusAuthSession.access_token;const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'refresh',email:negusAuthSession.user?.email,refresh_token:negusAuthSession.refresh_token})}),d=await r.json();if(!r.ok||!d.access_token){negusSignOut();throw Error(d.error||'Session expired');}negusSaveAuthSession({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at,user:d.user});return d.access_token;}
+function negusUpdateAuthStatus(){const card=document.getElementById('negusAuthCard'),e=document.getElementById('negusAuthStatus'),signed=!!(negusAuthSession?.session_token&&Number(negusAuthSession.expires_at)>Math.floor(Date.now()/1000));if(card){card.querySelectorAll('label,input,button').forEach(el=>{const signOut=el.tagName==='BUTTON'&&/negusSignOut/.test(el.getAttribute('onclick')||'');el.style.display=signed?(signOut?'inline-flex':'none'):(signOut?'none':'');});card.style.padding=signed?'8px 12px':'';card.style.margin=signed?'6px 14px':'14px';}if(e)e.textContent=signed?'SIGNED IN — session saved on this device · Sign Out ሲደረግ ብቻ ይወጣል':'NOT SIGNED IN — የNEGUS PIN አስገባ።';}
+async function negusPinSignIn(){const pin=document.getElementById('negusAuthPin')?.value||'',e=document.getElementById('negusAuthStatus');if(!pin){e.textContent='NEGUS PIN አስገባ።';return;}e.textContent='Signing in securely…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',pin})}),d=await r.json();if(!r.ok||!d.session_token)throw Error(d.error||'PIN ትክክል አይደለም።');negusSaveAuthSession({session_token:d.session_token,expires_at:d.expires_at});const f=document.getElementById('negusAuthPin');if(f)f.value='';e.textContent='SIGNED IN — this device is authorized.';if(typeof connectExnessAccount==='function')connectExnessAccount();}catch(x){e.textContent='FAILED — '+x.message;}}
+async function negusGetAccessToken(){if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){negusSignOut();throw Error('NEGUS session expired. Enter your PIN again.');}return negusAuthSession.session_token;}
 async function negusAuthHeaders(extra={}){return {...extra,Authorization:'Bearer '+await negusGetAccessToken()};}
-function negusSignOut(){negusAuthSession=null;try{localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);}catch(_){}if(typeof exnessResetDisplay==='function')exnessResetDisplay();negusUpdateAuthStatus();const e=document.getElementById('exnessConnectionStatus');if(e)e.textContent='Signed out. Sign in again to connect.';}
+function negusSignOut(){negusAuthSession=null;try{localStorage.removeItem(NEGUS_AUTH_SESSION_KEY);}catch(_){}if(typeof exnessResetDisplay==='function')exnessResetDisplay();negusUpdateAuthStatus();const e=document.getElementById('exnessConnectionStatus');if(e)e.textContent='Signed out. Enter your NEGUS PIN to reconnect.';}
+
 
  
 function showPage(id,btn){
@@ -2816,7 +2814,7 @@ function initExnessAccount(){
 }
 document.addEventListener('DOMContentLoaded',async()=>{
  initExnessAccount();negusUpdateAuthStatus();
- if(negusAuthSession?.refresh_token){try{await negusGetAccessToken();negusUpdateAuthStatus();connectExnessAccount();}catch(err){negusUpdateAuthStatus();const e=document.getElementById('negusAuthStatus');if(e)e.textContent='SESSION CHECK FAILED — '+(err.message||'Please sign in again.');}}
+ if(negusAuthSession?.session_token){try{await negusGetAccessToken();negusUpdateAuthStatus();connectExnessAccount();}catch(err){negusSignOut();}}
 });
 
 /* END NEGUS AI — EXNESS READ-ONLY ACCOUNT INTEGRATION */
