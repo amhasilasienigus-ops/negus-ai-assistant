@@ -124,7 +124,7 @@ async function sendAlert(row, direction, target, price) {
     headers: { Authorization: `Key ${ONESIGNAL_REST_API_KEY}`, "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       app_id: ONESIGNAL_APP_ID, include_subscription_ids: [sid],
-      headings: { en: "NEGUS AI — EXNESS LIVE PRICE ALERT" },
+      headings: { en: "NEGUS AI PRICE ALERT" },
       contents: { en: `Exness EUR/USD ${price.toFixed(5)} reached your ${direction} target ${target.toFixed(5)}.` },
       url: NEGUS_APP_URL, idempotency_key: key
     })
@@ -166,6 +166,7 @@ let alerts = [];
 let lastAlertRefresh = 0;
 let lastTickLog = 0;
 let lastMarketWrite = 0;
+let alertRefreshInFlight = false;
 const pending = new Set();
 
 async function refreshAlerts() {
@@ -174,21 +175,8 @@ async function refreshAlerts() {
   console.log(`Loaded ${alerts.length} armed price alert(s).`);
 }
 async function handleTick(tick) {
-  if (Date.now() - lastMarketWrite >= 1000) {
-    lastMarketWrite = Date.now();
-    try {
-      await storeLatestTick(tick);
-    } catch (error) {
-      console.error("Exness market tick storage failed:", error.message);
-    }
-  }
-  if (Date.now() - lastTickLog >= 1000) {
-    console.log(`EURUSD LIVE TICK: bid ${tick.bid.toFixed(5)} ask ${tick.ask.toFixed(5)} mid ${tick.mid.toFixed(5)}`);
-    lastTickLog = Date.now();
-  }
-  if (Date.now() - lastAlertRefresh > 5000) {
-    try { await refreshAlerts(); } catch (error) { console.error("Alert refresh failed:", error.message); }
-  }
+  // Evaluate and dispatch armed alerts before non-critical database writes.
+  // This keeps Supabase market-tick latency out of the notification path.
   const price = tick.mid;
   for (const row of alerts) {
     const upper = row.upper_price == null ? null : Number(row.upper_price);
@@ -207,6 +195,24 @@ async function handleTick(tick) {
     } catch (error) {
       console.error("Price alert delivery failed:", error.message);
     } finally { pending.delete(token); }
+  }
+
+  if (Date.now() - lastTickLog >= 1000) {
+    console.log(`EURUSD LIVE TICK: bid ${tick.bid.toFixed(5)} ask ${tick.ask.toFixed(5)} mid ${tick.mid.toFixed(5)}`);
+    lastTickLog = Date.now();
+  }
+  if (Date.now() - lastMarketWrite >= 1000) {
+    lastMarketWrite = Date.now();
+    storeLatestTick(tick).catch(error => {
+      console.error("Exness market tick storage failed:", error.message);
+    });
+  }
+  // Refresh in the background after evaluating the current cached alerts.
+  if (Date.now() - lastAlertRefresh > 5000 && !alertRefreshInFlight) {
+    alertRefreshInFlight = true;
+    refreshAlerts()
+      .catch(error => console.error("Alert refresh failed:", error.message))
+      .finally(() => { alertRefreshInFlight = false; });
   }
 }
 
