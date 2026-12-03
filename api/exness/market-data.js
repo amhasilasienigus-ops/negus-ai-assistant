@@ -136,20 +136,52 @@ module.exports = async function handler(req, res) {
     }
     if (type !== "candles") return send(res, 400, { ok: false, error: "type must be quote or candles" });
     const tf = String(req.query.timeframe || "M15").toUpperCase();
-    const allowed = new Set(["D1", "H4", "H1", "M30", "M15", "M5", "M1"]);
-    if (!allowed.has(tf)) return send(res, 400, { ok: false, error: "Unsupported timeframe" });
+    const allowed = ["D1", "H4", "H1", "M30", "M15", "M5", "M1"];
+    const multi = tf === "ALL";
+    if (!multi && !allowed.includes(tf)) return send(res, 400, { ok: false, error: "Unsupported timeframe" });
     const count = Math.max(30, Math.min(500, Number.parseInt(req.query.count || "250", 10) || 250));
-    const seconds = { D1: 86400, H4: 14400, H1: 3600, M30: 1800, M15: 900, M5: 300, M1: 60 }[tf];
-    const from = new Date(Date.now() - count * seconds * 1000).toISOString();
+    const secondsByTf = { D1: 86400, H4: 14400, H1: 3600, M30: 1800, M15: 900, M5: 300, M1: 60 };
     const accountId = process.env.EXN_ACCOUNT_ID;
     if (!/^\d{1,20}$/.test(accountId)) throw fail("Invalid Exness account ID", "ACCOUNT_ID_INVALID");
+    // One authenticated serverless request discovers the access point once and
+    // fetches timeframes sequentially. This avoids seven simultaneous discovery
+    // and candle requests from seven separate browser requests.
     const ap = await accessPoint(accountId);
-    const path = "/v1/market-data/accounts/" + encodeURIComponent(accountId) + "/candles?" + new URLSearchParams({
-      instrument: "EURUSD", price_type: "bid", timeframe: tf, from, count: String(count)
-    }).toString();
-    const result = await exnessGet(ap, path);
-    const candles = Array.isArray(result.candles) ? result.candles : [];
-    return send(res, 200, { ok: true, source: "Exness", instrument: "EURUSD", timeframe: tf, candles });
+    const selected = multi ? allowed : [tf];
+    const timeframes = {};
+    let coolingDownUntil = 0;
+    for (const currentTf of selected) {
+      if (Date.now() < coolingDownUntil) {
+        timeframes[currentTf] = { ok: false, error: "Exness rate limit cooldown is active", code: "RATE_LIMIT_COOLDOWN" };
+        continue;
+      }
+      const seconds = secondsByTf[currentTf];
+      const from = new Date(Date.now() - count * seconds * 1000).toISOString();
+      const path = "/v1/market-data/accounts/" + encodeURIComponent(accountId) + "/candles?" + new URLSearchParams({
+        instrument: "EURUSD", price_type: "bid", timeframe: currentTf, from, count: String(count)
+      }).toString();
+      try {
+        const result = await exnessGet(ap, path);
+        timeframes[currentTf] = { ok: true, candles: Array.isArray(result.candles) ? result.candles : [] };
+      } catch (error) {
+        timeframes[currentTf] = {
+          ok: false, error: error.message || "Exness candle request failed",
+          code: error.code || null, upstreamStatus: error.status || null,
+          upstreamCode: error.upstreamCode || null
+        };
+        if (error.status === 429) coolingDownUntil = Date.now() + 60000;
+      }
+      if (multi && currentTf !== selected[selected.length - 1] && !coolingDownUntil) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+    }
+    if (multi) return send(res, 200, { ok: true, source: "Exness", instrument: "EURUSD", timeframes });
+    const one = timeframes[tf];
+    if (!one.ok) {
+      const status = one.upstreamStatus === 429 ? 429 : 502;
+      return send(res, status, { ok: false, error: one.error, code: one.code, upstreamStatus: one.upstreamStatus, upstreamCode: one.upstreamCode });
+    }
+    return send(res, 200, { ok: true, source: "Exness", instrument: "EURUSD", timeframe: tf, candles: one.candles });
   } catch (error) {
     console.error("NEGUS_EXNESS_MARKET_DATA_ERROR", {
       code: error.code || null, status: error.status || null,
