@@ -30,6 +30,25 @@ function hasPublishedValue(value) {
 
 const events = JSON.parse(fs.readFileSync(FILE, "utf8"));
 if (!Array.isArray(events)) throw new Error("calendar.json must contain an array");
+const nowMs = Date.now();
+
+// Never display a release result before its scheduled release time. This also
+// removes stale archived values that were accidentally attached to future events.
+let prematureActualsRemoved = 0;
+for (const event of events) {
+  const eventTime = Date.parse(event.date);
+  if (Number.isFinite(eventTime) && eventTime > nowMs &&
+      hasPublishedValue(event.actual ?? event.Actual)) {
+    delete event.actual;
+    delete event.Actual;
+    delete event.actualAvailable;
+    delete event.actualSource;
+    delete event.actualUpdatedAt;
+    delete event.actualSourceUrl;
+    delete event.actualArchived;
+    prematureActualsRemoved++;
+  }
+}
 
 // The workflow downloads a fresh Forex Factory file before this script runs.
 // Preserve previously verified Actual values from the last committed calendar,
@@ -52,7 +71,8 @@ for (const event of events) {
   for (const old of priorEvents) {
     if (String(old.country || "").toUpperCase() !== currency || !hasPublishedValue(old.actual)) continue;
     const oldTime = Date.parse(old.date);
-    if (!Number.isFinite(oldTime) || Math.abs(oldTime - eventTime) > 2 * 60 * 60 * 1000) continue;
+    const publishedAt = Date.parse(old.actualUpdatedAt || "");
+    if (!Number.isFinite(oldTime) || oldTime > nowMs || !Number.isFinite(publishedAt) || publishedAt < oldTime || Math.abs(oldTime - eventTime) > 2 * 60 * 60 * 1000) continue;
     const score = similarity(event.title, old.title);
     if (score > bestScore) { best = old; bestScore = score; }
   }
@@ -106,7 +126,7 @@ for (const event of events) {
   if (!best || bestScore < 0.65) continue;
   matched++;
 
-  if (!hasPublishedValue(event.actual) && hasPublishedValue(best.actual)) {
+  if (eventTime <= nowMs && Date.parse(best.time) <= nowMs && !hasPublishedValue(event.actual) && hasPublishedValue(best.actual)) {
     event.actual = String(best.actual).trim();
     event.actualAvailable = true;
     event.actualSource = SOURCE;
@@ -138,6 +158,7 @@ console.log("Calendar results enrichment:", {
   matchedEvents: matched,
   actualResultsAdded: actualAdded,
   archivedActualsRestored,
+  prematureActualsRemoved,
   forecastValuesAdded: forecastAdded,
   previousValuesAdded: previousAdded,
   lookback: "Provider exposes the latest 6 hours of past events; captured Actual values are preserved in the committed calendar across refreshes.",
