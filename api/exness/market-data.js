@@ -1,7 +1,7 @@
 // NEGUS AI — Exness-only market data backend.
 // Read-only signed Exness requests. Credentials never leave this serverless function.
 const crypto = require("crypto");
-const { requireExnessAuth } = require("../_lib/negus-auth");
+const { requireExnessAuth, requireNegusAuth } = require("../_lib/negus-auth");
 
 let cachedAccessPoint = "";
 let cachedAt = 0;
@@ -126,8 +126,14 @@ module.exports = async function handler(req, res) {
   if (req.method !== "GET") return send(res, 405, { ok: false, error: "Method not allowed" });
   const required = ["EXN_API_KEY", "EXN_PRIVATE_KEY", "EXN_ACCOUNT_ID", "EXN_DISCOVERY_BASE_URL"];
   if (required.some(name => !process.env[name])) return send(res, 503, { ok: false, error: "Server configuration incomplete" });
-  const auth = await requireExnessAuth(req);
-  if (!auth.ok) return send(res, auth.status, { ok: false, error: auth.error });
+  // Market quotes/candles are read-only public workspace data. Accept either
+  // the Exness-scoped session used by the browser or the NEGUS session used by
+  // the scheduled monitor; personal account endpoints remain Exness-scoped.
+  const exnessAuth = await requireExnessAuth(req);
+  if (!exnessAuth.ok) {
+    const negusAuth = await requireNegusAuth(req);
+    if (!negusAuth.ok) return send(res, negusAuth.status, { ok: false, error: negusAuth.error });
+  }
   try {
     const type = String(req.query.type || "candles").toLowerCase();
     if (type === "quote") {
