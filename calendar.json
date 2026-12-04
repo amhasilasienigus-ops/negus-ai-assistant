@@ -653,11 +653,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-03T12:54:33Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Italian Services PMI",
@@ -671,11 +667,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-03T12:54:33Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "French Final Services PMI",
@@ -699,12 +691,7 @@
     "date": "2026-12-03T04:00:00-05:00",
     "impact": "Medium",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": ""
   },
   {
     "title": "Final Services PMI",
@@ -718,11 +705,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-03T12:54:33Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Final Services PMI",
@@ -752,11 +735,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-03T12:54:33Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Labor Productivity q/q",
@@ -780,12 +759,7 @@
     "date": "2026-12-03T09:45:00-05:00",
     "impact": "Low",
     "forecast": "54.7",
-    "previous": "54.7",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "54.7"
   },
   {
     "title": "ISM Services PMI",
@@ -793,12 +767,7 @@
     "date": "2026-12-03T10:00:00-05:00",
     "impact": "Medium",
     "forecast": "54.6",
-    "previous": "54.5",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "54.5"
   },
   {
     "title": "Factory Orders m/m",
@@ -806,12 +775,7 @@
     "date": "2026-12-03T10:00:00-05:00",
     "impact": "Low",
     "forecast": "0.4%",
-    "previous": "1.8%",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "1.8%"
   },
   {
     "title": "Natural Gas Storage",
@@ -847,7 +811,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
+    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -860,7 +824,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
+    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -889,7 +853,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
+    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -910,7 +874,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-03T12:54:33Z",
+    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
