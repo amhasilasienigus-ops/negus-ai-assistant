@@ -3,5 +3,6 @@
   "lastSignalAt": "2026-11-20T10:30:38.665Z",
   "lastSignalDirection": "SELL",
   "lastSignalPrice": 1.09616,
-  "lastM5ClosedCandle": "2026-11-20T10:25:00.000Z"
+  "lastM5ClosedCandle": "2026-11-20T10:25:00.000Z",
+  "notifiedNewsKeys": []
 }
