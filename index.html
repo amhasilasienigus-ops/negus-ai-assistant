@@ -997,6 +997,7 @@ nalysis · All Timeframes</h3>
 <details style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px">
 <summary style="color:#E8C66D;font-weight:700;cursor:pointer">📘 የዛሬ አጭር ሥልጠና · ክፈት</summary>
 <div id="psychologyPrinciple" style="color:#fff;font-size:18px;font-weight:700;line-height:1.7;padding-top:10px">በትዕግስትና በዲሲፕሊን ጥሩ ውሳኔ እወስናለሁ።</div>
+<div id="psychologyBookSource" class="small" style="color:#D8C18A;padding-top:10px">መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone</div>
 </details>
 <details style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px">
 <summary style="color:#E8C66D;font-weight:700;cursor:pointer">💡 ለምን አስፈለገ? · ክፈት</summary>
@@ -3069,6 +3070,8 @@ const NEGUS_DAILY_PSYCHOLOGY=[
 ['የራሴን ጥራት ያለው እድል በትዕግስት እመርጣለሁ።','ጥራት ያለው ምርጫ የእቅዴን ዋጋ ይጠብቃል።','A-grade setup መስፈርቶቼን አረጋግጣለሁ፤ የማይሟላውን በእርጋታ እተዋለሁ።','ይህ እድል የራሴን መስፈርት ያሟላል?'],
 ['በዲሲፕሊን የምያሳልፈው ቀን የስኬቴ አካል ነው።','ስኬት በአንድ ቀን ትርፍ ብቻ አይለካም፤ የእቅድ ታማኝነትም ዋጋ አለው።','setup ካልተገኘ ቀኑን በጥሩ ግምገማና በቀጣይ ቀን ዝግጅት እጨርሳለሁ።','ዛሬ የራሴን የትሬዲንግ ህጎች በታማኝነት ጠብቄያለሁ?']
 ];
+const NEGUS_DAILY_BOOK_NOTES=["ይህን አስታውስ፦ አንድ ትሬድ ብቻ የስርዓትህን ዋጋ አይወስንም። የሚያስፈልገው ተመሳሳይ ጥቅም ያለውን setup በተደጋጋሚ በህግ መፈጸም ነው።","አደጋን መቀበል ማለት ኪሳራ አይመጣም ብሎ መመኘት አይደለም። ቢመጣም እቅድህን ሳትጥስ መቀጠል መቻል ነው።","ገበያው ምን እንደሚያደርግ መቆጣጠር አትችልም፤ የምትቆጣጠረው የመግቢያህን መስፈርትና ምላሽህን ብቻ ነው።","FOMO ሲመጣ እራስህን አስታውስ፦ የሚቀጥለው እድል ሁልጊዜ ይኖራል። የተሟላ setup ካልሆነ መተው የተሻለ ውሳኔ ነው።","በጥሩ ሂደት የተገኘ ኪሳራ ከህግ በመጣስ ከተገኘ ትርፍ ይሻላል። የምትገነባው የረጅም ጊዜ ልማድ ነው።","ዲሲፕሊን ማለት ሁልጊዜ ጠንካራ መሆን አይደለም፤ ውሳኔህን ቀድመህ በህግ ማስቀመጥና ህጉን መከተል ነው።","ትርፍን በፍርሃት ቶሎ መዝጋትም ሆነ በስግብግብነት መውጫን መጣስ የእቅድ ጥራትን ያበላሻሉ።","ተመሳሳይ ህግን በብዙ ትሬዶች ላይ መፈጸም የራስ መተማመንን ያዳብራል። ውጤትን በአንድ ቀን ብቻ አትፍረድ።","ጆርናል ለማስታወስ ብቻ አይደለም፤ የሚደጋገሙ ስህተቶችንና የሚሰሩ ልማዶችን ለማየት ነው።","ስሜትህ ከፍ ብሎ ሲሆን አእምሮህ በገበያ ውስጥ ያልሆነ ነገር ሊያይ ይችላል። እረፍት መውሰድም የሙያ ውሳኔ ነው።","የማይገባበትን ጊዜ መለየት እንደ የሚገባበትን ጊዜ መለየት አስፈላጊ ነው። WAIT የዲሲፕሊን ምርጫ ነው።","ከልክ በላይ መጠን ከተጠቀምክ በዋጋ እንቅስቃሴ ሁሉ ላይ ስሜታዊ ትሆናለህ። መጠኑን ከአደጋ ገደብህ ጋር አስማማ።","ኪሳራን ለመመለስ በፍጥነት መግባት አዲስ ጥቅም አይፈጥርም። ትሬድ ለመክፈት አዲስና ግልጽ setup ያስፈልጋል።","ትሬድህን በሁለት መለኪያዎች ገምግም፦ የገንዘብ ውጤትና የህግ አፈጻጸም። አንዱ ሌላውን አይተካም።","በየቀኑ አንድ ባህሪ ማሻሻል በጊዜ ሂደት ጠንካራ ትሬደር ያደርግሃል። ፍጥነት ሳይሆን ተከታታይነት አስፈላጊ ነው።"];
+const NEGUS_DAILY_BOOK_SOURCES=["መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — የእድል አስተሳሰብ","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — አደጋን መቀበል","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — ያልተረጋገጠ ገበያ","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — የአእምሮ ልማዶች","መነሻ ሐሳብ፦ Tom Hougaard, Best Loser Wins — ኪሳራን መቋቋም","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — ዲሲፕሊን","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — የሚጠበቁ ውጤቶች","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — ተደጋጋሚ አፈጻጸም","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — ራስ-ግንዛቤ","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — ስሜትን መቆጣጠር","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — መጠበቅ","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — የአደጋ መጠን","መነሻ ሐሳብ፦ Tom Hougaard, Best Loser Wins — ከኪሳራ በኋላ","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — ውጤትና ሂደት","መነሻ ሐሳብ፦ The Disciplined Trader & Best Loser Wins — ተከታታይ እድገት"];
 const NEGUS_DAILY_QUOTES=[
 {text:'“ትዕግሥተኛ ሰው ከኃያል ይልቃል፤ መንፈሱን የሚገዛም ከከተማ አሸናፊ ይበልጣል።”',source:'መጽሐፈ ምሳሌ 16፥32 · የአማርኛ ሐሳብ ትርጉም'},
 {text:'“የታጋሽ ሰው ጥበብ ትዕግሥትን ታፈራለች።”',source:'መጽሐፈ ምሳሌ 19፥11 · የአማርኛ ሐሳብ ትርጉም'},
@@ -3089,7 +3092,7 @@ function negusRenderDailyPsychology(){
  const now=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Addis_Ababa',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now),get=k=>parts.find(p=>p.type===k)?.value||'0';
  const [y,m,d]=[get('year'),get('month'),get('day')].map(Number),n=Math.floor(Date.UTC(y,m-1,d)/86400000),v=NEGUS_DAILY_PSYCHOLOGY[((n%NEGUS_DAILY_PSYCHOLOGY.length)+NEGUS_DAILY_PSYCHOLOGY.length)%NEGUS_DAILY_PSYCHOLOGY.length];
  const put=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;};
- put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now));const quote=NEGUS_DAILY_QUOTES[((n%NEGUS_DAILY_QUOTES.length)+NEGUS_DAILY_QUOTES.length)%NEGUS_DAILY_QUOTES.length];put('psychologyQuote',quote.text);put('psychologyQuoteSource',quote.source);put('psychologyPrinciple',v[0]);put('psychologyWhy',v[1]);put('psychologyAction',v[2]);put('psychologyCheck',v[3]);
+ put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now));const quote=NEGUS_DAILY_QUOTES[((n%NEGUS_DAILY_QUOTES.length)+NEGUS_DAILY_QUOTES.length)%NEGUS_DAILY_QUOTES.length];put('psychologyQuote',quote.text);put('psychologyQuoteSource',quote.source);put('psychologyPrinciple',v[0]);put('psychologyWhy',v[1]+' '+NEGUS_DAILY_BOOK_NOTES[((n%NEGUS_DAILY_BOOK_NOTES.length)+NEGUS_DAILY_BOOK_NOTES.length)%NEGUS_DAILY_BOOK_NOTES.length]);put('psychologyBookSource',NEGUS_DAILY_BOOK_SOURCES[((n%NEGUS_DAILY_BOOK_SOURCES.length)+NEGUS_DAILY_BOOK_SOURCES.length)%NEGUS_DAILY_BOOK_SOURCES.length]);put('psychologyAction',v[2]);put('psychologyCheck',v[3]);
 }
 negusRenderDailyPsychology();
 
