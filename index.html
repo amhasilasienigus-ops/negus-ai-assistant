@@ -964,9 +964,9 @@ nalysis · All Timeframes</h3>
 <div class="card"><div class="small">DAILY TRADING MINDSET · ETHIOPIA TIME</div>
 <h3 id="psychologyDate">የዛሬ ምክር</h3><div class="result" id="psychologyPrinciple" style="font-size:20px;font-weight:700;line-height:1.7"></div>
 <h3>ለምን አስፈለገ?</h3><p id="psychologyWhy"></p><h3>ዛሬ በተግባር የምታደርገው</h3><p id="psychologyAction"></p><h3>ራስህን ጠይቅ</h3><div class="result" id="psychologyCheck"></div></div>
-<div class="card"><h3>የNEGUS የአእምሮ ቁጥጥር ህጎች</h3><ul>
-<li>FOMO አትከተል፤ የሄደ እንቅስቃሴን አትከታተል።</li><li>ዳታ ካልተረጋገጠ DATA QUALITY ERROR — WAIT.</li>
-<li>Stop Loss ከተመታ በቀል ትሬድ አትክፈት።</li><li>የዕለቱ የኪሳራ/ትሬድ ገደብ ከደረሰ NO TRADE።</li><li>ከትሬድ በፊት እቅድ፤ ከትሬድ በኋላ መዝገብ።</li></ul>
+<div class="card"><h3>የNEGUS አዎንታዊ የአእምሮ ማረጋገጫዎች</h3><ul>
+<li>በትዕግስትና በዲሲፕሊን ጥሩ ውሳኔ እወስናለሁ።</li><li>በተረጋገጠ ዳታ እመራለሁ፤ የጥራት ዳታ ከሌለ WAIT እመርጣለሁ።</li>
+<li>ከእያንዳንዱ ትሬድ እማራለሁ፤ በተሻለ ዲሲፕሊን እቀጥላለሁ።</li><li>ካፒታሌን በጥበብ እጠብቃለሁ፤ የእቅዴን ገደብ አከብራለሁ።</li><li>ከትሬድ በፊት እዘጋጃለሁ፤ ከትሬድ በኋላ እማራለሁ።</li></ul>
 <p class="small">ይህ የሳይኮሎጂ ትምህርት ነው፤ BUY/SELL ሲግናል ወይም የትርፍ ዋስትና አይደለም።</p></div></section>
 
 <section id="fundamentals" class="page">
@@ -1216,7 +1216,7 @@ function showPage(id,btn){
  
  btn.classList.add('active');
  
- if(id==='psychology')negusRenderDailyPsychology();
+ if(id==='psychology')document.addEventListener('DOMContentLoaded',negusRenderDailyPsychology);
  if(id==='performance')renderPerformance();
  if(id==='fundamentals')negusRefreshFundamentals();
  if(id==='analysis')setTimeout(()=>refreshLiveMarket(),0);
