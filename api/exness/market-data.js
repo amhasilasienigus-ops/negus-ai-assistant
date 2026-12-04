@@ -112,8 +112,12 @@ async function latestQuote() {
   const rows = await response.json();
   if (!Array.isArray(rows) || !rows.length) throw fail("No Exness live tick has been stored yet", "LIVE_TICK_NOT_READY");
   const q = rows[0];
-  const age = Math.max(0, (Date.now() - Date.parse(q.timestamp || q.updated_at)) / 1000);
-  return { instrument: "EURUSD", bid: Number(q.bid), ask: Number(q.ask), mid: Number(q.mid), timestamp: q.timestamp || q.updated_at, quoteAgeSeconds: age, stale: !Number.isFinite(age) || age > 10, marketState: "live" };
+  // updated_at is the server-side receipt time written by the live worker.
+  // The broker's source timestamp can lag or use a different clock, so it must
+  // not be used to decide whether the locally received tick is fresh.
+  const receivedAt = q.updated_at || q.timestamp;
+  const age = Math.max(0, (Date.now() - Date.parse(receivedAt)) / 1000);
+  return { instrument: "EURUSD", bid: Number(q.bid), ask: Number(q.ask), mid: Number(q.mid), timestamp: q.timestamp || receivedAt, receivedAt, quoteAgeSeconds: age, stale: !Number.isFinite(age) || age > 10, marketState: "live" };
 }
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
