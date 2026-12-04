@@ -807,12 +807,7 @@
     "date": "2026-12-04T05:00:00-05:00",
     "impact": "Low",
     "forecast": "0.1%",
-    "previous": "0.1%",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "0.1%"
   },
   {
     "title": "Retail Sales m/m",
@@ -820,12 +815,7 @@
     "date": "2026-12-04T05:00:00-05:00",
     "impact": "Low",
     "forecast": "0.3%",
-    "previous": "-0.7%",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "-0.7%"
   },
   {
     "title": "Employment Change",
@@ -850,10 +840,15 @@
     "impact": "High",
     "forecast": "0.3%",
     "previous": "0.4%",
+    "actual": "0.2%",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-04T16:57:14Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
+    "resultsLastUpdatedAt": "2026-12-04T16:57:14Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -871,10 +866,15 @@
     "impact": "High",
     "forecast": "4.1%",
     "previous": "4.1%",
+    "actual": "4%",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-04T16:57:14Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-04T08:12:25Z",
+    "resultsLastUpdatedAt": "2026-12-04T16:57:14Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
