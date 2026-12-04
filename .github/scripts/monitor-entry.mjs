@@ -240,8 +240,7 @@ async function loadCalendar() {
     String(e.impact || "").toLowerCase() === "high" && e.title && Number.isFinite(Date.parse(e.date))
   );
   if (!events.length) throw new Error("No valid high-impact USD/EUR events in calendar feed");
-  const blocked = events.find(e => Math.abs(Date.parse(e.date) - now) <= NEWS_BLOCK_MS);
-  if (blocked) throw new Error(`High-impact news block: ${blocked.country} ${blocked.title} at ${blocked.date}`);
+  // Return verified events so the monitor can notify subscribers as well as block entries.
   return events;
 }
 
@@ -260,6 +259,8 @@ const [quotePayload, calendarEvents] = await Promise.all([
   fetchJson(API + "?type=quote", 15000),
   loadCalendar()
 ]);
+const newsNow = Date.now();
+const newsBlockedEvent = calendarEvents.find(e => Math.abs(Date.parse(e.date) - newsNow) <= NEWS_BLOCK_MS) || null;
 if (!quotePayload || quotePayload.source !== "Exness" || !quotePayload.quote || typeof quotePayload.quote !== "object") throw new Error("Exness quote unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
 const quote = quotePayload.quote;
 const bid = Number(quote.bid), ask = Number(quote.ask);
@@ -293,13 +294,39 @@ const m5Bear = m5.trend === "BEARISH" && m5.last.close < m5.prev.close && m5.rsi
 const structure = analyzeStructure(m15);
 const entry = analyzeEntry(m5, price);
 let direction = null;
-if (allBull && m15Bull && m5Bull && structure.bullish && entry.bullish) direction = "BUY";
-if (allBear && m15Bear && m5Bear && structure.bearish && entry.bearish) direction = "SELL";
+// High-impact USD/EUR news blocks new entry alerts for 30 minutes either side.
+if (!newsBlockedEvent) {
+  if (allBull && m15Bull && m5Bull && structure.bullish && entry.bullish) direction = "BUY";
+  if (allBear && m15Bear && m5Bear && structure.bearish && entry.bearish) direction = "SELL";
+}
 
 const state = fs.existsSync(STATE_PATH)
   ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8"))
   : { lastSignalKey: null, lastSignalAt: null };
 if (process.env.SEND_TEST_PUSH === "true") console.log("Manual monitor test push sent.");
+
+// Send one push when a high-impact USD/EUR event enters the next-30-minute window,
+// and a second release notice during the first five minutes after publication.
+// State is persisted so the five-minute backup schedule cannot spam duplicates.
+const notifiedNews = new Set(Array.isArray(state.notifiedNewsKeys) ? state.notifiedNewsKeys : []);
+for (const event of calendarEvents) {
+  const eventAt = Date.parse(event.date);
+  const now = Date.now();
+  const phase = eventAt > now && eventAt - now <= NEWS_BLOCK_MS
+    ? "UPCOMING"
+    : eventAt <= now && now - eventAt <= 5 * 60 * 1000 ? "RELEASED" : null;
+  if (!phase) continue;
+  const key = [String(event.country).toUpperCase(), event.title, new Date(eventAt).toISOString(), phase].join("|");
+  if (notifiedNews.has(key)) continue;
+  await sendPush(`HIGH-IMPACT ${phase} NEWS · ${String(event.country).toUpperCase()} · ${event.title} · ${eatTime(new Date(eventAt))} Ethiopia time. Avoid new entries during the news-risk window; verify actual data and price reaction in NEGUS AI.`);
+  notifiedNews.add(key);
+}
+state.notifiedNewsKeys = [...notifiedNews].slice(-100);
+fs.mkdirSync(".github/state", { recursive: true });
+fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n");
+if (newsBlockedEvent) {
+  console.log(`Entry alerts blocked by high-impact news: ${newsBlockedEvent.country} ${newsBlockedEvent.title} at ${newsBlockedEvent.date}`);
+}
 
 if (!direction) {
   console.log("No qualified setup. No setup notification sent.", {
