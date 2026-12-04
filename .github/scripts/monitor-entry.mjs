@@ -7,6 +7,7 @@ const APP_URL = "https://amhasilasienigus-ops.github.io/negus-ai-assistant/";
 const STATE_PATH = ".github/state/entry-monitor-state.json";
 const API = "https://negus-ai-assistant.vercel.app/api/exness/market-data";
 const ACCESS_PIN = process.env.NEGUS_CHAT_PIN;
+let SESSION_TOKEN = "";
 const TIMEFRAMES = [["D1","1d",86400],["H4","4h",14400],["H1","1h",3600],["M15","15m",900],["M5","5m",300]];
 const MAX_QUOTE_AGE_SECONDS = 60;
 const MAX_SPREAD_PIPS = 1.5;
@@ -18,7 +19,7 @@ async function fetchJson(url, timeoutMs = 20000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(url, { signal: controller.signal, cache: "no-store", headers: ACCESS_PIN ? { "X-NEGUS-ACCESS-PIN": ACCESS_PIN, Accept: "application/json" } : { Accept: "application/json" } });
+    const response = await fetch(url, { signal: controller.signal, cache: "no-store", headers: { ...(SESSION_TOKEN ? { Authorization: `Bearer ${SESSION_TOKEN}` } : {}), Accept: "application/json" } });
     const raw = await response.text();
     let payload = {};
     try { payload = raw ? JSON.parse(raw) : {}; } catch (_) {}
@@ -254,7 +255,19 @@ if (process.env.SEND_TEST_PUSH === "true") {
   await sendPush("TEST: NEGUS AI background EUR/USD setup monitor is connected. This is a test, not a trade signal.");
 }
 
-if (!ACCESS_PIN) throw new Error("NEGUS_CHAT_PIN GitHub Actions secret is required for Exness market data. DATA QUALITY ERROR — WAIT.");
+if (!ACCESS_PIN) throw new Error("NEGUS_CHAT_PIN GitHub Actions secret is required for the scheduled monitor. DATA QUALITY ERROR — WAIT.");
+// Exchange the existing NEGUS PIN for a short-lived signed session. Never send
+// the PIN to the Exness data endpoint or print it in workflow logs.
+const loginResponse = await fetch("https://negus-ai-assistant.vercel.app/api/auth", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", Accept: "application/json" },
+  body: JSON.stringify({ action: "login", pin: ACCESS_PIN })
+});
+const loginPayload = await loginResponse.json().catch(() => ({}));
+if (!loginResponse.ok || !loginPayload.session_token) {
+  throw new Error(`NEGUS scheduled-monitor sign-in failed: HTTP ${loginResponse.status} ${loginPayload.error || ""}`);
+}
+SESSION_TOKEN = loginPayload.session_token;
 const [quotePayload, calendarEvents] = await Promise.all([
   fetchJson(API + "?type=quote", 15000),
   loadCalendar()
