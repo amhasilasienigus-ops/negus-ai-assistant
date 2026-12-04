@@ -131,6 +131,9 @@ async function sendAlert(row, direction, target, price) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.id) throw new Error(`OneSignal HTTP ${response.status}: ${JSON.stringify(result).slice(0, 250)}`);
+  if (Number.isFinite(Number(result.recipients)) && Number(result.recipients) <= 0) {
+    throw new Error("OneSignal accepted zero recipients; alert remains armed for retry.");
+  }
   await supabase(`?id=eq.${encodeURIComponent(row.id)}&is_armed=eq.true`, {
     method: "PATCH", headers: { Prefer: "return=minimal" },
     body: JSON.stringify({ is_armed: false, last_triggered_at: new Date().toISOString(), updated_at: new Date().toISOString() })
