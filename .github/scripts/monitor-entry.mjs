@@ -274,44 +274,6 @@ const [quotePayload, calendarEvents] = await Promise.all([
 ]);
 const newsNow = Date.now();
 const newsBlockedEvent = calendarEvents.find(e => Math.abs(Date.parse(e.date) - newsNow) <= NEWS_BLOCK_MS) || null;
-if (!quotePayload || quotePayload.source !== "Exness" || !quotePayload.quote || typeof quotePayload.quote !== "object") throw new Error("Exness quote unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
-const quote = quotePayload.quote;
-const bid = Number(quote.bid), ask = Number(quote.ask);
-const mid = Number(quote.mid);
-const price = Number.isFinite(mid) && mid > 0 ? mid : (bid > 0 && ask > 0 ? (bid + ask) / 2 : NaN);
-const spread = bid > 0 && ask >= bid ? (ask - bid) * 10000 : Number(quote.spread) * 10000;
-const age = Number(quote.quoteAgeSeconds);
-if (!Number.isFinite(price)) throw new Error("Live EUR/USD quote unavailable.");
-if (String(quote.marketState || "").toLowerCase() !== "live") throw new Error("Exness market state is not confirmed live.");
-if (quote.stale !== false || !Number.isFinite(age) || age > MAX_QUOTE_AGE_SECONDS) throw new Error("Quote is stale or freshness is unverified.");
-if (!Number.isFinite(spread) || spread < 0 || spread > MAX_SPREAD_PIPS) throw new Error(`Spread is unavailable or too high: ${spread}`);
-
-const frames = {};
-// Exness may rate-limit bursts of signed authentication requests. Fetch each timeframe
-// sequentially with a pause; never retry immediately after an AUTH_RATE_LIMIT response.
-for (let i = 0; i < TIMEFRAMES.length; i++) {
-  const [name, interval, timeframeSeconds] = TIMEFRAMES[i];
-  if (i > 0) await new Promise(resolve => setTimeout(resolve, 2000));
-  const data = await fetchJson(API + "?type=candles&timeframe=" + encodeURIComponent(name) + "&count=250", 35000);
-  if (!data || data.source !== "Exness" || !Array.isArray(data.candles)) throw new Error("Exness " + name + " candles unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
-  frames[name] = inspectFrame(data, timeframeSeconds);
-}
-
-const [d1, h4, h1, m15, m5] = ["D1", "H4", "H1", "M15", "M5"].map(tf => frames[tf]);
-const allBull = d1.trend === "BULLISH" && h4.trend === "BULLISH" && h1.trend === "BULLISH";
-const allBear = d1.trend === "BEARISH" && h4.trend === "BEARISH" && h1.trend === "BEARISH";
-const m15Bull = m15.trend === "BULLISH" && m15.rsi >= 50 && m15.rsi < 75;
-const m15Bear = m15.trend === "BEARISH" && m15.rsi <= 50 && m15.rsi > 25;
-const m5Bull = m5.trend === "BULLISH" && m5.last.close > m5.prev.close && m5.rsi >= 50 && m5.rsi < 80;
-const m5Bear = m5.trend === "BEARISH" && m5.last.close < m5.prev.close && m5.rsi <= 50 && m5.rsi > 20;
-const structure = analyzeStructure(m15);
-const entry = analyzeEntry(m5, price);
-let direction = null;
-// High-impact USD/EUR news blocks new entry alerts for 30 minutes either side.
-if (!newsBlockedEvent) {
-  if (allBull && m15Bull && m5Bull && structure.bullish && entry.bullish) direction = "BUY";
-  if (allBear && m15Bear && m5Bear && structure.bearish && entry.bearish) direction = "SELL";
-}
 
 const state = fs.existsSync(STATE_PATH)
   ? JSON.parse(fs.readFileSync(STATE_PATH, "utf8"))
@@ -340,6 +302,46 @@ fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n");
 if (newsBlockedEvent) {
   console.log(`Entry alerts blocked by high-impact news: ${newsBlockedEvent.country} ${newsBlockedEvent.title} at ${newsBlockedEvent.date}`);
 }
+if (!quotePayload || quotePayload.source !== "Exness" || !quotePayload.quote || typeof quotePayload.quote !== "object") throw new Error("Exness quote unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
+const quote = quotePayload.quote;
+const bid = Number(quote.bid), ask = Number(quote.ask);
+const mid = Number(quote.mid);
+const price = Number.isFinite(mid) && mid > 0 ? mid : (bid > 0 && ask > 0 ? (bid + ask) / 2 : NaN);
+const spread = bid > 0 && ask >= bid ? (ask - bid) * 10000 : Number(quote.spread) * 10000;
+const age = Number(quote.quoteAgeSeconds);
+if (!Number.isFinite(price)) { console.log("DATA QUALITY ERROR — WAIT: live EUR/USD quote unavailable."); process.exit(0); }
+if (String(quote.marketState || "").toLowerCase() !== "live") { console.log("DATA QUALITY ERROR — WAIT: Exness market state is not confirmed live."); process.exit(0); }
+if (quote.stale !== false || !Number.isFinite(age) || age > MAX_QUOTE_AGE_SECONDS) { console.log("DATA QUALITY ERROR — WAIT: quote is stale or freshness is unverified."); process.exit(0); }
+if (!Number.isFinite(spread) || spread < 0 || spread > MAX_SPREAD_PIPS) { console.log(`DATA QUALITY ERROR — WAIT: spread is unavailable or too high (${spread}).`); process.exit(0); }
+
+const frames = {};
+// Exness may rate-limit bursts of signed authentication requests. Fetch each timeframe
+// sequentially with a pause; never retry immediately after an AUTH_RATE_LIMIT response.
+for (let i = 0; i < TIMEFRAMES.length; i++) {
+  const [name, interval, timeframeSeconds] = TIMEFRAMES[i];
+  if (i > 0) await new Promise(resolve => setTimeout(resolve, 2000));
+  const data = await fetchJson(API + "?type=candles&timeframe=" + encodeURIComponent(name) + "&count=250", 35000);
+  if (!data || data.source !== "Exness" || !Array.isArray(data.candles)) throw new Error("Exness " + name + " candles unavailable or source not verified. DATA QUALITY ERROR — WAIT.");
+  frames[name] = inspectFrame(data, timeframeSeconds);
+}
+
+const [d1, h4, h1, m15, m5] = ["D1", "H4", "H1", "M15", "M5"].map(tf => frames[tf]);
+const allBull = d1.trend === "BULLISH" && h4.trend === "BULLISH" && h1.trend === "BULLISH";
+const allBear = d1.trend === "BEARISH" && h4.trend === "BEARISH" && h1.trend === "BEARISH";
+const m15Bull = m15.trend === "BULLISH" && m15.rsi >= 50 && m15.rsi < 75;
+const m15Bear = m15.trend === "BEARISH" && m15.rsi <= 50 && m15.rsi > 25;
+const m5Bull = m5.trend === "BULLISH" && m5.last.close > m5.prev.close && m5.rsi >= 50 && m5.rsi < 80;
+const m5Bear = m5.trend === "BEARISH" && m5.last.close < m5.prev.close && m5.rsi <= 50 && m5.rsi > 20;
+const structure = analyzeStructure(m15);
+const entry = analyzeEntry(m5, price);
+let direction = null;
+// High-impact USD/EUR news blocks new entry alerts for 30 minutes either side.
+if (!newsBlockedEvent) {
+  if (allBull && m15Bull && m5Bull && structure.bullish && entry.bullish) direction = "BUY";
+  if (allBear && m15Bear && m5Bear && structure.bearish && entry.bearish) direction = "SELL";
+}
+
+
 
 if (!direction) {
   console.log("No qualified setup. No setup notification sent.", {
