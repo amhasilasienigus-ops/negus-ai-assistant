@@ -973,7 +973,7 @@ nalysis · All Timeframes</h3>
   <div class="negus-chat-actions">
    <label class="secondary negus-upload-label" for="negusChatImage">📷 Screenshot ጫን</label>
    <input id="negusChatImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <button class="action" id="negusChatSend" type="button" onclick="negusSendChatMessage()">Send to NEGUS AI</button>
+   <button class="action" id="negusChatSend" type="button">Send to NEGUS AI</button>
    <button class="secondary" type="button" onclick="negusResetChat()">New Conversation</button>
   </div>
   <div id="negusChatStatus" class="result" role="status">Ready. ጥያቄህን ወይም Screenshot ላክ።</div>
@@ -3244,6 +3244,10 @@ document.getElementById('negusChatImage')?.addEventListener('change',async funct
 });
 
 document.getElementById('negusChatInput')?.addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();negusSendChatMessage();}});
+// Bind the Send control directly after the chat DOM is available; do not rely on inline handlers.
+const negusChatSendControl=document.getElementById('negusChatSend');
+if(negusChatSendControl){negusChatSendControl.addEventListener('click',function(event){event.preventDefault();if(!negusChatBusy)negusSendChatMessage();});}
+window.negusSendChatMessage=negusSendChatMessage;
 
 </script>
  
