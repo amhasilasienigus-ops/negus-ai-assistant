@@ -3,7 +3,16 @@
   "events": {
     "USD|2026-12-04T08:30:00-05:00|Average Hourly Earnings m/m": {},
     "USD|2026-12-04T08:30:00-05:00|Non-Farm Employment Change": {},
-    "USD|2026-12-04T08:30:00-05:00|Unemployment Rate": {}
+    "USD|2026-12-04T08:30:00-05:00|Unemployment Rate": {},
+    "EUR|2026-12-07T08:30:00-05:00|ECB President-Designate Hernandez de Cos Speaks": {},
+    "USD|2026-12-09T14:00:00-05:00|Federal Funds Rate": {},
+    "USD|2026-12-09T14:00:00-05:00|FOMC Economic Projections": {},
+    "USD|2026-12-09T14:00:00-05:00|FOMC Statement": {},
+    "USD|2026-12-09T14:30:00-05:00|FOMC Press Conference": {},
+    "USD|2026-12-10T08:30:00-05:00|Core CPI m/m": {},
+    "USD|2026-12-10T08:30:00-05:00|Core CPI y/y": {},
+    "USD|2026-12-10T08:30:00-05:00|CPI m/m": {},
+    "USD|2026-12-10T08:30:00-05:00|CPI y/y": {}
   },
   "macroNews": {
     "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3Mva2V5L2RhdGUvMjAyNi9odG1sL2VjYi5zcDI2": {
