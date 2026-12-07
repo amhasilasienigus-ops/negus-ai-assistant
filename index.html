@@ -1011,6 +1011,9 @@ nalysis · All Timeframes</h3>
 <summary style="color:#E8C66D;font-weight:700;cursor:pointer">🪞 ራስህን ጠይቅ · ክፈት</summary>
 <div id="psychologyCheck" style="color:#fff;line-height:1.7;padding-top:8px">ዛሬ የእቅዴን ህጎች በትዕግስት እየተከተልኩ ነው?</div>
 </details>
+<details style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px"><summary style="color:#E8C66D;font-weight:700;cursor:pointer">🧭 የዕለቱ ተግባራዊ ልምምድ · ክፈት</summary><p id="psychologyExercise" style="color:#fff;line-height:1.8;padding-top:8px">የስሜትህን መጠን ጻፍ፤ የገበያ ማስረጃህን አረጋግጥ፤ የተሟላ setup ካልተገኘ WAIT በል።</p></details>
+<details style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px"><summary style="color:#E8C66D;font-weight:700;cursor:pointer">🙏 መንፈሳዊ ምክርና የሕይወት ምሳሌ · ክፈት</summary><p id="psychologySpiritual" style="color:#fff;line-height:1.8;padding-top:8px">በትዕግሥት፣ በጸሎትና በራስ ቁጥጥር ውሳኔህን አረጋጋ።</p><p id="psychologyLife" style="color:#fff;line-height:1.8"></p></details>
+<details style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px"><summary style="color:#E8C66D;font-weight:700;cursor:pointer">📚 የመጽሐፍ ትምህርትና ማጣቀሻ · ክፈት</summary><p id="psychologyBookLesson" style="color:#fff;line-height:1.8;padding-top:8px"></p><p class="small" style="color:#D8C18A">መነሻ ሐሳቦች፦ Trading in the Zone · The Disciplined Trader · Best Loser Wins. የመጽሐፍ ቃል በቃል ጥቅስ ሳይሆን የሐሳብ ማጠቃለያ ነው።</p></details>
 </div>
 <p class="small">ይህ የሳይኮሎጂ ትምህርት ነው፤ BUY/SELL ሲግናል ወይም የትርፍ ዋስትና አይደለም።</p>
 </section>
@@ -3090,23 +3093,49 @@ const NEGUS_DAILY_QUOTES=[
 ];;
 function negusRenderDailyPsychology(){
  const now=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Addis_Ababa',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now),get=k=>parts.find(p=>p.type===k)?.value||'0';
- const [y,m,d]=[get('year'),get('month'),get('day')].map(Number),n=Math.floor(Date.UTC(y,m-1,d)/86400000),v=NEGUS_DAILY_PSYCHOLOGY[((n%NEGUS_DAILY_PSYCHOLOGY.length)+NEGUS_DAILY_PSYCHOLOGY.length)%NEGUS_DAILY_PSYCHOLOGY.length];
+ const [y,m,d]=[get('year'),get('month'),get('day')].map(Number),n=Math.floor(Date.UTC(y,m-1,d)/86400000),idx=((n%NEGUS_DAILY_PSYCHOLOGY.length)+NEGUS_DAILY_PSYCHOLOGY.length)%NEGUS_DAILY_PSYCHOLOGY.length,v=NEGUS_DAILY_PSYCHOLOGY[idx];
  const put=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;};
- put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now));const quote=NEGUS_DAILY_QUOTES[((n%NEGUS_DAILY_QUOTES.length)+NEGUS_DAILY_QUOTES.length)%NEGUS_DAILY_QUOTES.length];put('psychologyQuote',quote.text);put('psychologyQuoteSource',quote.source);put('psychologyPrinciple',v[0]);put('psychologyWhy',[
-'1. የዛሬ ዋና መርህ፦ '+v[0],
-'2. የሳይኮሎጂ ትርጉም፦ '+v[1],
-'3. ገበያው ያልተረጋገጠ ነው፤ ስለዚህ አንድ ትሬድ የወደፊቱን አይወስንም።',
-'4. የባለሙያ ምላሽ ማለት ስሜትን ሳይሆን የተጻፈውን እቅድ መከተል ነው።',
-'5. ከመግባት በፊት D1/H4 አቅጣጫንና H1/M15 መዋቅርን አረጋግጥ።',
-'6. M5 ላይ ግልጽ ማረጋገጫ ካልታየ DATA QUALITY ERROR — WAIT በል።',
-'7. Stop Loss፣ lot size፣ spread እና የቀኑን የኪሳራ ገደብ ከመግባት በፊት አስላ።',
-'8. የተሟላ setup ከሌለ መቆየት የዲሲፕሊን ውሳኔ ነው፤ የጠፋ እድል አይደለም።',
-'9. ከትሬድ በኋላ ምክንያትህን፣ ስሜትህንና የህግ አፈጻጸምህን በጆርናል መዝግብ።',
-'10. የዛሬ ማረጋገጫ፦ '+NEGUS_DAILY_BOOK_NOTES[((n%NEGUS_DAILY_BOOK_NOTES.length)+NEGUS_DAILY_BOOK_NOTES.length)%NEGUS_DAILY_BOOK_NOTES.length],
-'11. አዎንታዊ ማረጋገጫ፦ በትዕግስት፣ በጥበብና በዲሲፕሊን የተሻለ ውሳኔ እወስናለሁ።'
-].join('\\n'));put('psychologyBookSource',NEGUS_DAILY_BOOK_SOURCES[((n%NEGUS_DAILY_BOOK_SOURCES.length)+NEGUS_DAILY_BOOK_SOURCES.length)%NEGUS_DAILY_BOOK_SOURCES.length]);put('psychologyAction',v[2]);put('psychologyCheck',v[3]);
+ const scenarios=[
+ 'EUR/USD በM5 ላይ በፍጥነት ከፍ ብሎ ከዚያ ወደ ታች ተመለሰ። ያለ የH1 መዋቅርና የM15 ማረጋገጫ በመቸኮል BUY አትግባ። የተዘጋውን candle ጠብቅ፤ ማስረጃ ካልተሟላ WAIT በል።',
+ 'ዋጋው የተተወውን የመግቢያ ደረጃ ከአለፈ በኋላ መከታተል አትጀምር። የሚቀጥለውን retest ጠብቅ፤ ካልተመለሰ ያ እድል አልፏል ብለህ ተወው።',
+ 'ትሬድህ SL ከተመታ በኋላ ወዲያውኑ ተመልሰህ ለመግባት አትጣደፍ። አዲስ setup፣ አዲስ ማስረጃና አዲስ የአደጋ ስሌት እስኪኖር ተወው።',
+ 'የዜና ልቀት ሲቃረብ ስርጭት (spread) ሊሰፋና ዋጋ በፍጥነት ሊንቀሳቀስ ይችላል። የቀን መቁጠሪያውን አረጋግጥ፤ የNO TRADE መመሪያን አክብር።',
+ 'ሁለት የተለያዩ የጊዜ ክፍሎች አቅጣጫ ካልተስማሙ አንዱን በግድ አትምረጥ። D1/H4 እና H1/M15 እስኪጣጣሙ ድረስ WAIT በል።',
+ 'ትንሽ ትርፍ ካየህ በፍርሃት እቅድህን ቀይረህ ቶሎ አትውጣ። ከመግባት በፊት የወጪ ደንብህን ጻፍና በእሱ መሠረት ተመራ።',
+ 'የቀኑ ኪሳራ ገደብ ከደረሰ በኋላ የጠፋውን ለመመለስ ሌላ ትሬድ አትክፈት። ለዛሬ ቆም፤ መዝገብህን አዘጋጅና ነገ በአዲስ አእምሮ ተመለስ።',
+ 'የተሳካ ትሬድ ከተዘጋ በኋላ የስኬት ስሜት በሚቀጥለው ግቤት ላይ እንዳያሳስትህ ተጠንቀቅ። ቀጣዩም ትሬድ በተመሳሳይ checklist መፈተሽ አለበት።',
+ 'የሚታየው ዳታ የቆየ፣ የተቋረጠ ወይም የተቃረነ ከሆነ ከግምት ጋር አትግባ። DATA QUALITY ERROR — WAIT ብለህ እስኪረጋገጥ ጠብቅ።',
+ 'የተለመደ የገበያ ሁኔታ ከሌለ የራስህን የsetup ደንብ አትቀይር። የማይገባ ገበያን መተው የሙያ ችሎታ ነው።',
+ 'ትሬድ ከመክፈትህ በፊት SL እና የሚጠበቀው ትርፍ አስላ። R:R ከ1:2 በታች ከሆነ ወይም spread ጥቅሙን ካበላሸ አትግባ።',
+ 'ከገበያ በፊት በጭንቀት ወይም በቁጣ ከሆንክ ትንተናህን ለጊዜው አቁም። ትንፋሽህን አረጋጋ፣ ውሃ ጠጣ፣ ከዚያ በኋላ ዝግጁነትህን ገምግም።',
+ 'የትሬድ ውጤትህን ብቻ ሳይሆን ሂደትህንም ገምግም። በህግ የተፈጸመ ኪሳራ ከህግ የወጣ ትርፍ የተሻለ የሙያ ልምድ ሊሆን ይችላል።',
+ 'በቀኑ መጨረሻ አንድ ስህተትና አንድ ጥሩ ልማድ ጻፍ። ነገ የምታሻሽለውን አንድ ተግባር ብቻ ምረጥ።'
+ ];
+ const life=[
+ 'ሾፌር መድረሻውን ስለሚያውቅ በየመንገድ ማዕዘኑ አይቸኩልም። እንዲሁም ትሬደር የራሱን መስፈርት አውቆ የሚገባበትን ጊዜ ይጠብቃል።',
+ 'ገበሬ ዘር ከዘራ በኋላ በየሰዓቱ አይቆፍረውም፤ ጊዜና ሁኔታ ይሰጠዋል። የትሬድ ዕቅድም ትዕግስትና ተከታታይ አፈጻጸም ይፈልጋል።',
+ 'ተማሪ ከፈተና በኋላ ስህተቱን ይመለከታል እንጂ ወረቀቱን አይቀደድም። እንዲሁ ትሬድ ከተዘጋ በኋላ ውጤቱን በጸጥታ ተንትን።',
+ 'በንግድ ሥራ ላይ የዕለት ገቢ ሲቀንስ ነጋዴ ያለ ስሌት እቃ አይገዛም። በትሬዲንግም ኪሳራን ለመመለስ በችኮላ አትግባ።',
+ 'ግንበኛ መሠረትን ሳያረጋግጥ ግድግዳ አይገነባም። ትሬደርም D1/H4 እና H1 መዋቅርን ሳያረጋግጥ በM5 ላይ ብቻ ውሳኔ አይወስንም።'
+ ];
+ const quote=NEGUS_DAILY_QUOTES[idx%NEGUS_DAILY_QUOTES.length],book=NEGUS_DAILY_BOOK_SOURCES[idx%NEGUS_DAILY_BOOK_SOURCES.length];
+ put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now)+' · የ30 ቀን የሥልጠና ዑደት '+(idx+1)+'/'+NEGUS_DAILY_PSYCHOLOGY.length);
+ put('psychologyQuote',quote.text);put('psychologyQuoteSource',quote.source);put('psychologyPrinciple',v[0]+'\n\n'+v[1]);
+ put('psychologyWhy',[
+ 'የቀኑ ዋና ትምህርት፦ '+v[0],
+ 'የሥነ-ልቦና ማብራሪያ፦ '+v[1],
+ 'በForex የሚታይ ሁኔታ፦ '+scenarios[idx%scenarios.length],
+ 'የሙያዊ ምላሽ፦ '+v[2],
+ 'የአደጋ ጥበቃ፦ SL፣ lot size፣ spread፣ margin እና የዕለቱ loss limit ከመግባት በፊት አረጋግጥ።',
+ 'የራስ ቁጥጥር፦ የስሜትህ መጠን ከፍ ካለ እረፍት ውሰድ፤ የገበያውን ውጤት መቆጣጠር አትችልም፣ ምላሽህን ግን ትችላለህ።',
+ 'የዛሬ የሕይወት ምሳሌ፦ '+life[idx%life.length],
+ 'የመጽሐፍ መነሻ ሐሳብ፦ '+NEGUS_DAILY_BOOK_NOTES[idx%NEGUS_DAILY_BOOK_NOTES.length],
+ 'መንፈሳዊ መርህ፦ ትዕግሥት፣ ራስን መግዛትና በጸሎት ልብን ማረጋጋት። ውሳኔን በችኮላ አትውሰድ።',
+ 'የዛሬ ማረጋገጫ፦ በጥበብና በትዕግስት እወስናለሁ፤ ካፒታሌን እጠብቃለሁ።'
+ ].join('\n\n'));
+ put('psychologyBookSource',book);put('psychologyLife',life[idx%life.length]);put('psychologySpiritual','የመጽሐፈ ምሳሌ 16፥32 ያስታውሰናል፦ ትዕግሥትና ራስን መግዛት ከችኮላ ይልቃሉ። ከውሳኔ በፊት ጸልይ፣ ልብህን አረጋጋ፣ እውነተኛ ማስረጃን ተከተል።');put('psychologyBookLesson',NEGUS_DAILY_BOOK_NOTES[idx%NEGUS_DAILY_BOOK_NOTES.length]);put('psychologyExercise','ዛሬ የሚከተሉትን ፈጽም፦ 1) የስሜትህን መጠን ከ1–10 ጻፍ። 2) ከመግባት በፊት ሦስት የሚደግፉ ማስረጃዎችን ጥቀስ። 3) SL፣ spread፣ lot size እና R:R አስላ። 4) ማስረጃ ካልተሟላ WAIT በል። 5) በቀኑ መጨረሻ ሂደትህን ገምግም።');put('psychologyAction','1) ከገበያ በፊት የስሜትህን መጠን ከ1–10 ጻፍ። 2) D1/H4 → H1 → M15 → M5 ማረጋገጫን ተከተል። 3) የተሟላ setup ካልተገኘ NO TRADE በል። 4) ከትሬድ በኋላ ህግህን ተከትለህ እንደነበር በጆርናል መዝግብ።');put('psychologyCheck','ለምን እገባለሁ? ማስረጃዬ ምንድን ነው? የምቀበለው ኪሳራ ስንት ነው? አሁን ባልገባ ምን ይሆናል? የዛሬ ውሳኔዬ በዲሲፕሊን የተመራ ነው?');
 }
-negusRenderDailyPsychology();
+
 
 </script>
  
