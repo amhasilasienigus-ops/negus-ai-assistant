@@ -3119,7 +3119,7 @@ function negusRenderDailyPsychology(){
  'ግንበኛ መሠረትን ሳያረጋግጥ ግድግዳ አይገነባም። ትሬደርም D1/H4 እና H1 መዋቅርን ሳያረጋግጥ በM5 ላይ ብቻ ውሳኔ አይወስንም።'
  ];
  const quote=NEGUS_DAILY_QUOTES[idx%NEGUS_DAILY_QUOTES.length],book=NEGUS_DAILY_BOOK_SOURCES[idx%NEGUS_DAILY_BOOK_SOURCES.length];
- put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now)+' · የ30 ቀን የሥልጠና ዑደት '+(idx+1)+'/'+NEGUS_DAILY_PSYCHOLOGY.length);
+ put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now)+' · የ15 ቀን የሥልጠና ዑደት '+(idx+1)+'/'+NEGUS_DAILY_PSYCHOLOGY.length);
  put('psychologyQuote',quote.text);put('psychologyQuoteSource',quote.source);put('psychologyPrinciple',v[0]+'\n\n'+v[1]);
  put('psychologyWhy',[
  'የቀኑ ዋና ትምህርት፦ '+v[0],
