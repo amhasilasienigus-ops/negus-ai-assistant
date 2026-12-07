@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:59:31.358Z",
+  "generatedAt": "2026-12-07T22:30:44.913Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -59,15 +59,6 @@
       "summary": "Personal income increased $201.8 billion (0.7 percent at a monthly rate) in October, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)&ndash;personal income less personal current taxes&ndash;increased $200.5 billion (0.8 percent), and personal consumption expenditures (PCE) increased $63.8 billion (0.3 percent). Personal outlays&ndash;the sum of PCE, personal interest payments, and personal current transfer payments&ndash;increased $69.3 billion in October. Personal saving was $1.00 trillion, and the personal saving rate&ndash;personal saving as a percentage of DPI&ndash;was 4.1 percent.",
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
       "publishedAt": "2026-11-25T13:30:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTEyMy0y",
-      "currency": "EUR",
-      "source": "Eurostat Economy and Finance News",
-      "title": "Evolution of fuel prices in October 2026",
-      "summary": "In October 2026, the price of fuels and lubricants for personal transport in the EU increased by 29.5% compared with October 2025. This followed the year-on-year increases of 23.8% in August and 31.4% in September 2026. October annual increases were higher than those in August and September 2026 ...",
-      "url": "https://ec.europa.eu/eurostat/product?code=ddn-20261123-2",
-      "publishedAt": "2026-11-23T10:00:00.000Z"
     }
   ],
   "sources": [
@@ -154,7 +145,7 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 11,
-      "relevantItems": 1,
+      "relevantItems": 0,
       "sampleTitles": [
         "2027 Macroeconomic imbalance procedure scoreboard",
         "Profit share of EU businesses down 4 years in a row",
