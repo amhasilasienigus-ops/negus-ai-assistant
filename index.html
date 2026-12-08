@@ -3159,6 +3159,46 @@ async function negusRenderDailyPsychology(retry = false) {
  else start();
 })();
 
+// Reliable Psychology-page activation: observe the actual page state and the tab click.
+// This covers navigation, restored pages, and browsers that restore the page without
+// replaying the original click handler.
+(function negusPsychologyActivationGuard(){
+ const page = document.getElementById('psychology');
+ if (!page) return;
+ let scheduled = false;
+ const start = () => {
+  scheduled = false;
+  if (!page.classList.contains('active')) return;
+  const status = document.getElementById('psychologyStatus');
+  if (!negusAuthSession?.session_token || Number(negusAuthSession.expires_at) <= Math.floor(Date.now()/1000)) {
+   if (status) status.textContent = 'የNEGUS ክፍለ-ጊዜ አልተረጋገጠም። በNEGUS PIN ግባ።';
+   return;
+  }
+  try {
+   const task = negusRenderDailyPsychology();
+   if (task && typeof task.catch === 'function') task.catch(error => {
+    if (status) status.textContent = 'ሥልጠናው አልተመነጨም፦ ' + (error?.message || 'Unknown error');
+   });
+  } catch (error) {
+   if (status) status.textContent = 'የሥልጠና ማስጀመሪያ ስህተት፦ ' + (error?.message || 'Unknown error');
+   console.error('NEGUS psychology activation failed:', error);
+  }
+ };
+ const schedule = () => {
+  if (scheduled) return;
+  scheduled = true;
+  setTimeout(start, 0);
+ };
+ const observer = new MutationObserver(schedule);
+ observer.observe(page, {attributes:true, attributeFilter:['class']});
+ const psychologyTab = Array.from(document.querySelectorAll('nav button'))
+  .find(button => (button.getAttribute('onclick') || '').includes("showPage('psychology'"));
+ if (psychologyTab) psychologyTab.addEventListener('click', schedule);
+ window.addEventListener('pageshow', schedule);
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, {once:true});
+ else schedule();
+})();
+
 
 </script>
  
