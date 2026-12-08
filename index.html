@@ -3142,6 +3142,24 @@ async function negusRenderDailyPsychology(retry = false) {
 }
 
 
+// Ensure the daily lesson starts when the Psychology page is already active on reload.
+// Navigation clicks also call this function through showPage().
+(function negusStartDailyPsychologyOnOpen(){
+ const start = () => {
+  const page = document.getElementById('psychology');
+  if (!page || !page.classList.contains('active')) return;
+  const status = document.getElementById('psychologyStatus');
+  if (!negusAuthSession?.session_token || Number(negusAuthSession.expires_at) <= Math.floor(Date.now()/1000)) {
+   if (status) status.textContent = 'የNEGUS ክፍለ-ጊዜ አልተረጋገጠም። እባክህ በNEGUS PIN ግባ።';
+   return;
+  }
+  negusRenderDailyPsychology();
+ };
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+ else start();
+})();
+
+
 </script>
  
 </body>
