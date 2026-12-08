@@ -1000,7 +1000,7 @@ nalysis · All Timeframes</h3>
 </details>
 <details open style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px">
 <summary style="color:#E8C66D;font-weight:700;cursor:pointer">💡 ለምን አስፈለገ? · ክፈት</summary>
-<p id="psychologyWhy" style="color:#fff;line-height:1.8;padding-top:8px;white-space:pre-line">ጥሩ ውሳኔ በተረጋጋ አእምሮና በተሟላ ማስረጃ ላይ ይመሠረታል። ትዕግስት የእኔ ጥንካሬ ነው።</p>
+<div id="psychologyWhy" style="color:#fff;line-height:1.8;padding-top:8px">የዛሬው ሙሉ ሥልጠና እዚህ ይታያል።</div>
 </details>
 <details open style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px">
 <summary style="color:#E8C66D;font-weight:700;cursor:pointer">🎯 ዛሬ በተግባር የምታደርገው · ክፈት</summary>
@@ -3061,7 +3061,7 @@ setInterval(negusUpdateNewsCountdowns,15000);
 
 /* NEGUS DAILY TRADING PSYCHOLOGY — offline date rotation */
 // Request state is initialized at the top of this script to prevent temporal-dead-zone errors.
-const NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY = 'negus_daily_psychology_cache_v3';
+const NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY = 'negus_daily_psychology_cache_v4';
 const NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY = 'negus_daily_psychology_topics_v3';
 
 function negusEthiopiaDateKey(date = new Date()) {
@@ -3082,7 +3082,22 @@ function negusRenderGeneratedPsychology(lesson, day, isFallback = false) {
  put('psychologyPrinciple', lesson.principle);
  put('psychologyBookSource', lesson.bookSource);
  const sections = Array.isArray(lesson.sections) ? lesson.sections : [];
- put('psychologyWhy', sections.map((section, index) => (index + 1) + '. ' + section.heading + '\n' + section.content).join('\n\n'));
+ const lessonBody = document.getElementById('psychologyWhy');
+ if (lessonBody) {
+  lessonBody.replaceChildren();
+  sections.forEach((section, index) => {
+   const article = document.createElement('div');
+   article.style.cssText = 'padding:12px 0;border-bottom:1px solid rgba(201,163,74,.28)';
+   const heading = document.createElement('h4');
+   heading.style.cssText = 'color:#E8C66D;margin:0 0 7px;font-size:16px';
+   heading.textContent = (index + 1) + '. ' + section.heading;
+   const paragraph = document.createElement('p');
+   paragraph.style.cssText = 'color:#fff;line-height:1.8;margin:0;white-space:pre-line';
+   paragraph.textContent = section.content;
+   article.append(heading, paragraph);
+   lessonBody.appendChild(article);
+  });
+ }
  put('psychologyAction', lesson.action);
  put('psychologyCheck', lesson.selfReview);
  put('psychologyExercise', lesson.exercise);
@@ -3100,14 +3115,14 @@ async function negusRenderDailyPsychology(retry = false) {
  const day = negusEthiopiaDateKey();
  let cached = null;
  try { cached = JSON.parse(localStorage.getItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY) || 'null'); } catch (_) {}
- if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 12 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 2400) {
+ if (!retry && cached?.day === day && cached?.lesson?.sections?.length === 7 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 2200) {
   negusRenderGeneratedPsychology(cached.lesson, day, cached.fallback === true);
   return;
  }
 
  const status = document.getElementById('psychologyStatus');
  const retryButton = document.getElementById('psychologyRetry');
- if (status) status.textContent = 'Gemini AI ለዛሬ አዲስና የተለየ 10–15 ደቂቃ ሥልጠና እያመነጨ ነው…';
+ if (status) status.textContent = 'Gemini AI ለዛሬ አዲስና የተለየ 5–7 ደቂቃ ጥልቅ ሥልጠና እያመነጨ ነው…';
  if (retryButton) { retryButton.hidden = true; retryButton.disabled = true; }
 
  negusDailyPsychologyPromise = (async () => {
@@ -3127,8 +3142,8 @@ async function negusRenderDailyPsychology(retry = false) {
     throw new Error(data.error || ('AI service returned HTTP ' + response.status));
    }
    const lesson = data.lesson;
-   if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 2400) {
-    throw new Error('የAI ሥልጠናው 12 ዝርዝር ክፍሎችና በቂ ይዘት አልያዘም። Retry ተጫን።');
+   if (!Array.isArray(lesson.sections) || lesson.sections.length !== 7 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 2200) {
+    throw new Error('የAI ሥልጠናው 7 ጥልቅ ክፍሎችና በቂ ይዘት አልያዘም። Retry ተጫን።');
    }
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini', fallback:data.fallback === true}));
    const topicFingerprint = lesson.title + ' — ' + lesson.sections.slice(0, 5).map(section => section.heading).join(' / ');
