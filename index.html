@@ -3135,6 +3135,7 @@ async function negusRenderDailyPsychology(retry = false) {
     method: 'POST',
     headers,
     cache: 'no-store',
+    signal: AbortSignal.timeout(40000),
     body: JSON.stringify({day, previousTopics: previousTopics.slice(-30)})
    });
    const data = await response.json().catch(() => ({}));
@@ -3151,7 +3152,7 @@ async function negusRenderDailyPsychology(retry = false) {
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY, JSON.stringify(nextTopics));
    negusRenderGeneratedPsychology(lesson, day, data.fallback === true);
   } catch (error) {
-   if (status) status.textContent = 'ሥልጠናው አልተመነጨም፦ ' + (error?.message || 'Unknown error') + ' · Internet እና NEGUS PIN session አረጋግጥ።';
+   if (status) status.textContent = (error?.name === 'TimeoutError' ? 'የሥልጠና ጥያቄው ጊዜ ጨርሷል። የGemini ምላሽ ዘግይቷል፤ የNEGUS አማራጭ ሥልጠና በቀጣይ ጥያቄ ይታያል።' : 'ሥልጠናው አልተመነጨም፦ ' + (error?.message || 'Unknown error') + ' · Internet እና NEGUS PIN session አረጋግጥ።');
    if (retryButton) { retryButton.hidden = false; retryButton.disabled = false; }
   } finally {
    negusDailyPsychologyPromise = null;
