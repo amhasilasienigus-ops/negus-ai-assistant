@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = new Set([
   'https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app'
 ]);
 
-const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite'];
+const MODELS = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 
 function setCors(req, res) {
   const origin = req.headers.origin || '';
@@ -148,38 +148,49 @@ async function generate(day, previousTopics = []) {
 
 async function generate(apiKey, prompt) {
   let lastError = null;
+  // Bound every provider attempt so a slow Gemini response cannot hold the page
+  // in a permanent "generating" state or consume the full Vercel function window.
   for (const model of MODELS) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.9,
-              topP: 0.95,
-              maxOutputTokens: 8192,
-              responseMimeType: 'application/json'
-            }
-          })
-        });
-        const data = await response.json().catch(() => ({}));
-        if (response.ok) {
-          const text = getText(data);
-          if (!text) throw new Error('Gemini returned an empty lesson.');
-          return { lesson: parseLesson(text), model };
-        }
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        signal: AbortSignal.timeout(9000),
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.85,
+            topP: 0.9,
+            maxOutputTokens: 4096,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
         lastError = { status: response.status, message: data?.error?.message || 'Gemini request failed.', model };
+        console.warn('NEGUS Gemini model unavailable; trying bounded fallback.', lastError);
         if (![429, 500, 502, 503, 504].includes(response.status)) break;
-      } catch (error) {
-        lastError = { status: 0, message: error?.message || 'Generation failed.', model };
+        continue;
       }
-      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1200 * Math.pow(2, attempt - 1)));
+      const text = getText(data);
+      if (!text) {
+        lastError = { status: 502, message: 'Gemini returned an empty lesson.', model };
+        continue;
+      }
+      try {
+        return { lesson: parseLesson(text), model };
+      } catch (parseError) {
+        lastError = { status: 502, message: parseError?.message || 'Gemini lesson did not meet the required structure.', model };
+        console.warn('NEGUS Gemini lesson rejected by quality validation.', lastError);
+      }
+    } catch (error) {
+      lastError = { status: 0, message: error?.name === 'TimeoutError' ? 'Gemini response timed out.' : (error?.message || 'Generation failed.'), model };
+      console.warn('NEGUS Gemini attempt failed; trying bounded fallback.', lastError);
     }
   }
-  console.error('NEGUS daily psychology provider attempts exhausted:', lastError);
+  console.error('NEGUS daily psychology provider attempts exhausted; curated lesson will be served.', lastError);
   const error = new Error(lastError?.message || 'Gemini could not generate the lesson.');
   error.status = lastError?.status || 502;
   throw error;
