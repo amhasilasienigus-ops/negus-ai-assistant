@@ -28,39 +28,71 @@ function getText(data) {
 }
 
 function parseLesson(raw) {
-  const cleaned = String(raw || '').replace(/^\uFEFF/, '').trim()
-    .replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\s*\x60{3}$/i, '');
+  const cleaned = String(raw || '').replace(/^\\uFEFF/, '').trim()
+    .replace(/^\\x60{3}(?:json)?\\s*/i, '').replace(/\\s*\\x60{3}$/i, '');
   const lesson = JSON.parse(cleaned);
-  const required = [
-    'title', 'quote', 'quoteSource', 'principle', 'bookSource',
-    'sections', 'action', 'selfReview', 'exercise', 'spiritual',
-    'lifeExample', 'bookLesson'
-  ];
-  for (const key of required) {
-    if (!(key in lesson)) throw new Error('Missing field: ' + key);
-  }
+  const required = ['title','quote','quoteSource','principle','bookSource','sections','action','selfReview','exercise','spiritual','lifeExample','bookLesson'];
+  for (const key of required) if (!(key in lesson)) throw new Error('Missing field: ' + key);
   for (const key of required.filter(k => k !== 'sections')) {
-    if (typeof lesson[key] !== 'string' || lesson[key].trim().length < 8) {
-      throw new Error('Invalid field: ' + key);
-    }
+    if (typeof lesson[key] !== 'string' || lesson[key].trim().length < 8) throw new Error('Invalid field: ' + key);
   }
-  if (!Array.isArray(lesson.sections) || lesson.sections.length !== 12) {
-    throw new Error('The generated lesson must contain exactly 12 complete sections.');
-  }
+  if (!Array.isArray(lesson.sections) || lesson.sections.length !== 7) throw new Error('The lesson must contain exactly 7 meaningful sections.');
   lesson.sections = lesson.sections.map((section, index) => {
     if (!section || typeof section.heading !== 'string' || typeof section.content !== 'string' ||
-        section.heading.trim().length < 3 || section.content.trim().length < 150) {
-      throw new Error('Invalid lesson section ' + (index + 1));
-    }
+        section.heading.trim().length < 3 || section.content.trim().length < 180) throw new Error('Invalid lesson section ' + (index + 1));
     return { heading: section.heading.trim(), content: section.content.trim() };
   });
-  const totalSectionChars = lesson.sections.reduce((sum, section) => sum + section.content.length, 0);
-  if (totalSectionChars < 2400) throw new Error('The generated lesson is too short.');
+  const total = lesson.sections.reduce((sum, section) => sum + section.content.length, 0);
+  if (total < 2200) throw new Error('The lesson is too short to be useful.');
   return lesson;
 }
 
 
 function buildDailyFallbackLesson(day, previousTopics = []) {
+  const topics = [
+    ['የአሸናፊ አስተሳሰብን በዲሲፕሊን መገንባት','አሸናፊ ትሬደር የሚያስበው ስለ አንድ ትሬድ ትርፍ ብቻ ሳይሆን ስለ ተደጋጋሚ ጥራት ያለው ውሳኔ ነው።'],
+    ['FOMOን ወደ ትዕግሥት መቀየር','የራስህ እድል በግድ አትፈጥር፤ የተሟላ setup ሲመጣ በእቅድህ መሠረት ተግባር ውሰድ።'],
+    ['በራስ መተማመንን በማስረጃ ማጠናከር','እውነተኛ መተማመን ከተማርከው፣ ከተለማመድከውና ከተረጋገጠ ማስረጃ ይመጣል።'],
+    ['በትርፍ በኋላ ዲሲፕሊንን መጠበቅ','ትርፍ የተሻለ ዝግጅት እንድታደርግ የሚያበረታታ ውጤት ነው፤ ከእቅድ ውጭ አደጋ ለመጨመር ፈቃድ አይደለም።'],
+    ['ትዕግሥትን የባለሙያ ጥንካሬ ማድረግ','መጠበቅ እንቅስቃሴ አልባነት አይደለም፤ ማስረጃን መለየትና ካፒታልን መጠበቅ ነው።'],
+    ['የስሜት ቁጥጥርን ማሻሻል','ስሜትህን ማወቅ የውሳኔ ነፃነትህን ያጠናክራል፤ በስሜት ሳይሆን በህግ መመራትን ትለማመዳለህ።'],
+    ['የትሬድ ጆርናልን ወደ ዕድገት መቀየር','ጆርናልህ የዕድገት መለኪያ ነው፤ በየቀኑ አንድ ጥሩ ልምድ ማሻሻል የረጅም ጊዜ ብቃትን ይገነባል።'],
+    ['የተሟላ setupን በልበ ሙሉነት መጠበቅ','የራስህ የጥራት መለኪያ ከገበያው ፍጥነት ይበልጣል፤ ማስረጃ ሲሟላ ብቻ ተግባር ውሰድ።'],
+    ['ከእያንዳንዱ ትሬድ በጥበብ መማር','ውጤቱ ምንም ቢሆን የውሳኔ ሂደትህን መመርመር ችሎታህን ያሳድጋል፤ ዛሬ የተማርከው ነገ የተሻለ ምርጫ ያደርግልሃል።'],
+    ['የገበያ ዕቅድን በእርጋታ መከተል','በቅድሚያ የተዘጋጀ እቅድ የአእምሮ ጫናን ያቀልላል፤ የተወሰነ መመሪያ ሲኖር ውሳኔህ ይጠራል።'],
+    ['ስኬትን በሂደት መለካት','የስኬት መሠረት የሚታየው ትርፍ ብቻ ሳይሆን የሚደገም ዲሲፕሊን፣ የተጠበቀ ካፒታልና የተሻለ ውሳኔ ነው።']
+  ];
+  const dayNumber = Number(String(day).replace(/-/g,'')) || 1;
+  let topic = topics[Math.abs(dayNumber) % topics.length];
+  for (let n = 0; n < topics.length; n++) {
+    const candidate = topics[(Math.abs(dayNumber) + n) % topics.length];
+    if (!previousTopics.some(item => String(item).includes(candidate[0]))) { topic = candidate; break; }
+  }
+  const [title, principle] = topic;
+  const sections = [
+    { heading:'የዛሬው የአሸናፊ አስተሳሰብ', content: title + ' ማለት በገበያ ላይ በራስ መተማመንን በተግባር ማሳየት ነው። ' + principle + ' በየቀኑ የምትወስነው ጥራት ያለው ውሳኔ የረጅም ጊዜ ችሎታህን ይገነባል። ራስህን ከሌሎች ጋር አታወዳድር፤ ከትናንትናው ራስህ ጋር አወዳድር። ዛሬ አንድ ደረጃ የተሻለ ሂደት መከተል የስኬት ግንባታ ነው።' },
+    { heading:'ይህ ችሎታ ለምን ያስፈልጋል?', content:'EUR/USD በተለያዩ የጊዜ ክፈፎችና በዜና ሁኔታ ይንቀሳቀሳል። በስሜት የሚመራ ነጋዴ እያንዳንዱን እንቅስቃሴ እድል ብሎ ሊቆጥር ይችላል፤ የተዘጋጀ ነጋዴ ግን የራሱን setup ይጠብቃል። ይህ ትዕግሥት ካፒታልን ይጠብቃል፣ የውሳኔ ግልጽነትን ያሳድጋል፣ በተደጋጋሚ የሚሠራ ልምድንም ይገነባል። የምትቆጣጠረው የገበያውን አቅጣጫ ሳይሆን የራስህን ዝግጅት ነው።' },
+    { heading:'የአእምሮ ምልክቶችን በጥበብ መለየት', content:'በልበ ሙሉነት ስትሠራ አእምሮህ የተረጋጋ ይሆናል፤ ሲጨነቅ ግን ቻርቱን ደጋግሞ ማየት፣ በፍጥነት መግባት ወይም የተጻፈውን ዕቅድ መቀየር ሊፈልግ ይችላል። ይህን ስታስተውል ራስህን አመስግን፤ ምልክቱን ቀድመህ ማየት ቁጥጥርህን ያጠናክራል። ሶስት ጊዜ በቀስታ ተንፍስ፣ የዛሬን የግብ ሐሳብ አንብብ፣ ከዚያ checklist ተመለስ።' },
+    { heading:'የEUR/USD ተግባራዊ ምሳሌ', content:'EUR/USD በM5 ላይ ፈጣን እንቅስቃሴ አሳይቶ የቀድሞ swing high ቢሰብር፣ በችኮላ ከመግባት ይልቅ D1/H4 አውድን፣ H1 መዋቅርንና M15 setupን አረጋግጥ። የተዘጋ M5 ሻማ ማረጋገጫ እና የተገቢ የrisk መጠን ሲኖር ብቻ ውሳኔ ውሰድ። ዋጋው ከሄደ በልበ ሙሉነት ተወው፤ ቀጣይ የተሟላ እድል ይመጣል።' },
+    { heading:'የባለሙያ የውሳኔ ሥርዓት', content:'ከEntry በፊት አራት ነገሮችን አረጋግጥ፦ የገበያ አውድ፣ የመዋቅር ማስረጃ፣ የተጻፈ Stop Loss/Target እና የወጪ ግምት። Spread፣ slippage፣ margin እና net R:R በትክክል አስላ። በአሁኑ የNEGUS ዕቅድ ከ$50 በታች ሂሳብ የቀን ገደብ $0.85 እና ከፍተኛ 2 ትሬዶች ነው፤ ይህን ማክበር የባለሙያነት ምልክት ነው። የተሟላ 1:2 net R:R ካልተገኘ WAIT በል።' },
+    { heading:'የዛሬ ልምምድና ራስ-ግምገማ', content:'ከቻርት በፊት የዛሬን የአእምሮ ግብ በአንድ ዓረፍተ ነገር ጻፍ። ከዚያ ስሜትህን ከ1–10 መዝን፤ የማስረጃ ሁኔታንና የrisk ስሌትን አረጋግጥ። በቀኑ መጨረሻ ሶስት ጥያቄዎችን መልስ፦ የትኛውን ጥሩ ልምድ አሳየሁ? የትኛውን አንድ ነገር አሻሽላለሁ? ነገ ምን በተሻለ ሁኔታ እፈጽማለሁ? መልሶችህን በJournal አስቀምጥ።' },
+    { heading:'የሕይወት ጥበብና የስኬት መርህ', content:'አንድ ሙዚቀኛ በየቀኑ በትንሽ ልምምድ ክህሎቱን እንደሚያዳብር፣ ትሬደርም በየቀኑ በትክክለኛ ውሳኔ የሙያ ብቃቱን ያሳድጋል። በጸሎት፣ በትሕትናና በምስጋና ልብህን አረጋጋ፤ የተሰጠህን ጊዜና እውቀት በጥበብ ተጠቀም። የረጅም ጊዜ ስኬት በትዕግሥትና በተደጋጋሚ ጥሩ ልምድ ይገነባል።' }
+  ];
+  return {
+    title, quote:'በጥበብ የተመራ ዲሲፕሊን የስኬት መሠረት ነው።',
+    quoteSource:'የNEGUS ዕለታዊ አዎንታዊ ማረጋገጫ',
+    principle, bookSource:'Mark Douglas · Trading in the Zone — የሐሳብ ማጠቃለያ',
+    sections,
+    action:'ዛሬ በማስረጃ ተመርተህ ውሳኔ ውሰድ፤ የተሟላ setup ሲኖር ብቻ ተግባር ፈጽም። የዲሲፕሊንህን ጥራት በJournal መዝግብ።',
+    selfReview:'ዛሬ የትኛውን ጥሩ የነጋዴ ልምድ አሳየሁ? የዲሲፕሊን ደረጃዬን እንዴት አሳድጋለሁ?',
+    exercise:'የዛሬን ግብ ጻፍ፤ ስሜትህን ከ1–10 መዝን፤ D1/H4/H1/M15/M5 ማስረጃን፣ SL፣ spreadና net R:R አረጋግጥ፤ በJournal አንድ የተማርከውን መዝግብ።',
+    spiritual:'በጸሎትና በምስጋና ቀንህን ጀምር። በትሕትና እውቀትህን አሳድግ፤ በትዕግሥትና በሐቀኝነት የምትወስነው ውሳኔ የሕይወትህን ጥራት ያጠናክራል።',
+    lifeExample:'ሙዚቀኛ በየቀኑ በተደጋጋሚ ልምምድ ክህሎቱን እንደሚያዳብር፣ ትሬደርም በየቀኑ በጥራት ያለው ውሳኔ ብቃቱን ያሳድጋል።',
+    bookLesson:'Trading in the Zone የሚያበረታታው የአንድ ትሬድ ውጤትን ከውሳኔ ሂደት መለየት ነው። ይህ የመጽሐፉ ሐሳብ ማጠቃለያ ነው፤ ቀጥተኛ ጥቅስ አይደለም።'
+  };
+}
+
+async function generate(day, previousTopics = []) {
   const topics = [
     ['FOMOን በማስረጃ መቆጣጠር','የገበያ እድል ሁሉ የእኔ እድል አይደለም፤ ያመለጠ ትሬድ ኪሳራ አይደለም።'],
     ['ከኪሳራ በኋላ የበቀል ትሬድን ማቆም','ኪሳራን በችኮላ ለመመለስ መሞከር አደጋን ያበዛል፤ የቀኑን ህግ ማክበር የተሻለ ውሳኔ ነው።'],
@@ -180,48 +212,55 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true, day, lesson, model: 'NEGUS_CURATED_FALLBACK', fallback: true });
     }
     const prompt = `
-You are the daily NEGUS Trading Psychology instructor. Generate ONE genuinely NEW, original, full training lesson for the date ${day} (Africa/Addis_Ababa). This must be freshly generated for this request, not selected from a fixed list, cycle, template bank, or previous lesson.
+You are NEGUS, a professional and encouraging daily Trading Psychology instructor. Create ONE fresh lesson for ${day} in Africa/Addis_Ababa.
 
-LANGUAGE AND AUDIENCE
-- Write natural, correct, clear Amharic. Retain necessary Forex terms in English.
-- Address one adult learner directly and respectfully.
-- The learner trades EUR/USD intraday using Price Action + SMC + Fundamentals, D1/H4 context, H1 structure, M15 setup and M5 trigger.
-- Integrate discipline, patience, verified data, no FOMO, capital protection, journal review, and the learner's risk rules without inventing a live market view.
-- This is education, NOT a BUY/SELL signal and NOT a profit promise.
+LANGUAGE AND ATTITUDE
+- Write fluent, natural, grammatically correct Amharic. Keep essential Forex terms in English.
+- Speak to the learner with respect, confidence, warmth and a constructive, winning mindset.
+- Use positive, abundant, empowering language: growth, mastery, patience, confidence, excellence, opportunity, gratitude, progress and disciplined success.
+- Avoid fear-heavy, shaming, defeatist or excessively negative wording. Explain risks calmly as matters a skilled trader can manage.
+- Do not promise profits, guaranteed wins or certain market outcomes. Define winning as consistent execution, capital care and continuous improvement.
 
-NOVELTY
-- Choose a distinct, specific psychological skill/topic for today.
-- Do not use or closely repeat any of these previous lesson topics:
-${previousTopics.length ? previousTopics.map((x, i) => (i + 1) + '. ' + x).join('\n') : 'No previous topics supplied.'}
-- Do not recycle yesterday's examples, metaphors, exercises, or wording. Build a new realistic Forex example and a different everyday-life example.
-- Return a short memorable title that names the specific skill.
+LEARNER CONTEXT
+- EUR/USD intraday; Price Action + SMC + Fundamentals.
+- Workflow: D1/H4 context, H1 structure, M15 setup, M5 trigger.
+- Include practical market psychology, a realistic EUR/USD example, actionable exercise and review.
+- Respect capital protection, verified data, no FOMO, spread/margin/costs and the NEGUS risk plan. Never invent live prices or news.
+- Education only, not a BUY/SELL signal.
 
-DEPTH AND REQUIRED CONTENT
-- Create a substantial lesson that takes about 10–15 minutes to read. Aim for 900–1,200 Amharic words overall.
-- Return EXACTLY 12 numbered sections (not 13, 14, or 15). Every one of the 12 sections must have a meaningful heading and a detailed explanation of at least 180 Amharic characters. Do not leave any section as a short note, fragment, or placeholder. The combined section content must be at least 3,600 characters.
-- Cover: (1) exact psychological principle and definition, (2) why it matters to a trader, (3) how it appears internally/emotionally, (4) a realistic EUR/USD scenario with a decision walkthrough, (5) common mistakes and their consequences, (6) a practical mental framework, (7) application to D1/H4/H1/M15/M5, (8) managing emotions during an open trade, (9) response after a loss or win, (10) capital/risk discipline including SL, lot size, spread, margin, daily loss limit and minimum 1:2 R:R, (11) a different everyday-life example, (12) a practical exercise with clear steps, (13) self-assessment questions, (14) spiritual counsel consistent with Ethiopian Orthodox Christian values without claiming a Bible quotation unless exact reference and wording are known, and (15) one book-derived insight.
-- The book insight may paraphrase ideas from Trading in the Zone (Mark Douglas), The Disciplined Trader (Mark Douglas), or Best Loser Wins (Tom Hougaard). Do not invent page numbers or present paraphrases as direct quotations. Name the book and clearly say it is a paraphrase.
-- Keep practical and specific. Avoid generic motivational repetition.
+DAILY NOVELTY
+- Choose one specific, useful psychological skill for today.
+- Avoid repeating these recent topics:
+${previousTopics.length ? previousTopics.map((x, i) => (i + 1) + '. ' + x).join('\\n') : 'No previous topics supplied.'}
+- Do not reuse the same example, metaphor or exercise from a previous lesson.
+
+LENGTH AND DEPTH
+- Target a focused 5–7 minute lesson, approximately 450–600 Amharic words.
+- Return EXACTLY 7 substantial sections. Each section needs a meaningful heading and at least 180 characters of practical explanation. Combined section content must be at least 2,200 characters.
+- Each section must teach something concrete; do not use headings-only, motivational filler or repeat the same idea.
+- Structure the 7 sections around: (1) concept and winning mindset, (2) why it matters and internal signals, (3) realistic EUR/USD scenario and decision walkthrough, (4) common traps and a constructive response, (5) applying the skill through D1/H4/H1/M15/M5 and open-trade management, (6) capital/risk discipline with SL, lot size, spread, margin, daily loss cap and net minimum 1:2 R:R, (7) clear exercise and daily review.
+- Add separate concise fields for action, selfReview, exercise, spiritual, lifeExample and bookLesson. The spiritual counsel should be respectful of Ethiopian Orthodox Christian values. Book insight may accurately paraphrase Mark Douglas (Trading in the Zone / The Disciplined Trader), Brett Steenbarger or Tom Hougaard (Best Loser Wins); identify the book and state that it is a paraphrase, never fabricate a quotation or page number.
+- Keep the entire lesson focused, practical, encouraging and coherent. No repeated generic affirmations.
 
 OUTPUT
-Return valid JSON only, with exactly these string fields:
+Return valid JSON only:
 {
-  "title": "...",
-  "quote": "...",
-  "quoteSource": "...",
-  "principle": "...",
-  "bookSource": "...",
-  "sections": [{"heading":"...","content":"..."}],
-  "action": "...",
-  "selfReview": "...",
-  "exercise": "...",
-  "spiritual": "...",
-  "lifeExample": "...",
-  "bookLesson": "..."
+  "title":"...",
+  "quote":"...",
+  "quoteSource":"...",
+  "principle":"...",
+  "bookSource":"...",
+  "sections":[{"heading":"...","content":"..."}],
+  "action":"...",
+  "selfReview":"...",
+  "exercise":"...",
+  "spiritual":"...",
+  "lifeExample":"...",
+  "bookLesson":"..."
 }
-- sections must contain exactly 12 objects. Every content string must be at least 180 characters and substantial, not a sentence fragment. The combined section content must be at least 3,600 characters.
-- quote must be an original short lesson motto, NOT a copyrighted book quote. quoteSource must say "የዛሬ ሥልጠና ማረጋገጫ" for an original motto.
-- The JSON must be complete and syntactically valid.
+- Exactly 7 section objects. Each content >=180 characters; combined section content >=2,200 characters.
+- quote must be an original short NEGUS affirmation, not a copyrighted quotation.
+- Complete valid JSON only.
 `;
     const result = await generate(apiKey, prompt);
     console.info('NEGUS daily psychology generation succeeded.', {
