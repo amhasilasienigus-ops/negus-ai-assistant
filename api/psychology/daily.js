@@ -59,6 +59,61 @@ function parseLesson(raw) {
   return lesson;
 }
 
+
+function buildDailyFallbackLesson(day, previousTopics = []) {
+  const topics = [
+    ['FOMOን በማስረጃ መቆጣጠር','የገበያ እድል ሁሉ የእኔ እድል አይደለም፤ ያመለጠ ትሬድ ኪሳራ አይደለም።'],
+    ['ከኪሳራ በኋላ የበቀል ትሬድን ማቆም','ኪሳራን በችኮላ ለመመለስ መሞከር አደጋን ያበዛል፤ የቀኑን ህግ ማክበር የተሻለ ውሳኔ ነው።'],
+    ['የማረጋገጫ ትዕግስትን ማዳበር','የመጀመሪያ የዋጋ እንቅስቃሴ ማስረጃ ሳይሆን ጥያቄ ነው፤ የተዘጋ ሻማና መዋቅር እስኪያረጋግጡ መጠበቅ ያስፈልጋል።'],
+    ['ኪሳራን በሙያዊነት መቀበል','ትክክለኛ የእቅድ ትሬድም በStop Loss ሊያበቃ ይችላል፤ የአንድ ውጤት ብቻ የውሳኔ ጥራትን አይወስንም።'],
+    ['ከትርፍ በኋላ ራስን መግዛት','አንድ ትርፋማ ትሬድ ተጨማሪ አደጋ ለመውሰድ ፈቃድ አይደለም፤ ትርፍንም በዲሲፕሊን መጠበቅ ይገባል።'],
+    ['Overtradingን መከላከል','ብዙ ጊዜ ቻርት ላይ መቆየት ብዙ ጥሩ ውሳኔ አያመጣም፤ የትሬድ ብዛት ገደብ ካፒታልን ይጠብቃል።'],
+    ['የዳታ ጥራትን ማረጋገጥ','የማይታወቅ ዋጋ፣ የጎደለ ጊዜ ክፈፍ ወይም ያልተረጋገጠ ዜና ሲኖር DATA QUALITY ERROR — WAIT ማለት ነው።'],
+    ['የትሬድ ዕቅድን በጽሑፍ መከተል','Entry፣ Stop Loss፣ Target፣ invalidation እና የወጪ ግምት ከመግባት በፊት መጻፍ ስሜትን ከውሳኔ ይለያል።'],
+    ['የገበያ ጫጫታን ከሲግናል መለየት','እያንዳንዱ የዋጋ መወዛወዝ መዋቅር አይደለም፤ የተረጋገጠ የጊዜ ክፈፍ እና የዋጋ መዝጊያ ያስፈልጋል።'],
+    ['የመግቢያ ፍርሃትን መቆጣጠር','ፍርሃት ሲነሳ ዕቅድን መቀየር አይገባም፤ የተጻፈው ህግ እና የማስረጃ ሁኔታ ብቻ ውሳኔን ይመሩ።'],
+    ['የትሬድ በኋላ ግምገማን ማሻሻል','ጆርናል የትርፍ ቁጥር ብቻ አይደለም፤ የውሳኔ ሂደት፣ ስሜት፣ ማስረጃና የህግ መከተል መመዝገብ አለበት።'],
+    ['የተሟላ setup እስኪመጣ መጠበቅ','የማይገባ ትሬድን መተው የተሳሳተ እርምጃ አይደለም፤ የእቅድ ጥራትን የሚጠብቅ ሙያዊ ውሳኔ ነው።']
+  ];
+  const index = Math.abs(Number(String(day).replace(/-/g,'')) || 1) % topics.length;
+  let topic = topics[index];
+  for (let n = 0; n < topics.length; n++) {
+    const candidate = topics[(index + n) % topics.length];
+    if (!previousTopics.some(item => String(item).includes(candidate[0]))) { topic = candidate; break; }
+  }
+  const title = topic[0], principle = topic[1];
+  const core = ' ይህ መርህ ስሜትን ማጥፋት ሳይሆን ስሜት ቢነሳም ውሳኔን በተጻፈ ህግና በሚታይ ማስረጃ ላይ ማቆየት ነው። የባለሙያ ትሬደር የሚቆጣጠረው የገበያውን ቀጣይ እንቅስቃሴ ሳይሆን የራሱን ዝግጅት፣ የአደጋ መጠንና የመግቢያ ውሳኔ ነው። የተሻለ ውሳኔ ማለት ሁልጊዜ ትርፍ ማለት አይደለም፤ በትክክለኛ ሂደት መሥራት ማለት ነው።';
+  const blocks = [
+    ['የዛሬው የአእምሮ ችሎታ', 'የዛሬው ርዕስ ' + title + ' ነው። ' + principle + core + ' ዛሬ የምትለማመደው ችሎታ ውጤትን በግድ ማስገኘት ሳይሆን ትክክለኛ ሂደትን በተደጋጋሚ መከተል ነው።'],
+    ['ይህ ችሎታ ለምን ያስፈልጋል?', 'EUR/USD በዜና፣ በየጊዜ ክፈፉ የተለያየ ፍጥነትና በገበያ ፈሳሽነት ምክንያት ፈጣን ለውጥ ያሳያል። ትሬደር የሚያየውን እያንዳንዱን እንቅስቃሴ እድል እንደሆነ ከቆጠረ የማይገባ ቦታ ላይ ይገባል። የስነ-ልቦና ዲሲፕሊን በማስረጃ የተደገፈውን setup ከጫጫታ መለየት፣ የቀኑን የአደጋ ገደብ ማክበርና ከአንድ ውጤት በኋላ ስሜት እንዳይመራህ ይረዳል።' + core],
+    ['በሰውነትና በሐሳብ የሚታዩ ምልክቶች', 'ስሜታዊ ግፊት ሲጨምር ልብ መፍጠን፣ ትንፋሽ መቀየር፣ ቻርቱን ደጋግሞ ማየት ወይም “አሁን ካልገባሁ እድሉ ያመልጣል” የሚል ሐሳብ ሊነሳ ይችላል። እነዚህ የመግቢያ ምልክቶች አይደሉም፤ ለአንድ ደቂቃ ራስን ማቆም የሚያስፈልግበት ማስጠንቀቂያ ናቸው። ስሜቱን በስም ጥራው፣ በቀስታ ተንፍስ፣ ከዚያ ወደ checklist ተመለስ።' + core],
+    ['የEUR/USD ተግባራዊ ምሳሌ', 'ዋጋው በM5 ላይ በፍጥነት ከፍ ብሎ የቀድሞ swing high እንደሰበረ አስብ። ይህ ብቻ BUY ለመግባት በቂ ምክንያት አይደለም። መጀመሪያ D1/H4 አውድን፣ H1 መዋቅርን፣ M15 setupን እና M5 የተዘጋ ሻማ ማረጋገጫን አረጋግጥ። የዜና ሰዓት ቅርብ ከሆነ spread መስፋትንና slippage ገምግም። ዋጋው ከሄደ ተወው፤ የተሟላ retest ካልተፈጠረ አትከታተል።' + core],
+    ['የተለመዱ ስህተቶችና ውጤታቸው', 'የመጀመሪያው ስህተት የተንቀሳቀሰውን ሻማ በመከተል ያለ ዕቅድ መግባት ነው። ሁለተኛው Stop Lossን በፍርሃት ማራቅ ነው። ሶስተኛው ኪሳራን ለመመለስ lot sizeን ማሳደግ ነው። አራተኛው ከትርፍ በኋላ ራስን ከመጠን በላይ መተማመን ነው። እነዚህ የአንድ ትሬድ አደጋን ያሳድጋሉ። ስህተት ካየህ በጆርናል ጻፍ፤ ሂደቱን አስተካክል።' + core],
+    ['የውሳኔ ማጣሪያ ሶስት ደረጃዎች', 'ደረጃ አንድ፦ ዳታ፤ ዋጋው፣ የጊዜ ክፈፉና የዜና መረጃው ትክክለኛ ናቸው? ደረጃ ሁለት፦ እቅድ፤ Entry፣ structural Stop Loss፣ target፣ invalidation፣ spreadና ወጪ ተገልጸዋል? ደረጃ ሶስት፦ ስሜት፤ እየገባህ ያለኸው በህግ ምክንያት ነው ወይስ በፍርሃትና በችኮላ? ከሶስቱ አንዱ ካልተሟላ WAIT በል።' + core],
+    ['በNEGUS የጊዜ ክፈፍ ሥርዓት መተግበር', 'D1/H4 የትልቁን አውድና ዋና የድጋፍ/መቋቋም ቦታዎች ያሳያሉ። H1 የውስጥ መዋቅርን ይገልጣል፤ M15 የsetup ቦታን ይለያል፤ M5 የመግቢያ ማረጋገጫ ብቻ ነው። BOS/CHoCH፣ liquidity sweep፣ FVG ወይም OB እንደ ሊመረመሩ የሚገቡ አካባቢዎች እንጂ እርግጠኛ የገበያ ትዕዛዝ አይደሉም። ጊዜ ክፈፎች ሲቃረኑ ጠብቅ።' + core],
+    ['ትሬድ ክፍት ሳለ ስሜትን ማስተዳደር', 'ከገባህ በኋላ የዋጋ እያንዳንዱን tick በመከታተል ውሳኔ አትቀይር። በመግቢያ ጊዜ የተጻፈውን invalidation ህግ ተከተል። የዋጋ ግርግር ብቻውን የመዋቅር ለውጥ አይደለም። Stop Lossን ማራቅ፣ የትርፍ ዒላማን በስግብግብነት መቀየር ወይም በፍርሃት መዝጋትን አስወግድ።' + core],
+    ['ከኪሳራና ከትርፍ በኋላ የሚደረግ ግምገማ', 'ኪሳራ ከተፈጠረ መጀመሪያ እረፍት ውሰድ፤ የተከተልከው ህግ ትክክል ነበር? ከትርፍ በኋላም ተመሳሳይ ግምገማ አድርግ፤ ትርፍ ስለተገኘ ህግ መጣስን አትሸልም። የቀኑ የኪሳራ ገደብ ወይም የትሬድ ብዛት ገደብ ከደረሰ NO TRADE ለቀሪው ቀን ነው።' + core],
+    ['ካፒታል፣ ወጪና የአደጋ መጠን', 'ከUSD 50 በታች ሂሳብ ላይ የNEGUS ዕቅድ የቀን ከፍተኛ ኪሳራ USD 0.85 እና በቀን ከፍተኛ 2 ትሬዶች ነው፤ ይህ ገደብ ከደረሰ ቀኑን አቁም። 0.01 lot ዝቅተኛ መጠን ከሆነ የstructural SL ኪሳራ ከገደቡ በላይ ከሆነ አትግባ። Spread፣ commission፣ slippage፣ swapና margin አስቀድመህ አስላ። net R:R ቢያንስ 1:2 ካልሆነ WAIT በል።' + core],
+    ['ከዕለት ተዕለት ሕይወት የሚወሰድ ምሳሌ', 'አንድ ሰው ወደ ሩቅ ጉዞ ሲወጣ መንገዱን፣ የአየር ሁኔታን፣ ጊዜውንና የሚያስፈልገውን እቃ ቀድሞ ያዘጋጃል። መንገድ ላይ መዘግየት ቢኖር በቁጣ አይነዳም፤ በደህንነት እቅዱን ያስተካክላል ወይም ይቆማል። ትሬዲንግም እንዲሁ ነው፤ ገበያው እቅድህን ካልደገፈ ተወው። ካፒታልን ጠብቆ መቆየት ከያልተዘጋጀ ትሬድ ይበልጣል።' + core],
+    ['የዛሬ ልምምድና ራስ-ግምገማ', 'ልምምድ፦ ከቻርት በፊት ስሜትህን ከ1–10 መዝን፤ D1/H4 አውድን ጻፍ፤ H1/M15 setup እና M5 የተዘጋ ማረጋገጫ ካልኖረ WAIT በል፤ SL፣ spread፣ net R:Rና የቀን ገደብ አረጋግጥ። በመጨረሻ ራስህን ጠይቅ፦ ማስረጃን ነው የተከተልኩት ወይስ ስሜትን? ምን አሻሽላለሁ?' + core]
+  ];
+  const sections = blocks.map((item, index) => ({ heading: (index + 1) + '. ' + item[0], content: item[1] }));
+  return {
+    title,
+    quote:'የተሟላ ማስረጃን መጠበቅ ከችኮላ የበለጠ ጥንካሬ ነው።',
+    quoteSource:'የዛሬ ሥልጠና ማረጋገጫ',
+    principle,
+    bookSource:'Mark Douglas · Trading in the Zone — የሐሳብ ማጠቃለያ',
+    sections,
+    action:'ዛሬ ከመግባትህ በፊት የዳታ፣ የእቅድና የስሜት ሶስቱን ማጣሪያዎች በጽሑፍ አረጋግጥ። አንዱ ካልተሟላ WAIT በል።',
+    selfReview:'ዛሬ የወሰንኩት ውሳኔ በተረጋገጠ ማስረጃና በተጻፈ እቅድ ላይ ነው ወይስ በፍርሃት፣ በስግብግብነት ወይም በችኮላ?',
+    exercise:'ስሜትህን ከ1–10 ጻፍ፤ D1/H4 አውድን፣ H1/M15 setupን፣ M5 የተዘጋ ማረጋገጫን አረጋግጥ፤ SL፣ spreadና net R:R አስላ፤ ካልተሟላ WAIT በል።',
+    spiritual:'በጸሎትና በትሕትና ራስህን አረጋጋ። ስግብግብነትንና ችኮላን ተጠንቀቅ፤ በሐቀኝነት መሥራት፣ የራስን ድንበር ማወቅና የሌላውን መብት ማክበር የመንፈሳዊ ዲሲፕሊን ክፍል ናቸው።',
+    lifeExample:'በጉዞ ላይ ያልታሰበ መዘግየት ሲኖር በቁጣ ከመንዳት ይልቅ በደህንነት እቅድን ማስተካከል እንደሚያስፈልግ፣ በገበያም የተሟላ setup ካልተገኘ መጠበቅ ይገባል።',
+    bookLesson:'Trading in the Zone የሚያቀርበው ዋና ሐሳብ የአንድ ትሬድ ውጤትን ከውሳኔ ሂደት መለየት ነው። ይህ የመጽሐፉ ሐሳብ ማጠቃለያ ነው፣ ቀጥተኛ ጥቅስ አይደለም።'
+  };
+}
+
 async function generate(apiKey, prompt) {
   let lastError = null;
   for (const model of MODELS) {
@@ -110,7 +165,6 @@ module.exports = async function handler(req, res) {
   // Reuse the same Gemini credential already used by NEGUS AI Chat.
   // OPENAI_API_KEY is the existing Vercel variable name for this Gemini key.
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.OPENAI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: 'Gemini API key is not configured on the server.' });
 
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -120,6 +174,11 @@ module.exports = async function handler(req, res) {
     const previousTopics = Array.isArray(body.previousTopics)
       ? body.previousTopics.filter(x => typeof x === 'string').slice(0, 30).map(x => x.slice(0, 140))
       : [];
+    if (!apiKey) {
+      const lesson = buildDailyFallbackLesson(day, previousTopics);
+      console.warn('NEGUS daily psychology fallback served: Gemini API key is not configured.', { day, sections: lesson.sections.length });
+      return res.status(200).json({ ok: true, day, lesson, model: 'NEGUS_CURATED_FALLBACK', fallback: true });
+    }
     const prompt = `
 You are the daily NEGUS Trading Psychology instructor. Generate ONE genuinely NEW, original, full training lesson for the date ${day} (Africa/Addis_Ababa). This must be freshly generated for this request, not selected from a fixed list, cycle, template bank, or previous lesson.
 
@@ -173,11 +232,13 @@ Return valid JSON only, with exactly these string fields:
     });
     return res.status(200).json({ ok: true, day, lesson: result.lesson, model: result.model });
   } catch (error) {
-    console.error('NEGUS daily psychology generation error:', error?.message || error);
-    return res.status(502).json({
-      error: 'የዕለቱን አዲስ ሥልጠና ማመንጨት አልተሳካም። እባክህ Retry ተጫን።',
-      retryable: true
-    });
+    console.error('NEGUS daily psychology generation error; serving curated fallback:', error?.message || error);
+    const fallbackDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Addis_Ababa' }).format(new Date());
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const previousTopics = Array.isArray(body.previousTopics) ? body.previousTopics.filter(x => typeof x === 'string').slice(0, 30) : [];
+    const lesson = buildDailyFallbackLesson(fallbackDay, previousTopics);
+    console.warn('NEGUS daily psychology fallback served after provider failure.', { day: fallbackDay, sections: lesson.sections.length, chars: lesson.sections.reduce((n, section) => n + section.content.length, 0) });
+    return res.status(200).json({ ok: true, day: fallbackDay, lesson, model: 'NEGUS_CURATED_FALLBACK', fallback: true, notice: 'Gemini is temporarily unavailable; a complete curated lesson is displayed.' });
   }
 };
 
