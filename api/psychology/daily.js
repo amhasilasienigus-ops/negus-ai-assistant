@@ -28,8 +28,8 @@ function getText(data) {
 }
 
 function parseLesson(raw) {
-  const cleaned = String(raw || '').replace(/^\\uFEFF/, '').trim()
-    .replace(/^\\x60{3}(?:json)?\\s*/i, '').replace(/\\s*\\x60{3}$/i, '');
+  const cleaned = String(raw || '').replace(/^\uFEFF/, '').trim()
+    .replace(/^\x60{3}(?:json)?\s*/i, '').replace(/\s*\x60{3}$/i, '');
   const lesson = JSON.parse(cleaned);
   const required = ['title','quote','quoteSource','principle','bookSource','sections','action','selfReview','exercise','spiritual','lifeExample','bookLesson'];
   for (const key of required) if (!(key in lesson)) throw new Error('Missing field: ' + key);
