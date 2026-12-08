@@ -54,6 +54,8 @@ function parseLesson(raw) {
     }
     return { heading: section.heading.trim(), content: section.content.trim() };
   });
+  const totalSectionChars = lesson.sections.reduce((sum, section) => sum + section.content.length, 0);
+  if (totalSectionChars < 4500) throw new Error('The generated lesson is too short.');
   return lesson;
 }
 
@@ -101,7 +103,8 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
 
   const auth = await requireNegusAuth(req);
-  if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
+  if (!auth.ok) { console.warn('NEGUS daily psychology rejected: authentication required.'); return res.status(auth.status).json({ error: auth.error }); }
+  console.info('NEGUS daily psychology generation request accepted.');
 
   // Reuse the same Gemini credential already used by NEGUS AI Chat.
   // OPENAI_API_KEY is the existing Vercel variable name for this Gemini key.
