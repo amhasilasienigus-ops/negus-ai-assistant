@@ -103,7 +103,7 @@ module.exports = async function handler(req, res) {
   const auth = await requireNegusAuth(req);
   if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
 
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (!apiKey) return res.status(503).json({ error: 'Gemini API key is not configured on the server.' });
 
   try {
@@ -168,3 +168,4 @@ Return valid JSON only, with exactly these string fields:
     });
   }
 };
+\nmodule.exports.config = { maxDuration: 60 };\n
