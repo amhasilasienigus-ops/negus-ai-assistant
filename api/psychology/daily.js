@@ -44,12 +44,12 @@ function parseLesson(raw) {
       throw new Error('Invalid field: ' + key);
     }
   }
-  if (!Array.isArray(lesson.sections) || lesson.sections.length < 10) {
+  if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.length > 15) {
     throw new Error('The generated lesson has too few sections.');
   }
   lesson.sections = lesson.sections.slice(0, 16).map((section, index) => {
     if (!section || typeof section.heading !== 'string' || typeof section.content !== 'string' ||
-        section.heading.trim().length < 3 || section.content.trim().length < 100) {
+        section.heading.trim().length < 3 || section.content.trim().length < 180) {
       throw new Error('Invalid lesson section ' + (index + 1));
     }
     return { heading: section.heading.trim(), content: section.content.trim() };
@@ -135,7 +135,7 @@ ${previousTopics.length ? previousTopics.map((x, i) => (i + 1) + '. ' + x).join(
 
 DEPTH AND REQUIRED CONTENT
 - Create a substantial lesson that takes about 10–15 minutes to read. Aim for 900–1,200 Amharic words overall.
-- Return 12–15 numbered sections. Each section must have a meaningful heading and a detailed explanation (normally 70–110 Amharic words); no one-line advice or vague filler.
+- Return exactly 12–15 numbered sections. Each section must have a meaningful heading and a detailed explanation (normally 70–110 Amharic words); no one-line advice or vague filler. The combined section content must be at least 4,500 characters.
 - Cover: (1) exact psychological principle and definition, (2) why it matters to a trader, (3) how it appears internally/emotionally, (4) a realistic EUR/USD scenario with a decision walkthrough, (5) common mistakes and their consequences, (6) a practical mental framework, (7) application to D1/H4/H1/M15/M5, (8) managing emotions during an open trade, (9) response after a loss or win, (10) capital/risk discipline including SL, lot size, spread, margin, daily loss limit and minimum 1:2 R:R, (11) a different everyday-life example, (12) a practical exercise with clear steps, (13) self-assessment questions, (14) spiritual counsel consistent with Ethiopian Orthodox Christian values without claiming a Bible quotation unless exact reference and wording are known, and (15) one book-derived insight.
 - The book insight may paraphrase ideas from Trading in the Zone (Mark Douglas), The Disciplined Trader (Mark Douglas), or Best Loser Wins (Tom Hougaard). Do not invent page numbers or present paraphrases as direct quotations. Name the book and clearly say it is a paraphrase.
 - Keep practical and specific. Avoid generic motivational repetition.
