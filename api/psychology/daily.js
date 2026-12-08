@@ -55,7 +55,7 @@ function parseLesson(raw) {
     return { heading: section.heading.trim(), content: section.content.trim() };
   });
   const totalSectionChars = lesson.sections.reduce((sum, section) => sum + section.content.length, 0);
-  if (totalSectionChars < 4500) throw new Error('The generated lesson is too short.');
+  if (totalSectionChars < 3600) throw new Error('The generated lesson is too short.');
   return lesson;
 }
 
@@ -73,7 +73,7 @@ async function generate(apiKey, prompt) {
             generationConfig: {
               temperature: 0.9,
               topP: 0.95,
-              maxOutputTokens: 6500,
+              maxOutputTokens: 8192,
               responseMimeType: 'application/json'
             }
           })
@@ -138,7 +138,7 @@ ${previousTopics.length ? previousTopics.map((x, i) => (i + 1) + '. ' + x).join(
 
 DEPTH AND REQUIRED CONTENT
 - Create a substantial lesson that takes about 10–15 minutes to read. Aim for 900–1,200 Amharic words overall.
-- Return EXACTLY 12 numbered sections (not 13, 14, or 15). Every one of the 12 sections must have a meaningful heading and a detailed explanation of at least 300 Amharic characters (normally 70–100 words). Do not leave any section as a short note, fragment, or placeholder. The combined section content must be at least 4,500 characters.
+- Return EXACTLY 12 numbered sections (not 13, 14, or 15). Every one of the 12 sections must have a meaningful heading and a detailed explanation of at least 300 Amharic characters (normally 70–100 words). Do not leave any section as a short note, fragment, or placeholder. The combined section content must be at least 3,600 characters (at least 300 characters in each of the 12 sections).
 - Cover: (1) exact psychological principle and definition, (2) why it matters to a trader, (3) how it appears internally/emotionally, (4) a realistic EUR/USD scenario with a decision walkthrough, (5) common mistakes and their consequences, (6) a practical mental framework, (7) application to D1/H4/H1/M15/M5, (8) managing emotions during an open trade, (9) response after a loss or win, (10) capital/risk discipline including SL, lot size, spread, margin, daily loss limit and minimum 1:2 R:R, (11) a different everyday-life example, (12) a practical exercise with clear steps, (13) self-assessment questions, (14) spiritual counsel consistent with Ethiopian Orthodox Christian values without claiming a Bible quotation unless exact reference and wording are known, and (15) one book-derived insight.
 - The book insight may paraphrase ideas from Trading in the Zone (Mark Douglas), The Disciplined Trader (Mark Douglas), or Best Loser Wins (Tom Hougaard). Do not invent page numbers or present paraphrases as direct quotations. Name the book and clearly say it is a paraphrase.
 - Keep practical and specific. Avoid generic motivational repetition.
@@ -164,6 +164,12 @@ Return valid JSON only, with exactly these string fields:
 - The JSON must be complete and syntactically valid.
 `;
     const result = await generate(apiKey, prompt);
+    console.info('NEGUS daily psychology generation succeeded.', {
+      day,
+      model: result.model,
+      sections: result.lesson.sections.length,
+      sectionCharacters: result.lesson.sections.reduce((sum, section) => sum + section.content.length, 0)
+    });
     return res.status(200).json({ ok: true, day, lesson: result.lesson, model: result.model });
   } catch (error) {
     console.error('NEGUS daily psychology generation error:', error?.message || error);
