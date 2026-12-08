@@ -2505,7 +2505,7 @@ async function negusRefreshMacroNews(){
  if(negusMacroNewsBusy)return;
  negusMacroNewsBusy=true;
  try{
-  const response=await fetch('./news.json?ts='+Date.now(),{cache:'no-store'});
+  const response=await fetch('./news.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
   if(!response.ok)throw new Error('News feed HTTP '+response.status);
   const data=await response.json();
   if(!data||!Array.isArray(data.items)||!['loaded','partial','unavailable'].includes(data.status))throw new Error('Invalid news feed format');
@@ -2909,6 +2909,8 @@ async function refreshEconomicNews(){
     newsEvents=parsed;
     newsCalendarFetchedAt=Date.now();
     newsCalendarState={status:'clear',message:'Calendar loaded; '+parsed.length+' USD/EUR events'};
+    const fundamentalHighImpact=parsed.filter(e=>['USD','EUR'].includes(String(e.currency||'').toUpperCase())&&String(e.impact||'').toLowerCase()==='high');
+    negusRenderFundamentalNews(fundamentalHighImpact.filter(e=>e.time>=Date.now()),fundamentalHighImpact.filter(e=>e.time<Date.now()).slice(-3).reverse());
     try{
      renderEconomicNews();
     }catch(renderError){
@@ -2928,6 +2930,7 @@ async function refreshEconomicNews(){
  }catch(err){
   newsEvents=[];
   newsCalendarState={status:'error',message:String(err&&err.name==='AbortError'?'Calendar request timed out':(err&&err.message?err.message:err))};
+  negusRenderFundamentalNews([],[]);
   renderEconomicNews();
   evaluateLiveSignal();
  }finally{
