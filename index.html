@@ -987,6 +987,8 @@ nalysis · All Timeframes</h3>
 <div class="card" style="border:1px solid #C9A34A;background:linear-gradient(145deg,#14243b,#0c1728);padding:16px;border-radius:16px">
 <div class="small" style="color:#D8C18A">♛ NIGUS · DAILY TRADING PSYCHOLOGY · ETHIOPIA TIME</div>
 <h3 id="psychologyDate" style="color:#E8C66D">የዛሬ ምክር</h3>
+<div id="psychologyStatus" class="small" style="color:#D8C18A;line-height:1.7;margin:8px 0">የዕለቱ አዲስ ሥልጠና እየተዘጋጀ ነው…</div>
+<button id="psychologyRetry" type="button" class="secondary" onclick="negusRenderDailyPsychology(true)" hidden style="margin:8px 0">Retry · የዛሬን አዲስ ሥልጠና ፍጠር</button>
 <details open style="margin:10px 0;padding:12px;background:#0c1728;border-radius:10px">
 <summary style="color:#E8C66D;font-weight:700;cursor:pointer">✦ የዕለቱ ጥቅስ · ክፈት</summary>
 <div style="border-left:3px solid #E8C66D;padding:10px 12px;margin-top:10px">
@@ -3057,88 +3059,88 @@ setInterval(negusUpdateNewsCountdowns,15000);
 
 
 /* NEGUS DAILY TRADING PSYCHOLOGY — offline date rotation */
-const NEGUS_DAILY_PSYCHOLOGY=[
-['በትዕግስትና በዲሲፕሊን ጥሩ ውሳኔ እወስናለሁ።','የእኔ ጥንካሬ የገበያውን እያንዳንዱን እንቅስቃሴ መያዝ ሳይሆን የተሟላ እድልን በትክክል መምረጥ ነው።','D1/H4 አቅጣጫን፣ H1/M15 መዋቅርን እና M5 ማረጋገጫን በሥርዓት አጣምራለሁ።','ዛሬ የእቅዴን ህጎች በትዕግስት እየተከተልኩ ነው?'],
-['እኔ እድልን አልከታተልም፤ እድልን በዝግጁነት እቀበላለሁ።','የራሴን ጊዜ እና የመግቢያ መስፈርት አከብራለሁ። ጥሩ setup ሲመጣ በግልጽ እቅድ እገባለሁ።','የዋጋ መመለሻን እጠብቃለሁ፤ የተረጋገጠ trigger ከታየ ብቻ እወስናለሁ።','ውሳኔዬ በማስረጃ ላይ የተመሠረተ ነው?'],
-['እያንዳንዱ ትሬድ ለመማርና ለማደግ እድል ነው።','ውጤቱ ምንም ይሁን በእቅዴ መሠረት መሥራቴ የሙያዊ እድገቴ አካል ነው።','የትሬዴን ውጤት በጸጥታ እመዝግባለሁ፤ የተማርኩትን በቀጣይ ውሳኔ እጠቀማለሁ።','ከዛሬ ትሬድ ምን ጠቃሚ ትምህርት ወሰድኩ?'],
-['ትዕግስቴ የእኔ የትሬዲንግ ጥንካሬ ነው።','ጥራት ያለው ውሳኔ በተገቢው ማረጋገጫ ላይ ይመሠረታል።','Liquidity sweep፣ BOS/CHoCH እና retest እስኪረጋገጡ በትዕግስት እጠብቃለሁ።','የምጠብቀው ማረጋገጫ ተሟልቷል?'],
-['ካፒታሌን በጥበብ እጠብቃለሁ፤ ይህም የረጅም ጊዜ ስኬቴ መሠረት ነው።','የአደጋ ቁጥጥር የባለሙያ ትሬደር ጠንካራ ልማድ ነው።','SL፣ lot size፣ spread፣ margin እና የዕለቱን loss limit ከመግባቴ በፊት አረጋግጣለሁ።','የአደጋ መጠኔ ከእቅዴ ጋር ይስማማል?'],
-['በማስረጃ እመራለሁ፤ በግምት አልወስንም።','ብዙ የሚስማሙ ምልክቶች የውሳኔዬን ጥራት ያሳድጋሉ።','HTF bias፣ market structure፣ liquidity እና entry trigger እርስ በርስ መስማማታቸውን አረጋግጣለሁ።','ውሳኔዬን የሚደግፉ በቂ ማስረጃዎች አሉ?'],
-['ትሬዶቼን በጥራት እመርጣለሁ፤ የእቅዴን ገደብ አከብራለሁ።','የተመረጡ ጥሩ እድሎች ከብዙ ያልተዘጋጁ ግቤቶች ይሻላሉ።','የቀኑን የትሬድ ገደብ አከብራለሁ፤ ተገቢ setup ካልተገኘ በእርጋታ እጠብቃለሁ።','ይህ ትሬድ ከእቅዴ ጋር ይስማማል?'],
-['በዜና ጊዜም በረጋ መንፈስ እና በዕቅድ እወስናለሁ።','የዜና ጊዜ ለጥንቃቄና ለዝግጅት የሚጠቅም ጊዜ ነው።','USD/EUR high-impact calendar አረጋግጣለሁ፤ የNEGUS የዜና no-trade መመሪያን እከተላለሁ።','የዜና ሁኔታውን በእቅዴ ውስጥ አካትቻለሁ?'],
-['በየቀኑ እማራለሁ፤ በየቀኑም እሻሻላለሁ።','የትሬድ መዝገቤ ጥንካሬዬንና የማሻሽለውን ነገር እንዳይ ይረዳኛል።','Setup፣ ስሜት፣ የእቅድ አፈጻጸም እና ውጤት እመዘግባለሁ።','ዛሬ ከትናንት የተሻለ ያደረግሁት ምንድን ነው?'],
-['ትክክለኛ ዳታን እመርጣለሁ፤ ጥራት ያለው ውሳኔ እወስናለሁ።','የተረጋገጠ ዳታ የተሻለ ትንተናና የተሻለ የአደጋ ቁጥጥር ይረዳል።','Exness quote እና closed candles አዲስና ትክክለኛ መሆናቸውን አረጋግጣለሁ፤ ካልሆነ WAIT እመርጣለሁ።','የምጠቀመው ዳታ ትክክለኛና ወቅታዊ ነው?'],
-['የአደጋና የሽልማት ሚዛንን በጥበብ እጠብቃለሁ።','በእቅድ የተመሠረተ የRisk/Reward ምርጫ የረጅም ጊዜ ዲሲፕሊንን ይደግፋል።','R:R ቢያንስ 1:2 መሆኑንና spread እቅዴን እንዳልቀየረ አረጋግጣለሁ።','የሚጠበቀው ሽልማት ከምወስደው አደጋ ጋር ይመጣጠናል?'],
-['አእምሮዬን አረጋጋለሁ፤ በግልጽ አስተሳሰብ እወስናለሁ።','የተረጋጋ አእምሮ የተሻለ ትንተናና ትዕግስት ይሰጠኛል።','ከትሬድ በፊት ሁኔታዬን እገምግማለሁ፤ ዝግጁ ስሆን ብቻ እቀጥላለሁ።','አሁን በጸጥታና በግልጽ አስተሳሰብ እወስናለሁ?'],
-['የራሴን ጥራት ያለው እድል በትዕግስት እመርጣለሁ።','ጥራት ያለው ምርጫ የእቅዴን ዋጋ ይጠብቃል።','A-grade setup መስፈርቶቼን አረጋግጣለሁ፤ የማይሟላውን በእርጋታ እተዋለሁ።','ይህ እድል የራሴን መስፈርት ያሟላል?'],
-['በዲሲፕሊን የምያሳልፈው ቀን የስኬቴ አካል ነው።','ስኬት በአንድ ቀን ትርፍ ብቻ አይለካም፤ የእቅድ ታማኝነትም ዋጋ አለው።','setup ካልተገኘ ቀኑን በጥሩ ግምገማና በቀጣይ ቀን ዝግጅት እጨርሳለሁ።','ዛሬ የራሴን የትሬዲንግ ህጎች በታማኝነት ጠብቄያለሁ?']
-];
-const NEGUS_DAILY_BOOK_NOTES=["ይህን አስታውስ፦ አንድ ትሬድ ብቻ የስርዓትህን ዋጋ አይወስንም። የሚያስፈልገው ተመሳሳይ ጥቅም ያለውን setup በተደጋጋሚ በህግ መፈጸም ነው።","አደጋን መቀበል ማለት ኪሳራ አይመጣም ብሎ መመኘት አይደለም። ቢመጣም እቅድህን ሳትጥስ መቀጠል መቻል ነው።","ገበያው ምን እንደሚያደርግ መቆጣጠር አትችልም፤ የምትቆጣጠረው የመግቢያህን መስፈርትና ምላሽህን ብቻ ነው።","FOMO ሲመጣ እራስህን አስታውስ፦ የሚቀጥለው እድል ሁልጊዜ ይኖራል። የተሟላ setup ካልሆነ መተው የተሻለ ውሳኔ ነው።","በጥሩ ሂደት የተገኘ ኪሳራ ከህግ በመጣስ ከተገኘ ትርፍ ይሻላል። የምትገነባው የረጅም ጊዜ ልማድ ነው።","ዲሲፕሊን ማለት ሁልጊዜ ጠንካራ መሆን አይደለም፤ ውሳኔህን ቀድመህ በህግ ማስቀመጥና ህጉን መከተል ነው።","ትርፍን በፍርሃት ቶሎ መዝጋትም ሆነ በስግብግብነት መውጫን መጣስ የእቅድ ጥራትን ያበላሻሉ።","ተመሳሳይ ህግን በብዙ ትሬዶች ላይ መፈጸም የራስ መተማመንን ያዳብራል። ውጤትን በአንድ ቀን ብቻ አትፍረድ።","ጆርናል ለማስታወስ ብቻ አይደለም፤ የሚደጋገሙ ስህተቶችንና የሚሰሩ ልማዶችን ለማየት ነው።","ስሜትህ ከፍ ብሎ ሲሆን አእምሮህ በገበያ ውስጥ ያልሆነ ነገር ሊያይ ይችላል። እረፍት መውሰድም የሙያ ውሳኔ ነው።","የማይገባበትን ጊዜ መለየት እንደ የሚገባበትን ጊዜ መለየት አስፈላጊ ነው። WAIT የዲሲፕሊን ምርጫ ነው።","ከልክ በላይ መጠን ከተጠቀምክ በዋጋ እንቅስቃሴ ሁሉ ላይ ስሜታዊ ትሆናለህ። መጠኑን ከአደጋ ገደብህ ጋር አስማማ።","ኪሳራን ለመመለስ በፍጥነት መግባት አዲስ ጥቅም አይፈጥርም። ትሬድ ለመክፈት አዲስና ግልጽ setup ያስፈልጋል።","ትሬድህን በሁለት መለኪያዎች ገምግም፦ የገንዘብ ውጤትና የህግ አፈጻጸም። አንዱ ሌላውን አይተካም።","በየቀኑ አንድ ባህሪ ማሻሻል በጊዜ ሂደት ጠንካራ ትሬደር ያደርግሃል። ፍጥነት ሳይሆን ተከታታይነት አስፈላጊ ነው።"];
-const NEGUS_DAILY_BOOK_SOURCES=["መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — የእድል አስተሳሰብ","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — አደጋን መቀበል","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — ያልተረጋገጠ ገበያ","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — የአእምሮ ልማዶች","መነሻ ሐሳብ፦ Tom Hougaard, Best Loser Wins — ኪሳራን መቋቋም","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — ዲሲፕሊን","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — የሚጠበቁ ውጤቶች","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — ተደጋጋሚ አፈጻጸም","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — ራስ-ግንዛቤ","መነሻ ሐሳብ፦ Mark Douglas, The Disciplined Trader — ስሜትን መቆጣጠር","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — መጠበቅ","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — የአደጋ መጠን","መነሻ ሐሳብ፦ Tom Hougaard, Best Loser Wins — ከኪሳራ በኋላ","መነሻ ሐሳብ፦ Mark Douglas, Trading in the Zone — ውጤትና ሂደት","መነሻ ሐሳብ፦ The Disciplined Trader & Best Loser Wins — ተከታታይ እድገት"];
-const NEGUS_DAILY_QUOTES=[
-{text:'“ትዕግሥተኛ ሰው ከኃያል ይልቃል፤ መንፈሱን የሚገዛም ከከተማ አሸናፊ ይበልጣል።”',source:'መጽሐፈ ምሳሌ 16፥32 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“የታጋሽ ሰው ጥበብ ትዕግሥትን ታፈራለች።”',source:'መጽሐፈ ምሳሌ 19፥11 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“ለመስማት ፈጣን፣ ለመናገር ዘገምተኛ፣ ለቁጣም ዘገምተኛ ሁኑ።”',source:'ያዕቆብ 1፥19 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“የነገር መጨረሻ ከመጀመሪያው ይሻላል፤ ትዕግሥትም ከትዕቢት ይበልጣል።”',source:'መክብብ 7፥8 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“የትጉህ ሰው ዕቅድ ወደ ብልጽግና ይመራል፤ መቸኮል ግን ወደ ድህነት።”',source:'መጽሐፈ ምሳሌ 21፥5 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“ሰው ከመጀመሩ በፊት ወጪውን ይቆጥራል።”',source:'ሉቃስ 14፥28 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“ራሱን የማይገዛ ሰው ቅጥር እንደፈረሰባት ከተማ ነው።”',source:'መጽሐፈ ምሳሌ 25፥28 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“በትዕግሥት መንፈስ መሆን ከትዕቢት ይሻላል።”',source:'መክብብ 7፥8 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“መልካም ሥራ ከመሥራት አንታክት፤ በጊዜው እናጭዳለን።”',source:'ገላትያ 6፥9 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“በውድድር የሚሳተፍ ሁሉ በሁሉ ነገር ራሱን ይገዛል።”',source:'1ኛ ቆሮንቶስ 9፥25 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“ጥበብ ያለው ሰው የመንጋውን ሁኔታ በጥንቃቄ ያውቃል።”',source:'መጽሐፈ ምሳሌ 27፥23 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“በጸሎትና በልመና ጥያቄያችሁን ሁሉ ለእግዚአብሔር አቅርቡ።”',source:'ፊልጵስዩስ 4፥6 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“በምክር ዕቅድ ይጸናል፤ በጥበብም ጦርነት ይደረጋል።”',source:'መጽሐፈ ምሳሌ 20፥18 · የአማርኛ ሐሳብ ትርጉም'},
-{text:'“ለእያንዳንዱ ነገር ጊዜ አለው።”',source:'መክብብ 3፥1 · የአማርኛ ሐሳብ ትርጉም'}
-];;
-function negusRenderDailyPsychology(){
- const now=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Addis_Ababa',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now),get=k=>parts.find(p=>p.type===k)?.value||'0';
- const [y,m,d]=[get('year'),get('month'),get('day')].map(Number),n=Math.floor(Date.UTC(y,m-1,d)/86400000),idx=((n%NEGUS_DAILY_PSYCHOLOGY.length)+NEGUS_DAILY_PSYCHOLOGY.length)%NEGUS_DAILY_PSYCHOLOGY.length,v=NEGUS_DAILY_PSYCHOLOGY[idx];
- const put=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;};
- const scenarios=[
- 'EUR/USD በM5 ላይ በፍጥነት ከፍ ብሎ ከዚያ ወደ ታች ተመለሰ። ያለ የH1 መዋቅርና የM15 ማረጋገጫ በመቸኮል BUY አትግባ። የተዘጋውን candle ጠብቅ፤ ማስረጃ ካልተሟላ WAIT በል።',
- 'ዋጋው የተተወውን የመግቢያ ደረጃ ከአለፈ በኋላ መከታተል አትጀምር። የሚቀጥለውን retest ጠብቅ፤ ካልተመለሰ ያ እድል አልፏል ብለህ ተወው።',
- 'ትሬድህ SL ከተመታ በኋላ ወዲያውኑ ተመልሰህ ለመግባት አትጣደፍ። አዲስ setup፣ አዲስ ማስረጃና አዲስ የአደጋ ስሌት እስኪኖር ተወው።',
- 'የዜና ልቀት ሲቃረብ ስርጭት (spread) ሊሰፋና ዋጋ በፍጥነት ሊንቀሳቀስ ይችላል። የቀን መቁጠሪያውን አረጋግጥ፤ የNO TRADE መመሪያን አክብር።',
- 'ሁለት የተለያዩ የጊዜ ክፍሎች አቅጣጫ ካልተስማሙ አንዱን በግድ አትምረጥ። D1/H4 እና H1/M15 እስኪጣጣሙ ድረስ WAIT በል።',
- 'ትንሽ ትርፍ ካየህ በፍርሃት እቅድህን ቀይረህ ቶሎ አትውጣ። ከመግባት በፊት የወጪ ደንብህን ጻፍና በእሱ መሠረት ተመራ።',
- 'የቀኑ ኪሳራ ገደብ ከደረሰ በኋላ የጠፋውን ለመመለስ ሌላ ትሬድ አትክፈት። ለዛሬ ቆም፤ መዝገብህን አዘጋጅና ነገ በአዲስ አእምሮ ተመለስ።',
- 'የተሳካ ትሬድ ከተዘጋ በኋላ የስኬት ስሜት በሚቀጥለው ግቤት ላይ እንዳያሳስትህ ተጠንቀቅ። ቀጣዩም ትሬድ በተመሳሳይ checklist መፈተሽ አለበት።',
- 'የሚታየው ዳታ የቆየ፣ የተቋረጠ ወይም የተቃረነ ከሆነ ከግምት ጋር አትግባ። DATA QUALITY ERROR — WAIT ብለህ እስኪረጋገጥ ጠብቅ።',
- 'የተለመደ የገበያ ሁኔታ ከሌለ የራስህን የsetup ደንብ አትቀይር። የማይገባ ገበያን መተው የሙያ ችሎታ ነው።',
- 'ትሬድ ከመክፈትህ በፊት SL እና የሚጠበቀው ትርፍ አስላ። R:R ከ1:2 በታች ከሆነ ወይም spread ጥቅሙን ካበላሸ አትግባ።',
- 'ከገበያ በፊት በጭንቀት ወይም በቁጣ ከሆንክ ትንተናህን ለጊዜው አቁም። ትንፋሽህን አረጋጋ፣ ውሃ ጠጣ፣ ከዚያ በኋላ ዝግጁነትህን ገምግም።',
- 'የትሬድ ውጤትህን ብቻ ሳይሆን ሂደትህንም ገምግም። በህግ የተፈጸመ ኪሳራ ከህግ የወጣ ትርፍ የተሻለ የሙያ ልምድ ሊሆን ይችላል።',
- 'በቀኑ መጨረሻ አንድ ስህተትና አንድ ጥሩ ልማድ ጻፍ። ነገ የምታሻሽለውን አንድ ተግባር ብቻ ምረጥ።'
- ];
- const life=[
- 'ሾፌር መድረሻውን ስለሚያውቅ በየመንገድ ማዕዘኑ አይቸኩልም። እንዲሁም ትሬደር የራሱን መስፈርት አውቆ የሚገባበትን ጊዜ ይጠብቃል።',
- 'ገበሬ ዘር ከዘራ በኋላ በየሰዓቱ አይቆፍረውም፤ ጊዜና ሁኔታ ይሰጠዋል። የትሬድ ዕቅድም ትዕግስትና ተከታታይ አፈጻጸም ይፈልጋል።',
- 'ተማሪ ከፈተና በኋላ ስህተቱን ይመለከታል እንጂ ወረቀቱን አይቀደድም። እንዲሁ ትሬድ ከተዘጋ በኋላ ውጤቱን በጸጥታ ተንትን።',
- 'በንግድ ሥራ ላይ የዕለት ገቢ ሲቀንስ ነጋዴ ያለ ስሌት እቃ አይገዛም። በትሬዲንግም ኪሳራን ለመመለስ በችኮላ አትግባ።',
- 'ግንበኛ መሠረትን ሳያረጋግጥ ግድግዳ አይገነባም። ትሬደርም D1/H4 እና H1 መዋቅርን ሳያረጋግጥ በM5 ላይ ብቻ ውሳኔ አይወስንም።'
- ];
- const quote=NEGUS_DAILY_QUOTES[idx%NEGUS_DAILY_QUOTES.length],book=NEGUS_DAILY_BOOK_SOURCES[idx%NEGUS_DAILY_BOOK_SOURCES.length];
- put('psychologyDate',new Intl.DateTimeFormat('am-ET',{timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(now)+' · የ15 ቀን የሥልጠና ዑደት '+(idx+1)+'/'+NEGUS_DAILY_PSYCHOLOGY.length);
- put('psychologyQuote',quote.text);put('psychologyQuoteSource',quote.source);put('psychologyPrinciple',v[0]+'\n\n'+v[1]);
- put('psychologyWhy',[
- '1. የዛሬ ዋና መርህ፦ '+v[0],
- '2. ይህ ለምን አስፈለገ?፦ '+v[1]+' በForex ውስጥ ብዙ ጊዜ ችግሩ የገበያው እንቅስቃሴ ሳይሆን ትሬደሩ ለእሱ የሚሰጠው ስሜታዊ ምላሽ ነው።',
- '3. የሥነ-ልቦና ወጥመድ፦ FOMO ሲነሳ ዋጋው እየሄደ ስለሆነ አሁኑኑ መግባት እንዳለብህ ይሰማሃል። ይህ ስሜት ግን የገበያ ማስረጃ አይደለም። የተዘጋ የcandle ማረጋገጫና የእቅድህ መስፈርት ካልተሟላ አትግባ።',
- '4. በEUR/USD የሚታይ ሁኔታ፦ '+scenarios[idx%scenarios.length],
- '5. ትክክለኛ የአስተሳሰብ ለውጥ፦ “ይህን እድል ካጣሁ ምን ይሆናል?” ከማለት ይልቅ “ይህ setup የእቅዴን ሁሉንም መስፈርት አሟልቷል?” ብለህ ጠይቅ። የሚቀጥለው እድል ሊኖር ይችላል፤ ካፒታልህን ግን በችኮላ አታጋልጥ።',
- '6. ከመግባት በፊት የምትከተለው ሂደት፦ D1/H4 አቅጣጫን አረጋግጥ፤ H1 መዋቅርን ተመልከት፤ M15 ላይ የsetup ማስረጃ ፈልግ፤ M5 ላይ የተዘጋ candle እና ግልጽ trigger ጠብቅ። አንዱ ካልተሟላ WAIT በል።',
- '7. ከገባህ በኋላ የስሜት ቁጥጥር፦ Stop Lossን በፍርሃት አታስወግድ፤ ኪሳራን ለመደበቅ lot size አትጨምር፤ ትርፍ ሲታይም በስግብግብነት የወጪ ደንብህን አትጣስ። የትሬድ እቅድህ ከገባህ በፊት መወሰን አለበት።',
- '8. ከኪሳራ በኋላ፦ ወዲያውኑ የጠፋውን ለመመለስ አትግባ። እረፍት ውሰድ፤ የተፈጸመውን በጆርናል ጻፍ፤ አዲስ setup እና አዲስ ማስረጃ ካልተፈጠረ አትመለስ። የዕለቱ ኪሳራ ገደብ ከደረሰ ለዛሬ ትሬዲንግን አቁም።',
- '9. የአደጋ ጥበቃ፦ ከመግባት በፊት lot size፣ Stop Loss፣ spread፣ margin፣ ኮሚሽን እና የዕለቱ loss limit አረጋግጥ። R:R ቢያንስ 1:2 ካልሆነ ወይም የአነስተኛ lot አደጋ ከእቅድህ በላይ ከሆነ ትሬዱን ተወው።',
- '10. የሕይወት ምሳሌ፦ '+life[idx%life.length]+' በተመሳሳይ መንገድ ትሬደር ውጤትን በግድ አያፋጥንም፤ የሚቆጣጠረውን ሂደት በትዕግስት ይፈጽማል።',
- '11. ከመጽሐፍ የምንወስደው ትምህርት፦ '+NEGUS_DAILY_BOOK_NOTES[idx%NEGUS_DAILY_BOOK_NOTES.length]+' ይህ የሐሳብ ማጠቃለያ ነው፤ የመጽሐፉ ቃል በቃል ጥቅስ አይደለም።',
- '12. መንፈሳዊ ምክር፦ በጸሎት ልብህን አረጋጋ፤ በትዕግሥት አስብ፤ በጥበብ ወስን። የማታውቀውን እንደምታውቅ አትቁጠር፤ የማይታወቀውን በትህትና WAIT በል።',
- '13. የዛሬ ልምምድ፦ ከገበያ በፊት ስሜትህን ከ1–10 ጻፍ፤ ሦስት የሚደግፉ ማስረጃዎችን ጥቀስ፤ የሚያፈርሱትን ማስረጃዎችም ጻፍ፤ SL፣ lot size እና R:R አስላ፤ የተሟላ setup ከሌለ በገበያው ውጭ ቆይ።',
- '14. የራስ ግምገማ፦ ዛሬ በFOMO ተነሳስቼ ነበር? ኪሳራን ለመመለስ ፈልጌ ነበር? የእቅዴን ህጎች ጠብቄያለሁ? ከዛሬ የማሻሽለው አንድ ባህሪ ምንድን ነው?',
- '15. የዛሬ ማረጋገጫ፦ በጥበብና በትዕግስት እወስናለሁ፤ በማስረጃ እመራለሁ፤ ካፒታሌን እጠብቃለሁ፤ ያልተሟላ setupን በእርጋታ እተዋለሁ።'
- ].join('\\n\\n'));
- put('psychologyBookSource',book);put('psychologyLife',life[idx%life.length]);put('psychologySpiritual','የመጽሐፈ ምሳሌ 16፥32 ያስታውሰናል፦ ትዕግሥትና ራስን መግዛት ከችኮላ ይልቃሉ። ከውሳኔ በፊት ጸልይ፣ ልብህን አረጋጋ፣ እውነተኛ ማስረጃን ተከተል።');put('psychologyBookLesson',NEGUS_DAILY_BOOK_NOTES[idx%NEGUS_DAILY_BOOK_NOTES.length]);put('psychologyExercise','ዛሬ የሚከተሉትን ፈጽም፦ 1) የስሜትህን መጠን ከ1–10 ጻፍ። 2) ከመግባት በፊት ሦስት የሚደግፉ ማስረጃዎችን ጥቀስ። 3) SL፣ spread፣ lot size እና R:R አስላ። 4) ማስረጃ ካልተሟላ WAIT በል። 5) በቀኑ መጨረሻ ሂደትህን ገምግም።');put('psychologyAction','1) ከገበያ በፊት የስሜትህን መጠን ከ1–10 ጻፍ። 2) D1/H4 → H1 → M15 → M5 ማረጋገጫን ተከተል። 3) የተሟላ setup ካልተገኘ NO TRADE በል። 4) ከትሬድ በኋላ ህግህን ተከትለህ እንደነበር በጆርናል መዝግብ።');put('psychologyCheck','ለምን እገባለሁ? ማስረጃዬ ምንድን ነው? የምቀበለው ኪሳራ ስንት ነው? አሁን ባልገባ ምን ይሆናል? የዛሬ ውሳኔዬ በዲሲፕሊን የተመራ ነው?');
+let negusDailyPsychologyPromise = null;
+const NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY = 'negus_daily_psychology_cache_v2';
+const NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY = 'negus_daily_psychology_topics_v2';
+
+function negusEthiopiaDateKey(date = new Date()) {
+ const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Addis_Ababa',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+ const get = key => parts.find(part => part.type === key)?.value || '00';
+ return get('year') + '-' + get('month') + '-' + get('day');
+}
+
+function negusRenderGeneratedPsychology(lesson, day) {
+ const put = (id, value) => {
+  const element = document.getElementById(id);
+  if (element) element.textContent = String(value || '');
+ };
+ const dateLabel = new Intl.DateTimeFormat('am-ET', {timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(new Date());
+ put('psychologyDate', dateLabel + ' · ' + lesson.title + ' · በAI የተፈጠረ');
+ put('psychologyQuote', lesson.quote);
+ put('psychologyQuoteSource', lesson.quoteSource);
+ put('psychologyPrinciple', lesson.principle);
+ put('psychologyBookSource', lesson.bookSource);
+ const sections = Array.isArray(lesson.sections) ? lesson.sections : [];
+ put('psychologyWhy', sections.map((section, index) => (index + 1) + '. ' + section.heading + '\\n' + section.content).join('\\n\\n'));
+ put('psychologyAction', lesson.action);
+ put('psychologyCheck', lesson.selfReview);
+ put('psychologyExercise', lesson.exercise);
+ put('psychologySpiritual', lesson.spiritual);
+ put('psychologyLife', lesson.lifeExample);
+ put('psychologyBookLesson', lesson.bookLesson);
+ const status = document.getElementById('psychologyStatus');
+ if (status) status.textContent = 'የዛሬው አዲስ ሥልጠና በGemini AI ተፈጥሯል። ቀን: ' + day + ' · በዚህ ቀን ደግሞ እንዳይመነጭ በዚህ መሣሪያ ላይ ተቀምጧል።';
+ const retry = document.getElementById('psychologyRetry');
+ if (retry) retry.hidden = true;
+}
+
+async function negusRenderDailyPsychology(retry = false) {
+ if (negusDailyPsychologyPromise) return negusDailyPsychologyPromise;
+ const day = negusEthiopiaDateKey();
+ let cached = null;
+ try { cached = JSON.parse(localStorage.getItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY) || 'null'); } catch (_) {}
+ if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 10) {
+  negusRenderGeneratedPsychology(cached.lesson, day);
+  return;
+ }
+
+ const status = document.getElementById('psychologyStatus');
+ const retryButton = document.getElementById('psychologyRetry');
+ if (status) status.textContent = 'Gemini AI ለዛሬ አዲስና የተለየ 10–15 ደቂቃ ሥልጠና እያመነጨ ነው…';
+ if (retryButton) { retryButton.hidden = true; retryButton.disabled = true; }
+
+ negusDailyPsychologyPromise = (async () => {
+  try {
+   let previousTopics = [];
+   try { previousTopics = JSON.parse(localStorage.getItem(NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY) || '[]'); } catch (_) {}
+   if (!Array.isArray(previousTopics)) previousTopics = [];
+   const headers = await negusAuthHeaders({'Content-Type':'application/json'});
+   const response = await fetch('https://negus-ai-assistant.vercel.app/api/psychology/daily', {
+    method: 'POST',
+    headers,
+    cache: 'no-store',
+    body: JSON.stringify({day, previousTopics: previousTopics.slice(-30)})
+   });
+   const data = await response.json().catch(() => ({}));
+   if (!response.ok || data.ok !== true || !data.lesson) {
+    throw new Error(data.error || ('AI service returned HTTP ' + response.status));
+   }
+   const lesson = data.lesson;
+   if (!Array.isArray(lesson.sections) || lesson.sections.length < 10) {
+    throw new Error('የAI ሥልጠናው ሙሉ አልተመለሰም።');
+   }
+   localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini'}));
+   const nextTopics = [...previousTopics.filter(item => item !== lesson.title), lesson.title].slice(-30);
+   localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY, JSON.stringify(nextTopics));
+   negusRenderGeneratedPsychology(lesson, day);
+  } catch (error) {
+   if (status) status.textContent = 'ሥልጠናው አልተመነጨም፦ ' + (error?.message || 'Unknown error') + ' · Internet እና NEGUS PIN session አረጋግጥ።';
+   if (retryButton) { retryButton.hidden = false; retryButton.disabled = false; }
+  } finally {
+   negusDailyPsychologyPromise = null;
+  }
+ })();
+ return negusDailyPsychologyPromise;
 }
 
 
