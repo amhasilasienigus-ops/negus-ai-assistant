@@ -3100,7 +3100,7 @@ async function negusRenderDailyPsychology(retry = false) {
  const day = negusEthiopiaDateKey();
  let cached = null;
  try { cached = JSON.parse(localStorage.getItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY) || 'null'); } catch (_) {}
- if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 12 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 4500) {
+ if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 12 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 3600) {
   negusRenderGeneratedPsychology(cached.lesson, day);
   return;
  }
@@ -3127,7 +3127,7 @@ async function negusRenderDailyPsychology(retry = false) {
     throw new Error(data.error || ('AI service returned HTTP ' + response.status));
    }
    const lesson = data.lesson;
-   if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 4500) {
+   if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 3600) {
     throw new Error('የAI ሥልጠናው 12 ዝርዝር ክፍሎችና በቂ ይዘት አልያዘም። Retry ተጫን።');
    }
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini'}));
