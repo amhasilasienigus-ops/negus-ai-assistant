@@ -1226,6 +1226,9 @@ nalysis · All Timeframes</h3>
  
 <script>
 
+// Initialize daily psychology request state before any startup callback can reference it.
+var negusDailyPsychologyPromise = null;
+
 // Initialize market endpoint before any startup callbacks can request a refresh.
 const MARKET_API='/api/exness/market-data';
 // Initialize chart state before any market refresh or page callback can reference it.
@@ -3057,7 +3060,7 @@ setInterval(negusUpdateNewsCountdowns,15000);
 
 
 /* NEGUS DAILY TRADING PSYCHOLOGY — offline date rotation */
-let negusDailyPsychologyPromise = null;
+// Request state is initialized at the top of this script to prevent temporal-dead-zone errors.
 const NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY = 'negus_daily_psychology_cache_v3';
 const NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY = 'negus_daily_psychology_topics_v3';
 
