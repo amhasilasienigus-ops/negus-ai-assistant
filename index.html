@@ -3130,7 +3130,8 @@ async function negusRenderDailyPsychology(retry = false) {
     throw new Error('የAI ሥልጠናው ሙሉ አልተመለሰም።');
    }
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini'}));
-   const topicFingerprint = lesson.title + ' — ' + lesson.sections.slice(0, 5).map(section => section.heading).join(' / ');\n   const nextTopics = [...previousTopics.filter(item => item !== topicFingerprint), topicFingerprint].slice(-30);
+   const topicFingerprint = lesson.title + ' — ' + lesson.sections.slice(0, 5).map(section => section.heading).join(' / ');
+   const nextTopics = [...previousTopics.filter(item => item !== topicFingerprint), topicFingerprint].slice(-30);
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY, JSON.stringify(nextTopics));
    negusRenderGeneratedPsychology(lesson, day);
   } catch (error) {
