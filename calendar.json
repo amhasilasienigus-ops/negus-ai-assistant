@@ -271,11 +271,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-08T07:49:38Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Italian Bank Holiday",
@@ -296,7 +292,7 @@
   {
     "title": "10-y Bond Auction",
     "country": "GBP",
-    "date": "2026-12-08T05:33:00-05:00",
+    "date": "2026-12-08T05:02:00-05:00",
     "impact": "Low",
     "forecast": "",
     "previous": "5.27|3.4"
@@ -307,12 +303,15 @@
     "date": "2026-12-08T06:00:00-05:00",
     "impact": "Low",
     "forecast": "98.0",
-    "previous": "97.8",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "97.8"
+  },
+  {
+    "title": "ADP Weekly Employment Change",
+    "country": "USD",
+    "date": "2026-12-08T08:14:00-05:00",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "21.0K"
   },
   {
     "title": "ADP Weekly Employment Change",
@@ -320,15 +319,7 @@
     "date": "2026-12-08T08:15:00-05:00",
     "impact": "Low",
     "forecast": "",
-    "previous": ""
-  },
-  {
-    "title": "ADP Weekly Employment Change",
-    "country": "USD",
-    "date": "2026-12-08T08:16:00-05:00",
-    "impact": "Low",
-    "forecast": "",
-    "previous": "21.0K"
+    "previous": "16.5K"
   },
   {
     "title": "Trade Balance",
@@ -344,12 +335,7 @@
     "date": "2026-12-08T08:30:00-05:00",
     "impact": "Low",
     "forecast": "4.5%",
-    "previous": "3.6%",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "3.6%"
   },
   {
     "title": "Revised Unit Labor Costs q/q",
@@ -357,12 +343,7 @@
     "date": "2026-12-08T08:30:00-05:00",
     "impact": "Low",
     "forecast": "-1.4%",
-    "previous": "-0.7%",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "-0.7%"
   },
   {
     "title": "Trade Balance",
@@ -370,12 +351,15 @@
     "date": "2026-12-08T08:30:00-05:00",
     "impact": "Low",
     "forecast": "-119.3B",
-    "previous": "-105.0B",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "-105.0B"
+  },
+  {
+    "title": "Treasury Sec Bessent Speaks",
+    "country": "USD",
+    "date": "2026-12-08T09:30:00-05:00",
+    "impact": "Medium",
+    "forecast": "",
+    "previous": ""
   },
   {
     "title": "10-y Bond Auction",
@@ -467,7 +451,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
+    "resultsLastUpdatedAt": "2026-12-08T19:49:23Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -480,7 +464,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
+    "resultsLastUpdatedAt": "2026-12-08T19:49:23Z",
     "resultsProviderConfidence": "single_source"
   },
   {
@@ -517,7 +501,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
+    "resultsLastUpdatedAt": "2026-12-08T19:49:23Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -541,7 +525,7 @@
     "country": "USD",
     "date": "2026-12-09T10:30:00-05:00",
     "impact": "Low",
-    "forecast": "",
+    "forecast": "1.5M",
     "previous": "3.3M"
   },
   {
@@ -570,7 +554,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
+    "resultsLastUpdatedAt": "2026-12-08T19:49:23Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -591,7 +575,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
+    "resultsLastUpdatedAt": "2026-12-08T19:49:23Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -740,7 +724,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-08T07:49:38Z",
+    "resultsLastUpdatedAt": "2026-12-08T19:49:23Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
