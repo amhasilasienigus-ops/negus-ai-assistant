@@ -2933,7 +2933,7 @@ async function refreshEconomicNews(){
 }
 
 
-refreshEconomicNews();setInterval(refreshEconomicNews,NEWS_REFRESH_MS);startLiveUpdates();
+try{refreshEconomicNews();}catch(error){console.error('NEGUS calendar startup failed:',error);}try{setInterval(refreshEconomicNews,NEWS_REFRESH_MS);}catch(error){console.error('NEGUS calendar timer failed:',error);}try{startLiveUpdates();}catch(error){console.error('NEGUS live-market startup failed:',error);}
  
 
 
