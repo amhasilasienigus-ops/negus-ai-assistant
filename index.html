@@ -3070,13 +3070,13 @@ function negusEthiopiaDateKey(date = new Date()) {
  return get('year') + '-' + get('month') + '-' + get('day');
 }
 
-function negusRenderGeneratedPsychology(lesson, day) {
+function negusRenderGeneratedPsychology(lesson, day, isFallback = false) {
  const put = (id, value) => {
   const element = document.getElementById(id);
   if (element) element.textContent = String(value || '');
  };
  const dateLabel = new Intl.DateTimeFormat('am-ET', {timeZone:'Africa/Addis_Ababa',dateStyle:'full'}).format(new Date());
- put('psychologyDate', dateLabel + ' · ' + lesson.title + ' · በAI የተፈጠረ');
+ put('psychologyDate', dateLabel + ' · ' + lesson.title + (isFallback ? ' · በNEGUS የተዘጋጀ' : ' · በAI የተፈጠረ'));
  put('psychologyQuote', lesson.quote);
  put('psychologyQuoteSource', lesson.quoteSource);
  put('psychologyPrinciple', lesson.principle);
@@ -3090,7 +3090,7 @@ function negusRenderGeneratedPsychology(lesson, day) {
  put('psychologyLife', lesson.lifeExample);
  put('psychologyBookLesson', lesson.bookLesson);
  const status = document.getElementById('psychologyStatus');
- if (status) status.textContent = 'የዛሬው አዲስ ሥልጠና በGemini AI ተፈጥሯል። ቀን: ' + day + ' · በዚህ ቀን ደግሞ እንዳይመነጭ በዚህ መሣሪያ ላይ ተቀምጧል።';
+ if (status) status.textContent = (isFallback ? 'Gemini AI አሁን ሊገኝ ስላልቻለ የNEGUS የተዘጋጀ ሙሉ ሥልጠና ታይቷል።' : 'የዛሬው አዲስ ሥልጠና በGemini AI ተፈጥሯል።') + ' ቀን: ' + day + ' · በዚህ ቀን ደግሞ እንዳይመነጭ በዚህ መሣሪያ ላይ ተቀምጧል።';
  const retry = document.getElementById('psychologyRetry');
  if (retry) retry.hidden = true;
 }
@@ -3101,7 +3101,7 @@ async function negusRenderDailyPsychology(retry = false) {
  let cached = null;
  try { cached = JSON.parse(localStorage.getItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY) || 'null'); } catch (_) {}
  if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 12 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 2400) {
-  negusRenderGeneratedPsychology(cached.lesson, day);
+  negusRenderGeneratedPsychology(cached.lesson, day, cached.fallback === true);
   return;
  }
 
@@ -3130,11 +3130,11 @@ async function negusRenderDailyPsychology(retry = false) {
    if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 2400) {
     throw new Error('የAI ሥልጠናው 12 ዝርዝር ክፍሎችና በቂ ይዘት አልያዘም። Retry ተጫን።');
    }
-   localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini'}));
+   localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini', fallback:data.fallback === true}));
    const topicFingerprint = lesson.title + ' — ' + lesson.sections.slice(0, 5).map(section => section.heading).join(' / ');
    const nextTopics = [...previousTopics.filter(item => item !== topicFingerprint), topicFingerprint].slice(-30);
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY, JSON.stringify(nextTopics));
-   negusRenderGeneratedPsychology(lesson, day);
+   negusRenderGeneratedPsychology(lesson, day, data.fallback === true);
   } catch (error) {
    if (status) status.textContent = 'ሥልጠናው አልተመነጨም፦ ' + (error?.message || 'Unknown error') + ' · Internet እና NEGUS PIN session አረጋግጥ።';
    if (retryButton) { retryButton.hidden = false; retryButton.disabled = false; }
