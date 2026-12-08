@@ -103,7 +103,9 @@ module.exports = async function handler(req, res) {
   const auth = await requireNegusAuth(req);
   if (!auth.ok) return res.status(auth.status).json({ error: auth.error });
 
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  // Reuse the same Gemini credential already used by NEGUS AI Chat.
+  // OPENAI_API_KEY is the existing Vercel variable name for this Gemini key.
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.OPENAI_API_KEY;
   if (!apiKey) return res.status(503).json({ error: 'Gemini API key is not configured on the server.' });
 
   try {
