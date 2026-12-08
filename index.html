@@ -1239,7 +1239,7 @@ function negusSaveAuthSession(x){negusAuthSession=x;localStorage.setItem(NEGUS_A
 function negusUpdateAuthStatus(){const card=document.getElementById('negusAuthCard'),e=document.getElementById('negusAuthStatus'),signed=!!(negusAuthSession?.session_token&&Number(negusAuthSession.expires_at)>Math.floor(Date.now()/1000));if(card){card.querySelectorAll('label,input,button').forEach(el=>{const signOut=el.tagName==='BUTTON'&&/negusSignOut/.test(el.getAttribute('onclick')||'');el.style.display=signed?(signOut?'inline-flex':'none'):(signOut?'none':'');});card.style.padding=signed?'8px 12px':'';card.style.margin=signed?'6px 14px':'14px';}if(e)e.textContent=signed?'SIGNED IN — session saved on this device · Sign Out ሲደረግ ብቻ ይወጣል':'NOT SIGNED IN — የNEGUS PIN አስገባ።';}
 // Apply saved sign-in state immediately; do not wait for DOMContentLoaded.
 negusUpdateAuthStatus();
-async function negusPinSignIn(){const pin=document.getElementById('negusAuthPin')?.value||'',e=document.getElementById('negusAuthStatus');if(!pin){e.textContent='NEGUS PIN አስገባ።';return;}e.textContent='Signing in securely…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',pin})}),d=await r.json();if(!r.ok||!d.session_token)throw Error(d.error||'PIN ትክክል አይደለም።');negusSaveAuthSession({session_token:d.session_token,expires_at:d.expires_at});const f=document.getElementById('negusAuthPin');if(f)f.value='';e.textContent='SIGNED IN — this device is authorized.';}catch(x){e.textContent='FAILED — '+x.message;}}
+async function negusPinSignIn(){const pin=document.getElementById('negusAuthPin')?.value||'',e=document.getElementById('negusAuthStatus');if(!pin){e.textContent='NEGUS PIN አስገባ።';return;}e.textContent='Signing in securely…';try{const r=await fetch(NEGUS_AUTH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',pin})}),d=await r.json();if(!r.ok||!d.session_token)throw Error(d.error||'PIN ትክክል አይደለም።');negusSaveAuthSession({session_token:d.session_token,expires_at:d.expires_at});const f=document.getElementById('negusAuthPin');if(f)f.value='';e.textContent='SIGNED IN — this device is authorized.';const activePsychology=document.getElementById('psychology');if(activePsychology?.classList.contains('active'))setTimeout(()=>negusRenderDailyPsychology(),0);}catch(x){e.textContent='FAILED — '+x.message;}}
 async function negusGetAccessToken(){if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){negusSignOut();throw Error('NEGUS session expired. Enter your PIN again.');}return negusAuthSession.session_token;}
 async function negusAuthHeaders(extra={}){return {...extra,Authorization:'Bearer '+await negusGetAccessToken()};}
 let exnessAuthSession=null;
@@ -1264,7 +1264,7 @@ function showPage(id,btn){
  
  btn.classList.add('active');
  
- if(id==='psychology')negusRenderDailyPsychology();
+ if(id==='psychology'){const status=document.getElementById('psychologyStatus');if(!negusAuthSession?.session_token||Number(negusAuthSession.expires_at)<=Math.floor(Date.now()/1000)){if(status)status.textContent='የNEGUS ክፍለ-ጊዜ አልተረጋገጠም። በNEGUS PIN ግባ።';}else{if(status)status.textContent='Gemini AI ለዛሬ አዲስ ሥልጠና እያመነጨ ነው…';negusRenderDailyPsychology().catch(error=>{if(status)status.textContent='ሥልጠናው አልተመነጨም፦ '+(error?.message||'Unknown error');});}}
  if(id==='performance')renderPerformance();
  if(id==='fundamentals')negusRefreshFundamentals();
  if(id==='analysis')setTimeout(()=>refreshLiveMarket(),0);
@@ -3023,7 +3023,7 @@ function negusRenderFundamentals(data){
  negusSetText('yield10yChange',y10&&Number.isFinite(Number(y10.changeBasisPoints))?'Change '+(y10.changeBasisPoints>0?'+':'')+y10.changeBasisPoints+' bp':'10Y change unavailable');
  negusSetText('yield5y',y5&&Number.isFinite(Number(y5.percent))?'5Y '+Number(y5.percent).toFixed(3)+'%':'5Y unavailable');
  negusSetText('yield5yChange',y5&&Number.isFinite(Number(y5.changeBasisPoints))?'Change '+(y5.changeBasisPoints>0?'+':'')+y5.changeBasisPoints+' bp':'5Y change unavailable');
- negusSetText('fundamentalUpdated',data?.generatedAt?'Updated '+data.generatedAt+' · '+(data.provider||'source unavailable'):'Snapshot timestamp unavailable');
+ const quality=data?.dataQuality||{};const failed=Array.isArray(quality.failedSymbols)?quality.failedSymbols.length:0;const freshPairs=Number(quality.successfulFxPairs||0);const dxyAge=Number.isFinite(Number(d?.ageSeconds))?Math.round(Number(d.ageSeconds)/60)+' min old':'age unavailable';negusSetText('fundamentalUpdated',data?.generatedAt?'Updated '+data.generatedAt+' · '+(data.provider||'source unavailable')+' · fresh FX pairs '+freshPairs+' · failed symbols '+failed+' · DXY '+dxyAge:'Snapshot timestamp unavailable');
  const upcoming=(newsEvents||[]).filter(e=>['USD','EUR'].includes(String(e.currency||'').toUpperCase())&&String(e.impact||'').toLowerCase()==='high').sort((a,b)=>a.time-b.time);
  const next=upcoming.find(e=>e.time>=Date.now()),released=upcoming.filter(e=>e.time<Date.now()).slice(-3).reverse();
  negusRenderFundamentalNews(upcoming,released);
@@ -3038,16 +3038,17 @@ function negusRenderFundamentals(data){
 }
 async function negusRefreshFundamentals(){
  if(negusFundamentalBusy)return;
- negusFundamentalBusy=true;const button=document.getElementById('fundamentalRefresh');if(button)button.disabled=true;
+ negusFundamentalBusy=true;const button=document.getElementById('fundamentalRefresh');if(button)button.disabled=true;negusSetText('fundamentalStatus','LOADING · VERIFYING SOURCES');
  try{
-  const response=await fetch(NEGUS_FUNDAMENTAL_API,{method:'GET',cache:'no-store'}),data=await response.json();
+  const response=await fetch(NEGUS_FUNDAMENTAL_API,{method:'GET',cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)}),data=await response.json();
   if(!response.ok)throw new Error(data?.error||'Fundamental data unavailable');
   window.negusFundamentalSnapshot=data;negusRenderFundamentals(data);
  }catch(error){
   window.negusFundamentalSnapshot={status:'unavailable',fundamentalBias:'WAIT',error:String(error?.message||error)};
-  negusSetText('fundamentalStatus','WAIT · DATA ERROR');negusSetText('fundamentalBias','WAIT');
+  negusRenderFundamentals(window.negusFundamentalSnapshot);negusSetText('fundamentalStatus','WAIT · DATA ERROR');negusSetText('fundamentalBias','WAIT');
+  negusSetText('eurStrength','UNAVAILABLE');negusSetText('eurStrengthMeta','No current verified EUR data');negusSetText('usdStrength','UNAVAILABLE');negusSetText('usdStrengthMeta','No current verified USD data');negusSetText('dxyValue','Unavailable');negusSetText('dxyChange','Change unavailable');negusSetText('dxyTime','No current verified DXY data');negusSetText('yield10y','10Y unavailable');negusSetText('yield10yChange','10Y change unavailable');negusSetText('yield5y','5Y unavailable');negusSetText('yield5yChange','5Y change unavailable');
   negusSetText('fundamentalConfluence','WAIT — Fundamental market data could not be verified. '+String(error?.message||error));
-  negusSetText('fundamentalUpdated','Refresh failed. No substitute or estimated data used.');
+  negusSetText('fundamentalUpdated','Refresh failed. Previous figures cleared; no substitute or estimated data used.');
  }finally{negusFundamentalBusy=false;if(button)button.disabled=false;}
 }
 
