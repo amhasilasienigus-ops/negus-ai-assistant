@@ -97,7 +97,7 @@ function buildDailyFallbackLesson(day, previousTopics = []) {
     ['ከዕለት ተዕለት ሕይወት የሚወሰድ ምሳሌ', 'አንድ ሰው ወደ ሩቅ ጉዞ ሲወጣ መንገዱን፣ የአየር ሁኔታን፣ ጊዜውንና የሚያስፈልገውን እቃ ቀድሞ ያዘጋጃል። መንገድ ላይ መዘግየት ቢኖር በቁጣ አይነዳም፤ በደህንነት እቅዱን ያስተካክላል ወይም ይቆማል። ትሬዲንግም እንዲሁ ነው፤ ገበያው እቅድህን ካልደገፈ ተወው። ካፒታልን ጠብቆ መቆየት ከያልተዘጋጀ ትሬድ ይበልጣል።' + core],
     ['የዛሬ ልምምድና ራስ-ግምገማ', 'ልምምድ፦ ከቻርት በፊት ስሜትህን ከ1–10 መዝን፤ D1/H4 አውድን ጻፍ፤ H1/M15 setup እና M5 የተዘጋ ማረጋገጫ ካልኖረ WAIT በል፤ SL፣ spread፣ net R:Rና የቀን ገደብ አረጋግጥ። በመጨረሻ ራስህን ጠይቅ፦ ማስረጃን ነው የተከተልኩት ወይስ ስሜትን? ምን አሻሽላለሁ?' + core]
   ];
-  const sections = blocks.map((item, index) => ({ heading: (index + 1) + '. ' + item[0], content: item[1] }));
+  const sections = blocks.map(item => ({ heading: item[0], content: item[1] }));
   return {
     title,
     quote:'የተሟላ ማስረጃን መጠበቅ ከችኮላ የበለጠ ጥንካሬ ነው።',
