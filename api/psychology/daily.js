@@ -168,4 +168,5 @@ Return valid JSON only, with exactly these string fields:
     });
   }
 };
-\nmodule.exports.config = { maxDuration: 60 };\n
+
+module.exports.config = { maxDuration: 60 };
