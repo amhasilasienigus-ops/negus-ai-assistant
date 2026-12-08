@@ -1234,7 +1234,7 @@ const MARKET_API='/api/exness/market-data';
 // Initialize chart state before any market refresh or page callback can reference it.
 let smartChart=null,smartCandleSeries=null,smartVolumeSeries=null,smartChartReady=false,smartChartResizeObserver=null,smartChartLastTF='',smartLivePriceLine=null,liveSignalDirection='WAIT';
 // Define timeframe configuration before any UI callback can trigger market refresh.
-const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',3600],['M30','M30',1800],['M15','M15',900],['M5','M5',300],['M1','M1',60]];
+const TF_CONFIG=[['D1','D1',86400],['H4','H4',14400],['H1','H1',2400],['M30','M30',1800],['M15','M15',900],['M5','M5',300],['M1','M1',60]];
 let newsEvents=[],newsCalendarState={status:'loading',message:'Calendar has not loaded'},newsFetchBusy=false,newsCalendarFetchedAt=null;
 const NEGUS_AUTH_SESSION_KEY='negus_pin_session_v1';const EXNESS_AUTH_SESSION_KEY='exness_pin_session_v1';const NEGUS_AUTH_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/auth';let negusAuthSession=null;
 try{negusAuthSession=JSON.parse(localStorage.getItem(NEGUS_AUTH_SESSION_KEY)||'null');}catch(_){}
@@ -3100,7 +3100,7 @@ async function negusRenderDailyPsychology(retry = false) {
  const day = negusEthiopiaDateKey();
  let cached = null;
  try { cached = JSON.parse(localStorage.getItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY) || 'null'); } catch (_) {}
- if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 12 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 3600) {
+ if (!retry && cached?.day === day && cached?.lesson?.sections?.length >= 12 && cached.lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) >= 2400) {
   negusRenderGeneratedPsychology(cached.lesson, day);
   return;
  }
@@ -3127,7 +3127,7 @@ async function negusRenderDailyPsychology(retry = false) {
     throw new Error(data.error || ('AI service returned HTTP ' + response.status));
    }
    const lesson = data.lesson;
-   if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 3600) {
+   if (!Array.isArray(lesson.sections) || lesson.sections.length < 12 || lesson.sections.reduce((sum, section) => sum + String(section?.content || '').length, 0) < 2400) {
     throw new Error('የAI ሥልጠናው 12 ዝርዝር ክፍሎችና በቂ ይዘት አልያዘም። Retry ተጫን።');
    }
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini'}));
