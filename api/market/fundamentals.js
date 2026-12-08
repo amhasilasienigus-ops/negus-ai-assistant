@@ -1,12 +1,17 @@
-const ALLOWED_ORIGIN = "https://amhasilasienigus-ops.github.io";
+const ALLOWED_ORIGINS = new Set([
+  "https://amhasilasienigus-ops.github.io",
+  "https://negus-ai-assistant.vercel.app",
+  "https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app"
+]);
 const CACHE_MS = 60_000;
 const FX_MAX_AGE_MS = 60 * 60 * 1000;
 const YIELD_MAX_AGE_MS = 36 * 60 * 60 * 1000;
 let cache = null;
 let cacheAt = 0;
 
-function setCors(res) {
-  res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+function setCors(req, res) {
+  const origin = req.headers.origin || "";
+  if (ALLOWED_ORIGINS.has(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -160,7 +165,7 @@ async function buildSnapshot() {
 }
 
 export default async function handler(req, res) {
-  setCors(res);
+  setCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
