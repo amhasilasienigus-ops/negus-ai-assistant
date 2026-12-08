@@ -1265,7 +1265,7 @@ function showPage(id,btn){
  
  btn.classList.add('active');
  
- if(id==='psychology')document.addEventListener('DOMContentLoaded',negusRenderDailyPsychology);
+ if(id==='psychology')negusRenderDailyPsychology();
  if(id==='performance')renderPerformance();
  if(id==='fundamentals')negusRefreshFundamentals();
  if(id==='analysis')setTimeout(()=>refreshLiveMarket(),0);
@@ -2940,7 +2940,7 @@ refreshEconomicNews();setInterval(refreshEconomicNews,NEWS_REFRESH_MS);startLive
 
 
 /* NEGUS AI Fundamental Intelligence · read-only market context */
-const NEGUS_FUNDAMENTAL_API='/api/market/fundamentals';
+const NEGUS_FUNDAMENTAL_API='https://negus-ai-assistant.vercel.app/api/market/fundamentals';
 window.negusFundamentalSnapshot=null;
 let negusFundamentalBusy=false;
 function negusSetText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
