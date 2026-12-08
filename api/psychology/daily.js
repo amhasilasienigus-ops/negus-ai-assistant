@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = new Set([
   'https://negus-ai-assistant-git-feature-single-pin-session-auth-negusai.vercel.app'
 ]);
 
-const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite'];
 
 function setCors(req, res) {
   const origin = req.headers.origin || '';
@@ -84,14 +84,15 @@ async function generate(apiKey, prompt) {
           if (!text) throw new Error('Gemini returned an empty lesson.');
           return { lesson: parseLesson(text), model };
         }
-        lastError = { status: response.status, message: data?.error?.message || 'Gemini request failed.' };
+        lastError = { status: response.status, message: data?.error?.message || 'Gemini request failed.', model };
         if (![429, 500, 502, 503, 504].includes(response.status)) break;
       } catch (error) {
-        lastError = { status: 0, message: error?.message || 'Generation failed.' };
+        lastError = { status: 0, message: error?.message || 'Generation failed.', model };
       }
-      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 700 * attempt));
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1200 * Math.pow(2, attempt - 1)));
     }
   }
+  console.error('NEGUS daily psychology provider attempts exhausted:', lastError);
   const error = new Error(lastError?.message || 'Gemini could not generate the lesson.');
   error.status = lastError?.status || 502;
   throw error;
@@ -138,7 +139,7 @@ ${previousTopics.length ? previousTopics.map((x, i) => (i + 1) + '. ' + x).join(
 
 DEPTH AND REQUIRED CONTENT
 - Create a substantial lesson that takes about 10–15 minutes to read. Aim for 900–1,200 Amharic words overall.
-- Return EXACTLY 12 numbered sections (not 13, 14, or 15). Every one of the 12 sections must have a meaningful heading and a detailed explanation of at least 180 Amharic characters. Do not leave any section as a short note, fragment, or placeholder. The combined section content must be at least 2,400 characters.
+- Return EXACTLY 12 numbered sections (not 13, 14, or 15). Every one of the 12 sections must have a meaningful heading and a detailed explanation of at least 180 Amharic characters. Do not leave any section as a short note, fragment, or placeholder. The combined section content must be at least 3,600 characters.
 - Cover: (1) exact psychological principle and definition, (2) why it matters to a trader, (3) how it appears internally/emotionally, (4) a realistic EUR/USD scenario with a decision walkthrough, (5) common mistakes and their consequences, (6) a practical mental framework, (7) application to D1/H4/H1/M15/M5, (8) managing emotions during an open trade, (9) response after a loss or win, (10) capital/risk discipline including SL, lot size, spread, margin, daily loss limit and minimum 1:2 R:R, (11) a different everyday-life example, (12) a practical exercise with clear steps, (13) self-assessment questions, (14) spiritual counsel consistent with Ethiopian Orthodox Christian values without claiming a Bible quotation unless exact reference and wording are known, and (15) one book-derived insight.
 - The book insight may paraphrase ideas from Trading in the Zone (Mark Douglas), The Disciplined Trader (Mark Douglas), or Best Loser Wins (Tom Hougaard). Do not invent page numbers or present paraphrases as direct quotations. Name the book and clearly say it is a paraphrase.
 - Keep practical and specific. Avoid generic motivational repetition.
