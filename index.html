@@ -3081,7 +3081,7 @@ function negusRenderGeneratedPsychology(lesson, day) {
  put('psychologyPrinciple', lesson.principle);
  put('psychologyBookSource', lesson.bookSource);
  const sections = Array.isArray(lesson.sections) ? lesson.sections : [];
- put('psychologyWhy', sections.map((section, index) => (index + 1) + '. ' + section.heading + '\\n' + section.content).join('\\n\\n'));
+ put('psychologyWhy', sections.map((section, index) => (index + 1) + '. ' + section.heading + '\n' + section.content).join('\n\n'));
  put('psychologyAction', lesson.action);
  put('psychologyCheck', lesson.selfReview);
  put('psychologyExercise', lesson.exercise);
@@ -3130,7 +3130,7 @@ async function negusRenderDailyPsychology(retry = false) {
     throw new Error('የAI ሥልጠናው ሙሉ አልተመለሰም።');
    }
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_CACHE_KEY, JSON.stringify({day, lesson, model:data.model || 'Gemini'}));
-   const nextTopics = [...previousTopics.filter(item => item !== lesson.title), lesson.title].slice(-30);
+   const topicFingerprint = lesson.title + ' — ' + lesson.sections.slice(0, 5).map(section => section.heading).join(' / ');\n   const nextTopics = [...previousTopics.filter(item => item !== topicFingerprint), topicFingerprint].slice(-30);
    localStorage.setItem(NEGUS_DAILY_PSYCHOLOGY_TOPICS_KEY, JSON.stringify(nextTopics));
    negusRenderGeneratedPsychology(lesson, day);
   } catch (error) {
