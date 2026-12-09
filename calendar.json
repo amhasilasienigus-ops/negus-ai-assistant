@@ -447,12 +447,7 @@
     "date": "2026-12-09T02:00:00-05:00",
     "impact": "Low",
     "forecast": "16.7B",
-    "previous": "15.6B",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T04:20:32Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "15.6B"
   },
   {
     "title": "ECB President Lagarde Speaks",
@@ -460,12 +455,7 @@
     "date": "2026-12-09T04:10:00-05:00",
     "impact": "Medium",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T04:20:32Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": ""
   },
   {
     "title": "MPC Member Breeden Speaks",
@@ -496,12 +486,17 @@
     "country": "USD",
     "date": "2026-12-09T10:00:00-05:00",
     "impact": "Low",
-    "forecast": "3.65B",
+    "forecast": "3.65M",
     "previous": "3.75M",
+    "actual": "3.49M",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-09T18:01:54Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T04:20:32Z",
+    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -554,7 +549,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T04:20:32Z",
+    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -575,7 +570,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T04:20:32Z",
+    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -724,7 +719,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T04:20:32Z",
+    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
