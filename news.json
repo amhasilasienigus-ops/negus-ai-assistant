@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T18:01:53.141Z",
+  "generatedAt": "2026-12-10T07:29:02.221Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "USD:aHR0cHM6Ly93d3cuZmVkZXJhbHJlc2VydmUuZ292L25ld3NldmVudHMvcHJlc3NyZWxlYXNlcy9tb25l",
+      "currency": "USD",
+      "source": "Federal Reserve",
+      "title": "Federal Reserve issues FOMC statement",
+      "summary": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "publishedAt": "2026-12-09T19:00:00.000Z"
+    },
     {
       "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTIwOC0z",
       "currency": "EUR",
@@ -58,12 +67,12 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 20,
-      "relevantItems": 0,
+      "relevantItems": 2,
       "sampleTitles": [
+        "Federal Reserve issues FOMC statement",
+        "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
         "Federal Reserve Board announces approval of application by First Bancorp",
-        "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
-        "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
-        "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans"
+        "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure"
       ]
     },
     {
@@ -71,12 +80,12 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 0,
+      "relevantItems": 2,
       "sampleTitles": [
+        "Federal Reserve issues FOMC statement",
+        "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
         "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-        "Minutes of the Federal Open Market Committee, October 27-28, 2026",
-        "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-        "Federal Reserve issues FOMC statement"
+        "Minutes of the Federal Open Market Committee, October 27-28, 2026"
       ]
     },
     {
@@ -123,12 +132,12 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 4,
+      "relevantItems": 3,
       "sampleTitles": [
+        "Frank Elderson: Interview with Milano Finanza",
         "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
         "Philip R. Lane: Interview with Le Monde",
-        "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
-        "Boris Vujčić: The AI opportunity for the euro area and the ECB"
+        "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)"
       ]
     },
     {

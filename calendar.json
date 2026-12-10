@@ -493,11 +493,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-09T18:01:54Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Final Wholesale Inventories m/m",
@@ -545,12 +541,7 @@
     "date": "2026-12-09T14:00:00-05:00",
     "impact": "High",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
-    "resultsProviderConfidence": "official"
+    "previous": ""
   },
   {
     "title": "FOMC Statement",
@@ -566,12 +557,7 @@
     "date": "2026-12-09T14:30:00-05:00",
     "impact": "High",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
-    "resultsProviderConfidence": "official"
+    "previous": ""
   },
   {
     "title": "Visitor Arrivals m/m",
@@ -719,7 +705,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-09T18:01:54Z",
+    "resultsLastUpdatedAt": "2026-12-10T07:29:03Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
