@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T07:29:02.221Z",
+  "generatedAt": "2026-12-11T00:30:29.630Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvcmVhbC1wZXJzb25hbC1jb25zdW1wdGlvbi1leHBl",
+      "currency": "USD",
+      "source": "Bureau of Economic Analysis",
+      "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+      "summary": "Real personal consumption expenditures (PCE) by state increased in 47 states and the District of Columbia in 2025, with the percent change ranging from 5.6 percent in Florida to &ndash;0.1 percent in Nebraska and Utah and remained unchanged in South Dakota. Real PCE for the nation increased 2.6 percent in 2025. Real personal income increased in 47 states and the District of Columbia in 2025, with the percent change in real personal income ranging from 5.7 percent in West Virginia to &ndash;0.6 percent in Iowa. Real personal income for the nation increased 2.5 percent in 2025.",
+      "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+      "publishedAt": "2026-12-10T13:30:00.000Z"
+    },
     {
       "id": "USD:aHR0cHM6Ly93d3cuZmVkZXJhbHJlc2VydmUuZ292L25ld3NldmVudHMvcHJlc3NyZWxlYXNlcy9tb25l",
       "currency": "USD",
@@ -69,10 +78,10 @@
       "itemsFound": 20,
       "relevantItems": 2,
       "sampleTitles": [
+        "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
         "Federal Reserve issues FOMC statement",
         "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-        "Federal Reserve Board announces approval of application by First Bancorp",
-        "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure"
+        "Federal Reserve Board announces approval of application by First Bancorp"
       ]
     },
     {
@@ -119,12 +128,12 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 51,
-      "relevantItems": 1,
+      "relevantItems": 2,
       "sampleTitles": [
+        "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
         "U.S. International Trade in Goods and Services, October 2026",
         "GDP by County and Personal Income by County, 2025",
-        "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
-        "Personal Income and Outlays, October 2026"
+        "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026"
       ]
     },
     {
