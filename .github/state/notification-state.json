@@ -1,9 +1,6 @@
 {
   "initialized": true,
   "events": {
-    "USD|2026-12-04T08:30:00-05:00|Average Hourly Earnings m/m": {},
-    "USD|2026-12-04T08:30:00-05:00|Non-Farm Employment Change": {},
-    "USD|2026-12-04T08:30:00-05:00|Unemployment Rate": {},
     "EUR|2026-12-07T08:30:00-05:00|ECB President-Designate Hernandez de Cos Speaks": {},
     "USD|2026-12-09T14:00:00-05:00|Federal Funds Rate": {},
     "USD|2026-12-09T14:00:00-05:00|FOMC Economic Projections": {},

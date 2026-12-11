@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T00:30:29.630Z",
+  "generatedAt": "2026-12-11T15:35:54.366Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -59,15 +59,6 @@
       "summary": "",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
       "publishedAt": "2026-12-02T09:00:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvZ292Y2RlYy9vdGhlcmRlYy8yMDI2L2h0bWwv",
-      "currency": "EUR",
-      "source": "European Central Bank",
-      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "summary": "",
-      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
-      "publishedAt": "2026-11-27T14:00:00.000Z"
     }
   ],
   "sources": [
@@ -141,7 +132,7 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 3,
+      "relevantItems": 2,
       "sampleTitles": [
         "Frank Elderson: Interview with Milano Finanza",
         "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
