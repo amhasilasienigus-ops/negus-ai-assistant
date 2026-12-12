@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T15:35:54.366Z",
+  "generatedAt": "2026-12-12T07:49:18.340Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "USD:Y3BpLTIwMjZfMTJfMTFfXzA5XzEzXzQy",
+      "currency": "USD",
+      "source": "BLS Consumer Price Index",
+      "title": "CPI NextGen Test 12/11/2026",
+      "summary": "CPI NextGen Test 12/11/2026",
+      "url": "https://blsmon1.bls.gov/news-release/archives/consumer-price-index-2026-11-10.htm",
+      "publishedAt": "2026-12-11T14:13:42.186Z"
+    },
     {
       "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvcmVhbC1wZXJzb25hbC1jb25zdW1wdGlvbi1leHBl",
       "currency": "USD",
@@ -69,10 +78,10 @@
       "itemsFound": 20,
       "relevantItems": 2,
       "sampleTitles": [
+        "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
         "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
         "Federal Reserve issues FOMC statement",
-        "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-        "Federal Reserve Board announces approval of application by First Bancorp"
+        "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting"
       ]
     },
     {
@@ -93,12 +102,12 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 12,
-      "relevantItems": 0,
+      "relevantItems": 1,
       "sampleTitles": [
+        "CPI NextGen Test 12/11/2026",
         "CPI NextGen Test 9/11/2026 - CPI for all items rises 0.9% in May; gasoline up",
         "CPI NextGen Test 5/15/2026 - CPI for all items rises 0.9% in March; gasoline up",
-        "CPI NextGen Win2022 Test 7/2/2026 - CPI for all items rises 0.5% in May",
-        "//CPI Windows 2022 Test 6/25/2026// CPI for all items rises 0.5% in May; gasoline and shelter up"
+        "CPI NextGen Win2022 Test 7/2/2026 - CPI for all items rises 0.5% in May"
       ]
     },
     {
