@@ -9,7 +9,14 @@
     "USD|2026-12-10T08:30:00-05:00|Core CPI m/m": {},
     "USD|2026-12-10T08:30:00-05:00|Core CPI y/y": {},
     "USD|2026-12-10T08:30:00-05:00|CPI m/m": {},
-    "USD|2026-12-10T08:30:00-05:00|CPI y/y": {}
+    "USD|2026-12-10T08:30:00-05:00|CPI y/y": {},
+    "USD|2026-12-15T08:30:00-05:00|Core PPI m/m": {},
+    "USD|2026-12-15T08:30:00-05:00|PPI m/m": {},
+    "USD|2026-12-16T08:30:00-05:00|Core Retail Sales m/m": {},
+    "USD|2026-12-16T08:30:00-05:00|Retail Sales m/m": {},
+    "EUR|2026-12-17T08:15:00-05:00|Main Refinancing Rate": {},
+    "EUR|2026-12-17T08:15:00-05:00|Monetary Policy Statement": {},
+    "EUR|2026-12-17T08:45:00-05:00|ECB Press Conference": {}
   },
   "macroNews": {
     "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3Mva2V5L2RhdGUvMjAyNi9odG1sL2VjYi5zcDI2": {
