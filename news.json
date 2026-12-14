@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T01:46:18.373Z",
+  "generatedAt": "2026-12-14T16:23:55.425Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
+      "currency": "EUR",
+      "source": "European Central Bank",
+      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "summary": "",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "publishedAt": "2026-12-14T15:00:00.000Z"
+    },
     {
       "id": "USD:Y3BpLTIwMjZfMTJfMTFfXzA5XzEzXzQy",
       "currency": "USD",
@@ -59,15 +68,6 @@
       "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from a 49.5 percent increase in Cochran County, TX, to a 16.9 percent decline in Haskell County, KS.",
       "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
       "publishedAt": "2026-12-02T13:30:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
-      "currency": "EUR",
-      "source": "European Central Bank",
-      "title": "ECB publishes new digital euro progress report",
-      "summary": "",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
-      "publishedAt": "2026-12-02T09:00:00.000Z"
     }
   ],
   "sources": [
@@ -141,12 +141,12 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 2,
+      "relevantItems": 3,
       "sampleTitles": [
+        "ECB adopts opinions on appointment of its future President and two Executive Board members",
         "Frank Elderson: Interview with Milano Finanza",
         "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
-        "Philip R. Lane: Interview with Le Monde",
-        "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)"
+        "Philip R. Lane: Interview with Le Monde"
       ]
     },
     {
@@ -156,10 +156,10 @@
       "itemsFound": 11,
       "relevantItems": 1,
       "sampleTitles": [
+        "EU households sent €55.6 billion outside EU in 2025",
         "EU labour productivity growth increased in Q3 2026",
         "2027 Macroeconomic imbalance procedure scoreboard",
-        "Profit share of EU businesses down 4 years in a row",
-        "Household investment rate in the EU at 8.1% in 2025"
+        "Profit share of EU businesses down 4 years in a row"
       ]
     }
   ],
