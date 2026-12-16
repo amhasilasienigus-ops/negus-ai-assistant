@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T06:09:12.367Z",
+  "generatedAt": "2026-12-16T17:04:26.571Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -59,15 +59,6 @@
       "summary": "",
       "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
       "publishedAt": "2026-12-04T08:15:00.000Z"
-    },
-    {
-      "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvZ2RwLWNvdW50eS1hbmQtcGVyc29uYWwtaW5jb21l",
-      "currency": "USD",
-      "source": "Bureau of Economic Analysis",
-      "title": "GDP by County and Personal Income by County, 2025",
-      "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from a 49.5 percent increase in Cochran County, TX, to a 16.9 percent decline in Haskell County, KS.",
-      "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-      "publishedAt": "2026-12-02T13:30:00.000Z"
     }
   ],
   "sources": [
@@ -128,7 +119,7 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 51,
-      "relevantItems": 2,
+      "relevantItems": 1,
       "sampleTitles": [
         "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
         "U.S. International Trade in Goods and Services, October 2026",
@@ -141,7 +132,7 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 4,
+      "relevantItems": 3,
       "sampleTitles": [
         "ECB selects design for new euro banknotes",
         "ECB adopts opinions on appointment of its future President and two Executive Board members",
