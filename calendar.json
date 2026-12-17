@@ -781,11 +781,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-17T10:06:35Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Final Core CPI y/y",
@@ -861,7 +857,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -879,14 +875,6 @@
     "impact": "Low",
     "forecast": "-0.1%",
     "previous": "0.3%"
-  },
-  {
-    "title": "NHPI m/m",
-    "country": "CAD",
-    "date": "2026-12-17T08:30:00-05:00",
-    "impact": "Low",
-    "forecast": "-0.1%",
-    "previous": "-0.2%"
   },
   {
     "title": "RMPI m/m",
@@ -911,10 +899,15 @@
     "impact": "Low",
     "forecast": "1.31M",
     "previous": "1.30M",
+    "actual": "-8.2%",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-17T16:28:04Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -924,10 +917,15 @@
     "impact": "Low",
     "forecast": "1.26M",
     "previous": "1.31M",
+    "actual": "-7.1%",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-17T16:28:04Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -956,7 +954,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -966,10 +964,15 @@
     "impact": "Low",
     "forecast": "0.2%",
     "previous": "-4.7%",
+    "actual": "-0.6%",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-17T16:28:04Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -1086,7 +1089,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -1131,7 +1134,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T10:06:35Z",
+    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
     "resultsProviderConfidence": "single_source"
   },
   {
