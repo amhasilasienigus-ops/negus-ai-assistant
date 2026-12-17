@@ -853,12 +853,7 @@
     "date": "2026-12-17T08:15:00-05:00",
     "impact": "High",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.75,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
-    "resultsProviderConfidence": "official"
+    "previous": ""
   },
   {
     "title": "Foreign Securities Purchases",
@@ -904,11 +899,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-17T16:28:04Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Housing Starts",
@@ -922,11 +913,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-17T16:28:04Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.67,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Import Prices m/m",
@@ -950,12 +937,7 @@
     "date": "2026-12-17T08:45:00-05:00",
     "impact": "High",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
-    "resultsProviderConfidence": "official"
+    "previous": ""
   },
   {
     "title": "Pending Home Sales m/m",
@@ -969,10 +951,11 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-17T16:28:04Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
+    "actualArchived": true,
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
+    "resultsLastUpdatedAt": "2026-12-17T20:40:55Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -1089,7 +1072,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
+    "resultsLastUpdatedAt": "2026-12-17T20:40:55Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -1134,7 +1117,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T16:28:04Z",
+    "resultsLastUpdatedAt": "2026-12-17T20:40:55Z",
     "resultsProviderConfidence": "single_source"
   },
   {
