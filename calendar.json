@@ -951,12 +951,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-17T16:28:04Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "actualArchived": true,
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T20:40:55Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Natural Gas Storage",
@@ -1072,7 +1067,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T20:40:55Z",
+    "resultsLastUpdatedAt": "2026-12-17T23:52:20Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -1117,7 +1112,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-17T20:40:55Z",
+    "resultsLastUpdatedAt": "2026-12-17T23:52:20Z",
     "resultsProviderConfidence": "single_source"
   },
   {
