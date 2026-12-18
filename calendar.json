@@ -1063,12 +1063,7 @@
     "date": "2026-12-18T04:00:00-05:00",
     "impact": "Low",
     "forecast": "10.2B",
-    "previous": "12.5B",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-18T08:51:55Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "12.5B"
   },
   {
     "title": "CBI Industrial Order Expectations",
@@ -1109,10 +1104,15 @@
     "impact": "Low",
     "forecast": "-328B",
     "previous": "-246B",
+    "actual": "$-361.4B",
+    "actualAvailable": true,
+    "actualSource": "ShowMyTrades economic calendar",
+    "actualUpdatedAt": "2026-12-18T15:25:33Z",
+    "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-18T08:51:55Z",
+    "resultsLastUpdatedAt": "2026-12-18T15:25:33Z",
     "resultsProviderConfidence": "single_source"
   },
   {
