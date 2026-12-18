@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T02:48:02.778Z",
+  "generatedAt": "2026-12-18T08:51:54.826Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -68,15 +68,6 @@
       "summary": "In the third quarter of 2026, labour productivity in the EU increased by 1.1%, both based on persons and on hours worked, compared with the same quarter of the previous year. In the second quarter of 2026, labour productivity had increased by 1.0% based on persons and by 0.8% based on hours worke...",
       "url": "https://ec.europa.eu/eurostat/product?code=ddn-20261208-3",
       "publishedAt": "2026-12-08T10:00:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3Mva2V5L2RhdGUvMjAyNi9odG1sL2VjYi5zcDI2",
-      "currency": "EUR",
-      "source": "European Central Bank",
-      "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
-      "summary": "",
-      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html",
-      "publishedAt": "2026-12-04T08:15:00.000Z"
     }
   ],
   "sources": [
@@ -150,7 +141,7 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 5,
+      "relevantItems": 4,
       "sampleTitles": [
         "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
         "Monetary policy decisions",
