@@ -1109,11 +1109,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-18T15:25:33Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-18T15:25:33Z",
-    "resultsProviderConfidence": "single_source"
+    "actualArchived": true
   },
   {
     "title": "Belgian NBB Business Climate",
