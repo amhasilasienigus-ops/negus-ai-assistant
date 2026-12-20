@@ -7,7 +7,9 @@
     "USD|2026-12-16T08:30:00-05:00|Retail Sales m/m": {},
     "EUR|2026-12-17T08:15:00-05:00|Main Refinancing Rate": {},
     "EUR|2026-12-17T08:15:00-05:00|Monetary Policy Statement": {},
-    "EUR|2026-12-17T08:45:00-05:00|ECB Press Conference": {}
+    "EUR|2026-12-17T08:45:00-05:00|ECB Press Conference": {},
+    "USD|2026-12-23T08:30:00-05:00|Core PCE Price Index m/m": {},
+    "USD|2026-12-23T08:30:00-05:00|Final GDP q/q": {}
   },
   "macroNews": {
     "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvYWN0aXZpdGllcy11cy1tdWx0aW5hdGlvbmFsLWVu": {
