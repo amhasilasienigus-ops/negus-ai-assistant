@@ -37,12 +37,7 @@
     "date": "2026-12-21T06:00:00-05:00",
     "impact": "Low",
     "forecast": "",
-    "previous": "",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 0.8,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": ""
   },
   {
     "title": "CBI Realized Sales",
@@ -58,12 +53,7 @@
     "date": "2026-12-21T10:00:00-05:00",
     "impact": "Low",
     "forecast": "-17",
-    "previous": "-17",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
-    "resultsProviderConfidence": "sources_agree"
+    "previous": "-17"
   },
   {
     "title": "Monetary Policy Meeting Minutes",
@@ -163,7 +153,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
+    "resultsLastUpdatedAt": "2026-12-21T21:48:00Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -240,7 +230,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
+    "resultsLastUpdatedAt": "2026-12-21T21:48:00Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -253,7 +243,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
+    "resultsLastUpdatedAt": "2026-12-21T21:48:00Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -266,7 +256,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
+    "resultsLastUpdatedAt": "2026-12-21T21:48:00Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -279,7 +269,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-21T13:31:29Z",
+    "resultsLastUpdatedAt": "2026-12-21T21:48:00Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
