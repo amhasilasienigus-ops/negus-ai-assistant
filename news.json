@@ -1,11 +1,38 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T05:41:29.876Z",
+  "generatedAt": "2026-12-21T13:31:28.578Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
+      "currency": "EUR",
+      "source": "European Central Bank",
+      "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+      "summary": "",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+      "publishedAt": "2026-12-21T11:00:00.000Z"
+    },
+    {
+      "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTIyMS0y",
+      "currency": "EUR",
+      "source": "Eurostat Economy and Finance News",
+      "title": "EU had €18 trillion GDP in 2024: where did it go?",
+      "summary": "In 2024, the EU’s gross domestic product (GDP) reached €18 trillion. Manufacturing generated the highest gross value added, at €2.6 trillion, accounting for 14% of GDP. The largest share of EU’s GDP was paid to employees in the form of wages and salaries (approximately €7 trillion, or 38% of GDP)...",
+      "url": "https://ec.europa.eu/eurostat/product?code=ddn-20261221-2",
+      "publishedAt": "2026-12-21T10:00:00.000Z"
+    },
+    {
+      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3Mva2V5L2RhdGUvMjAyNi9odG1sL2VjYi5zcDI2",
+      "currency": "EUR",
+      "source": "European Central Bank",
+      "title": "Philip R. Lane: The December 2026 monetary policy decision",
+      "summary": "",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+      "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
     {
       "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvZ292Y2RlYy9vdGhlcmRlYy8yMDI2L2h0bWwv",
       "currency": "EUR",
@@ -23,15 +50,6 @@
       "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter. The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).",
       "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
       "publishedAt": "2026-12-18T13:30:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
-      "currency": "EUR",
-      "source": "European Central Bank",
-      "title": "ECB wage tracker at 2.7% in 2027",
-      "summary": "",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-      "publishedAt": "2026-12-18T09:00:00.000Z"
     },
     {
       "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHJlc3NfY29uZmVyZW5jZS9tb25ldGFyeS1w",
@@ -159,12 +177,12 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 6,
+      "relevantItems": 8,
       "sampleTitles": [
-        "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-        "ECB wage tracker at 2.7% in 2027",
-        "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-        "Monetary policy decisions"
+        "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+        "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+        "Philip R. Lane: The December 2026 monetary policy decision",
+        "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)"
       ]
     },
     {
@@ -172,12 +190,12 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 11,
-      "relevantItems": 1,
+      "relevantItems": 2,
       "sampleTitles": [
+        "EU had €18 trillion GDP in 2024: where did it go?",
         "Differences in household material welfare in the EU",
         "EU households sent €55.6 billion outside EU in 2025",
-        "EU labour productivity growth increased in Q3 2026",
-        "2027 Macroeconomic imbalance procedure scoreboard"
+        "EU labour productivity growth increased in Q3 2026"
       ]
     }
   ],
