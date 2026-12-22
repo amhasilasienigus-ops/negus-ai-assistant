@@ -1,11 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:37:45.358Z",
+  "generatedAt": "2026-12-22T17:11:37.705Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTIyMi0y",
+      "currency": "EUR",
+      "source": "Eurostat Economy and Finance News",
+      "title": "Evolution of fuel prices in November 2026",
+      "summary": "In November 2026, the price of fuels and lubricants for personal transport in the EU increased by 19.7% compared with November 2025. This followed year-on-year increases of 31.4% in September and 29.5% in October 2026, indicating that inflation in fuels and lubricants is slowing down. In 24 EU c...",
+      "url": "https://ec.europa.eu/eurostat/product?code=ddn-20261222-2",
+      "publishedAt": "2026-12-22T10:00:00.000Z"
+    },
     {
       "id": "EUR:aHR0cHM6Ly93d3cuZWNiLmV1cm9wYS5ldS8vcHJlc3MvcHIvZGF0ZS8yMDI2L2h0bWwvZWNiLnByMjYx",
       "currency": "EUR",
@@ -47,7 +56,7 @@
       "currency": "USD",
       "source": "Bureau of Economic Analysis",
       "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
-      "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter. The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).",
+      "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.4 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter. The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).",
       "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
       "publishedAt": "2026-12-18T13:30:00.000Z"
     },
@@ -95,15 +104,6 @@
       "summary": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "publishedAt": "2026-12-09T19:00:00.000Z"
-    },
-    {
-      "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTIwOC0z",
-      "currency": "EUR",
-      "source": "Eurostat Economy and Finance News",
-      "title": "EU labour productivity growth increased in Q3 2026",
-      "summary": "In the third quarter of 2026, labour productivity in the EU increased by 1.1%, both based on persons and on hours worked, compared with the same quarter of the previous year. In the second quarter of 2026, labour productivity had increased by 1.0% based on persons and by 0.8% based on hours worke...",
-      "url": "https://ec.europa.eu/eurostat/product?code=ddn-20261208-3",
-      "publishedAt": "2026-12-08T10:00:00.000Z"
     }
   ],
   "sources": [
@@ -192,10 +192,10 @@
       "itemsFound": 11,
       "relevantItems": 2,
       "sampleTitles": [
+        "Evolution of fuel prices in November 2026",
         "EU had €18 trillion GDP in 2024: where did it go?",
         "Differences in household material welfare in the EU",
-        "EU households sent €55.6 billion outside EU in 2025",
-        "EU labour productivity growth increased in Q3 2026"
+        "EU households sent €55.6 billion outside EU in 2025"
       ]
     }
   ],
