@@ -143,7 +143,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
  
 <script>
 // Initialize Exness endpoint before any authentication callbacks can invoke account connection.
-var EXNESS_ACCOUNT_API = '/api/exness/account';
+var EXNESS_ACCOUNT_API = (location.hostname === 'amhasilasienigus-ops.github.io' ? 'https://negus-ai-assistant.vercel.app' : '') + '/api/exness/account';
  
 window.OneSignalDeferred=window.OneSignalDeferred||[];
  
@@ -1225,7 +1225,7 @@ nalysis · All Timeframes</h3>
 var negusDailyPsychologyPromise = null;
 
 // Initialize market endpoint before any startup callbacks can request a refresh.
-const MARKET_API='/api/exness/market-data';
+const MARKET_API=(location.hostname==='amhasilasienigus-ops.github.io'?'https://negus-ai-assistant.vercel.app':'')+'/api/exness/market-data';
 // Initialize chart state before any market refresh or page callback can reference it.
 let smartChart=null,smartCandleSeries=null,smartVolumeSeries=null,smartChartReady=false,smartChartResizeObserver=null,smartChartLastTF='',smartLivePriceLine=null,liveSignalDirection='WAIT';
 // Define timeframe configuration before any UI callback can trigger market refresh.
