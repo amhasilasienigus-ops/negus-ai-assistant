@@ -104,14 +104,6 @@
     "previous": "0.4%"
   },
   {
-    "title": "Foreign Direct Investment ytd/y",
-    "country": "CNY",
-    "date": "2026-12-22T02:02:00-05:00",
-    "impact": "Low",
-    "forecast": "",
-    "previous": "-2.4%"
-  },
-  {
     "title": "ADP Weekly Employment Change",
     "country": "USD",
     "date": "2026-12-22T08:15:00-05:00",
@@ -153,7 +145,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-22T02:53:16Z",
+    "resultsLastUpdatedAt": "2026-12-22T09:36:18Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -171,6 +163,14 @@
     "impact": "Low",
     "forecast": "",
     "previous": ""
+  },
+  {
+    "title": "Foreign Direct Investment ytd/y",
+    "country": "CNY",
+    "date": "2026-12-23T02:02:00-05:00",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "-2.4%"
   },
   {
     "title": "UBS Economic Expectations",
@@ -230,7 +230,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-22T02:53:16Z",
+    "resultsLastUpdatedAt": "2026-12-22T09:36:18Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -243,7 +243,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-22T02:53:16Z",
+    "resultsLastUpdatedAt": "2026-12-22T09:36:18Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -256,7 +256,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-22T02:53:16Z",
+    "resultsLastUpdatedAt": "2026-12-22T09:36:18Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -269,7 +269,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-22T02:53:16Z",
+    "resultsLastUpdatedAt": "2026-12-22T09:36:18Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
