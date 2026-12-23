@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T15:18:01.813Z",
+  "generatedAt": "2026-12-23T20:44:48.043Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -113,15 +113,6 @@
       "summary": "Real personal consumption expenditures (PCE) by state increased in 47 states and the District of Columbia in 2025, with the percent change ranging from 5.6 percent in Florida to &ndash;0.1 percent in Nebraska and Utah and remained unchanged in South Dakota. Real PCE for the nation increased 2.6 percent in 2025. Real personal income increased in 47 states and the District of Columbia in 2025, with the percent change in real personal income ranging from 5.7 percent in West Virginia to &ndash;0.6 percent in Iowa. Real personal income for the nation increased 2.5 percent in 2025.",
       "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
       "publishedAt": "2026-12-10T13:30:00.000Z"
-    },
-    {
-      "id": "USD:aHR0cHM6Ly93d3cuZmVkZXJhbHJlc2VydmUuZ292L25ld3NldmVudHMvcHJlc3NyZWxlYXNlcy9tb25l",
-      "currency": "USD",
-      "source": "Federal Reserve",
-      "title": "Federal Reserve issues FOMC statement",
-      "summary": "Federal Reserve issues FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "publishedAt": "2026-12-09T19:00:00.000Z"
     }
   ],
   "sources": [
@@ -130,7 +121,7 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 20,
-      "relevantItems": 2,
+      "relevantItems": 0,
       "sampleTitles": [
         "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
         "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
@@ -143,7 +134,7 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 2,
+      "relevantItems": 0,
       "sampleTitles": [
         "Federal Reserve issues FOMC statement",
         "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
