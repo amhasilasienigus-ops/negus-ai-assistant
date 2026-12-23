@@ -1,11 +1,29 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:55:11.289Z",
+  "generatedAt": "2026-12-23T15:18:01.813Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
   "lookbackDays": 14,
   "items": [
+    {
+      "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvcGVyc29uYWwtaW5jb21lLWFuZC1vdXRsYXlzLW5v",
+      "currency": "USD",
+      "source": "Bureau of Economic Analysis",
+      "title": "Personal Income and Outlays, November 2026",
+      "summary": "Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)-personal income less personal current taxes-increased $85.6 billion (0.3 percent), and personal consumption expenditures (PCE) increased $89.2 billion (0.4 percent). Personal outlays-the sum of PCE, personal interest payments, and personal current transfer payments-increased $96.0 billion in November. Personal saving was $1.04 trillion, and the personal saving rate-personal saving as a percentage of DPI-was 4.2 percent.",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "publishedAt": "2026-12-23T13:30:00.000Z"
+    },
+    {
+      "id": "USD:aHR0cHM6Ly93d3cuYmVhLmdvdi9uZXdzLzIwMjYvZ2RwLXRoaXJkLWVzdGltYXRlLWluZHVzdHJpZXMt",
+      "currency": "USD",
+      "source": "Bureau of Economic Analysis",
+      "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the third estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending, and government spending that were partly offset by a decrease in exports. Imports, which are a subtraction in the calculation of GDP, increased. At the state level, real GDP ranged from an 8.8 percent increase in North Dakota to a 1.3 percent increase in Kansas.",
+      "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+      "publishedAt": "2026-12-23T13:30:00.000Z"
+    },
     {
       "id": "EUR:aHR0cHM6Ly9lYy5ldXJvcGEuZXUvZXVyb3N0YXQvcHJvZHVjdD9jb2RlPWRkbi0yMDI2MTIyMi0y",
       "currency": "EUR",
@@ -56,7 +74,7 @@
       "currency": "USD",
       "source": "Bureau of Economic Analysis",
       "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
-      "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.4 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter. The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).",
+      "summary": "The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter. The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).",
       "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
       "publishedAt": "2026-12-18T13:30:00.000Z"
     },
@@ -163,13 +181,13 @@
       "name": "Bureau of Economic Analysis",
       "currency": "USD",
       "status": "ok",
-      "itemsFound": 51,
-      "relevantItems": 2,
+      "itemsFound": 52,
+      "relevantItems": 4,
       "sampleTitles": [
+        "Personal Income and Outlays, November 2026",
+        "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
         "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
-        "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
-        "U.S. International Trade in Goods and Services, October 2026",
-        "GDP by County and Personal Income by County, 2025"
+        "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025"
       ]
     },
     {
