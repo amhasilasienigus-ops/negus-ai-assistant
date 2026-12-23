@@ -174,14 +174,6 @@
     "previous": "1.8%"
   },
   {
-    "title": "Foreign Direct Investment ytd/y",
-    "country": "CNY",
-    "date": "2026-12-23T02:02:00-05:00",
-    "impact": "Low",
-    "forecast": "",
-    "previous": "-2.4%"
-  },
-  {
     "title": "UBS Economic Expectations",
     "country": "CHF",
     "date": "2026-12-23T04:00:00-05:00",
@@ -239,7 +231,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-23T01:50:43Z",
+    "resultsLastUpdatedAt": "2026-12-23T07:55:12Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -252,7 +244,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-23T01:50:43Z",
+    "resultsLastUpdatedAt": "2026-12-23T07:55:12Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -265,7 +257,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.67,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-23T01:50:43Z",
+    "resultsLastUpdatedAt": "2026-12-23T07:55:12Z",
     "resultsProviderConfidence": "official"
   },
   {
@@ -278,7 +270,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-23T01:50:43Z",
+    "resultsLastUpdatedAt": "2026-12-23T07:55:12Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -320,6 +312,14 @@
     "impact": "High",
     "forecast": "",
     "previous": ""
+  },
+  {
+    "title": "Foreign Direct Investment ytd/y",
+    "country": "CNY",
+    "date": "2026-12-24T02:02:00-05:00",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "-2.4%"
   },
   {
     "title": "German Bank Holiday",
