@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T12:38:42.237Z",
+  "generatedAt": "2026-12-25T18:58:21.733Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -95,15 +95,6 @@
       "summary": "",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
       "publishedAt": "2026-12-17T13:15:00.000Z"
-    },
-    {
-      "id": "USD:Y3BpLTIwMjZfMTJfMTFfXzA5XzEzXzQy",
-      "currency": "USD",
-      "source": "BLS Consumer Price Index",
-      "title": "CPI NextGen Test 12/11/2026",
-      "summary": "CPI NextGen Test 12/11/2026",
-      "url": "https://blsmon1.bls.gov/news-release/archives/consumer-price-index-2026-11-10.htm",
-      "publishedAt": "2026-12-11T14:13:42.186Z"
     }
   ],
   "sources": [
@@ -138,7 +129,7 @@
       "currency": "USD",
       "status": "ok",
       "itemsFound": 12,
-      "relevantItems": 1,
+      "relevantItems": 0,
       "sampleTitles": [
         "CPI NextGen Test 12/11/2026",
         "CPI NextGen Test 9/11/2026 - CPI for all items rises 0.9% in May; gasoline up",
