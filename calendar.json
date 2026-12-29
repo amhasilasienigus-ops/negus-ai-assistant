@@ -67,11 +67,7 @@
     "actualSource": "ShowMyTrades economic calendar",
     "actualUpdatedAt": "2026-12-28T15:13:52Z",
     "actualSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsProvider": "ShowMyTrades economic calendar",
-    "resultsMatchConfidence": 1,
-    "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-28T15:13:52Z",
-    "resultsProviderConfidence": "sources_agree"
+    "actualArchived": true
   },
   {
     "title": "Prelim Wholesale Inventories m/m",
@@ -118,7 +114,7 @@
     "country": "GBP",
     "date": "2026-12-30T02:00:00-05:00",
     "impact": "Low",
-    "forecast": "",
+    "forecast": "-0.1%",
     "previous": "-0.2%"
   },
   {
@@ -147,7 +143,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 0.75,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-28T15:13:52Z",
+    "resultsLastUpdatedAt": "2026-12-29T00:11:08Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -160,7 +156,7 @@
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-28T15:13:52Z",
+    "resultsLastUpdatedAt": "2026-12-29T00:11:08Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -168,12 +164,12 @@
     "country": "USD",
     "date": "2026-12-30T09:45:00-05:00",
     "impact": "Low",
-    "forecast": "56.1",
+    "forecast": "56.2",
     "previous": "57.4",
     "resultsProvider": "ShowMyTrades economic calendar",
     "resultsMatchConfidence": 1,
     "resultsSourceUrl": "https://showmytrades.com/tools/economic-calendar",
-    "resultsLastUpdatedAt": "2026-12-28T15:13:52Z",
+    "resultsLastUpdatedAt": "2026-12-29T00:11:08Z",
     "resultsProviderConfidence": "sources_agree"
   },
   {
@@ -205,7 +201,7 @@
     "country": "CNY",
     "date": "2026-12-30T20:30:00-05:00",
     "impact": "Low",
-    "forecast": "49.3",
+    "forecast": "49.4",
     "previous": "49.4"
   },
   {
@@ -229,7 +225,7 @@
     "country": "USD",
     "date": "2026-12-31T08:30:00-05:00",
     "impact": "Low",
-    "forecast": "189K",
+    "forecast": "188K",
     "previous": "181K"
   },
   {
