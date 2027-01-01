@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T03:52:53.688Z",
+  "generatedAt": "2027-01-01T11:54:24.969Z",
   "status": "loaded",
   "sourceCount": 7,
   "successfulSourceCount": 7,
@@ -159,7 +159,7 @@
       "currency": "EUR",
       "status": "ok",
       "itemsFound": 15,
-      "relevantItems": 4,
+      "relevantItems": 3,
       "sampleTitles": [
         "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
         "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
